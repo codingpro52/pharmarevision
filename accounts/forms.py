@@ -1,12 +1,64 @@
 from django import forms
 from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import (
+    UserCreationForm,
+    PasswordResetForm,
+)
+from django.core.cache import cache
+from django.db.models.functions import Lower, Trim
+
 from .models import EmailVerification
 
-from django.contrib.auth.forms import PasswordResetForm
-from django.core.cache import cache
-# Retrieve the project's user model
 User = get_user_model()
 
+# =========================================
+# CENTRAL EMAIL VALIDATION
+# =========================================
+
+DUPLICATE_EMAIL_MESSAGE = (
+    "An account is already associated with this "
+    "email address. Please use a different email "
+    "address or sign in to your existing account."
+)
+
+
+def email_already_registered(email, user_id=None):
+
+    # Normalize the email address
+    email = email.strip().casefold()
+
+    if not email:
+        return False
+
+    # Search all registered accounts,
+    # including administrators and inactive users
+    users = User.objects.annotate(
+        normalized_email=Lower(Trim("email"))
+    ).filter(
+        normalized_email=email
+    )
+
+    # Exclude the current account when editing
+    if user_id is not None:
+
+        users = users.exclude(pk=user_id)
+
+    return users.exists()
+
+
+def validate_unique_email(email, user_id=None):
+
+    # Normalize the submitted email
+    email = email.strip().casefold()
+
+    # Reject an already registered email address
+    if email_already_registered(email, user_id):
+
+        raise forms.ValidationError(
+            DUPLICATE_EMAIL_MESSAGE
+        )
+
+    return email
 
 # =========================================
 # PERSONAL ACCOUNT DETAILS FORM
@@ -138,3 +190,43 @@ class VerifiedPasswordResetForm(PasswordResetForm):
 
         # Return the eligible student account
         yield user
+
+# =========================================
+# STUDENT REGISTRATION FORM
+# =========================================
+
+class RegistrationForm(UserCreationForm):
+
+    # Require an email address during registration
+    email = forms.EmailField(
+        required=True,
+        max_length=254,
+        label="Email address"
+    )
+
+    class Meta(UserCreationForm.Meta):
+
+        model = User
+
+        fields = (
+            "username",
+            "email",
+            "password1",
+            "password2",
+        )
+    
+        # Prevent changing an email to one belonging
+    # to another registered account
+    def clean_email(self):
+
+        return validate_unique_email(
+            self.cleaned_data["email"],
+            user_id=self.instance.pk
+        )
+
+    def clean_email(self):
+
+        # Validate email before creating the account
+        return validate_unique_email(
+            self.cleaned_data["email"]
+        )

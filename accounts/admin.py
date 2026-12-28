@@ -5,6 +5,17 @@ from .models import (
     PremiumAccess,
     TrialSettings,
 )
+
+from django import forms
+from django.contrib.auth import get_user_model
+from django.contrib.auth.admin import UserAdmin
+from django.contrib.auth.forms import (
+    AdminUserCreationForm,
+    UserChangeForm,
+)
+
+from .forms import validate_unique_email
+from .models import EmailVerification
 # Register your models here.
 
 # =========================================
@@ -211,3 +222,80 @@ class TrialSettingsAdmin(admin.ModelAdmin):
     def has_delete_permission(self, request, obj=None):
 
         return False
+
+
+# =========================================
+# SECURE USER ADMINISTRATION
+# =========================================
+
+User = get_user_model()
+
+
+class SecureAdminUserCreationForm(AdminUserCreationForm):
+
+    # Require email when creating users in Admin
+    email = forms.EmailField(
+        required=True,
+        max_length=254
+    )
+
+    def clean_email(self):
+
+        return validate_unique_email(
+            self.cleaned_data["email"]
+        )
+
+
+class SecureAdminUserChangeForm(UserChangeForm):
+
+    # Require a valid email when editing accounts
+    email = forms.EmailField(
+        required=True,
+        max_length=254
+    )
+
+    def clean_email(self):
+
+        return validate_unique_email(
+            self.cleaned_data["email"],
+            user_id=self.instance.pk
+        )
+
+
+# Replace Django's default user administration
+admin.site.unregister(User)
+
+
+@admin.register(User)
+class SecureUserAdmin(UserAdmin):
+
+    # Use our protected administration forms
+    add_form = SecureAdminUserCreationForm
+    form = SecureAdminUserChangeForm
+
+    # Include email when creating a new user
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        (
+            "Email address",
+            {
+                "fields": ("email",),
+            }
+        ),
+    )
+
+    # Invalidate verification when Admin changes email
+    def save_model(self, request, obj, form, change):
+
+        email_changed = (
+            change and "email" in form.changed_data
+        )
+
+        super().save_model(
+            request, obj, form, change
+        )
+
+        if email_changed:
+
+            EmailVerification.objects.filter(
+                user=obj
+            ).delete()

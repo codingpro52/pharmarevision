@@ -6,7 +6,6 @@ from django.contrib.auth.views import (
 )
 
 from django.shortcuts import render, get_object_or_404, redirect
-from django.contrib.auth.forms import UserCreationForm
 from datetime import timedelta
 
 from django.contrib.auth.decorators import login_required
@@ -26,9 +25,12 @@ from questionbank.models import (
 
 from django.contrib import messages
 from .forms import (
+    RegistrationForm,
     AccountDetailsForm,
     VerifiedPasswordResetForm,
     can_recover_password,
+    email_already_registered,
+    DUPLICATE_EMAIL_MESSAGE,
 )
 
 from django.contrib.auth.views import PasswordChangeView
@@ -75,34 +77,60 @@ from .access import get_access_summary, get_trial_settings
 
 
 # Allow new students to create an account
+
+# =========================================
+# SECURE STUDENT REGISTRATION
+# =========================================
+
 def register(request):
 
-    # Redirect users who are already logged in
+    # Redirect authenticated users
     if request.user.is_authenticated:
+
         return redirect("home")
 
-    # Process the submitted registration form
     if request.method == "POST":
 
-        form = UserCreationForm(request.POST)
+        form = RegistrationForm(request.POST)
 
-        # Validate and save the new user
         if form.is_valid():
-            form.save()
 
-            # Redirect the user to the login page
-            return redirect("login")
+            try:
+
+                # Save the account securely
+                with transaction.atomic():
+
+                    form.save()
+
+            except IntegrityError:
+
+                # Handle simultaneous registrations
+                if email_already_registered(
+                    form.cleaned_data["email"]
+                ):
+
+                    form.add_error(
+                        "email",
+                        DUPLICATE_EMAIL_MESSAGE
+                    )
+
+                else:
+
+                    raise
+
+            else:
+
+                return redirect("login")
 
     else:
 
-        # Display an empty registration form
-        form = UserCreationForm()
+        form = RegistrationForm()
 
-    # Display the registration page
-    return render(request, "accounts/register.html", {
-        "form": form
-    })
-
+    return render(
+        request,
+        "accounts/register.html",
+        {"form": form}
+    )
 # =========================================
 # PERSONAL STUDENT DASHBOARD
 # =========================================
