@@ -1,0 +1,217 @@
+
+/* =========================================
+   MEMBERSHIP PAGE CONTAINER
+========================================= */
+
+.membership-container {
+    width: 100%;
+    max-width: 620px;
+    box-sizing: border-box;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+
+/* =========================================
+   MEMBERSHIP CARD
+========================================= */
+
+.membership-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+}
+
+.membership-card h1 {
+    color: var(--heading);
+    font-size: 28px;
+    line-height: 1.4;
+    margin: 15px 0;
+}
+
+.membership-card p {
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   MEMBERSHIP ICON
+========================================= */
+
+.membership-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 20px;
+    margin: 0 auto 22px;
+    background: var(--selected);
+    color: var(--primary);
+    font-size: 36px;
+}
+
+.membership-icon svg {
+    width: 38px;
+    height: 38px;
+}
+
+.membership-icon.expired {
+    background: var(--soft-background);
+    color: var(--muted-text);
+}
+
+.membership-eyebrow {
+    display: block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+
+/* =========================================
+   FREE TRIAL DURATION
+========================================= */
+
+.membership-trial-duration {
+    padding: 25px 15px;
+    margin: 25px 0;
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.membership-trial-duration strong {
+    display: block;
+    color: var(--primary);
+    font-size: 42px;
+    font-weight: 700;
+}
+
+.membership-trial-duration span {
+    display: block;
+    color: var(--muted-text);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   MEMBERSHIP FEATURES
+========================================= */
+
+.membership-features {
+    list-style: none;
+    padding: 0;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.membership-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--text);
+    font-size: 14px;
+    padding: 12px 0;
+}
+
+.membership-features li::before {
+    content: "\2713";
+    color: #15803D;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   MEMBERSHIP INFORMATION
+========================================= */
+
+.membership-information {
+    display: grid;
+    gap: 12px;
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin: 25px 0;
+}
+
+.membership-information span {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+.membership-information strong {
+    color: var(--heading);
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   MEMBERSHIP ACTION BUTTON
+========================================= */
+
+.membership-action {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+.membership-card .membership-note {
+    color: var(--muted-text);
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+
+/* =========================================
+   VALIDATION ERRORS
+========================================= */
+
+.membership-error {
+    background: #FEF2F2;
+    border: 1px solid #FCA5A5;
+    color: #B91C1C;
+    border-radius: 8px;
+    font-size: 13px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 600px) {
+
+    .membership-container {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .membership-card {
+        padding: 24px;
+    }
+
+    .membership-card h1 {
+        font-size: 24px;
+    }
+
+    .membership-trial-duration strong {
+        font-size: 36px;
+    }
+
+}

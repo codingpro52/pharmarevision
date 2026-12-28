@@ -1,0 +1,281 @@
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}My Account | PharmaRevision{% endblock %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'accounts/profile.css' %}?v=1">
+
+{% endblock %}
+
+{% block content %}
+
+<section class="profile-container">
+
+    <!-- Return to dashboard -->
+    <a href="{% url 'dashboard' %}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <!-- Page heading -->
+    <div class="profile-heading">
+
+        <span>ACCOUNT SETTINGS</span>
+
+        <h1>My Account</h1>
+
+        <p>
+            Manage your personal information
+            and account preferences.
+        </p>
+
+    </div>
+
+    <!-- Display success or notification messages -->
+    {% for message in messages %}
+
+        <div class="profile-message {{ message.tags }}"
+             role="status">
+
+            {{ message }}
+
+        </div>
+
+    {% endfor %}
+
+    <!-- Personal information card -->
+    <div class="profile-card">
+
+        <div class="profile-card-heading">
+
+            <!-- Profile icon -->
+            <div class="profile-avatar">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     aria-hidden="true">
+
+                    <circle cx="12" cy="8" r="4"/>
+
+                    <path d="M4 22v-3a8 8 0 0 1 16 0v3"/>
+
+                </svg>
+
+            </div>
+
+            <div>
+
+                <h2>Personal Information</h2>
+
+                <p>Manage your profile details.</p>
+
+            </div>
+
+        </div>
+
+        <!-- Read-only username -->
+        <div class="profile-field">
+
+            <label>Username</label>
+
+            <input type="text"
+                   value="{{ user.username }}"
+                   aria-label="Username"
+                   readonly>
+
+            <small>
+                Your username cannot currently be changed.
+            </small>
+
+        </div>
+
+        <!-- Personal details form -->
+        <form method="POST" class="profile-form">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <!-- First and last name -->
+            <div class="profile-name-grid">
+
+                <div class="profile-field">
+
+                    {{ form.first_name.label_tag }}
+
+                    {{ form.first_name }}
+
+                    {{ form.first_name.errors }}
+
+                </div>
+
+                <div class="profile-field">
+
+                    {{ form.last_name.label_tag }}
+
+                    {{ form.last_name }}
+
+                    {{ form.last_name.errors }}
+
+                </div>
+
+            </div>
+
+            <!-- Email address -->
+            <div class="profile-field">
+
+                {{ form.email.label_tag }}
+
+                {{ form.email }}
+
+                {{ form.email.errors }}
+
+                <small>
+                    Save your email address before requesting verification.
+                </small>
+
+            </div>
+
+            <!-- Confirm email changes with password -->
+            <div class="profile-field">
+
+                {{ form.current_password.label_tag }}
+
+                {{ form.current_password }}
+
+                {{ form.current_password.errors }}
+
+                <small>
+                    {{ form.current_password.help_text }}
+                </small>
+
+            </div>
+
+            <!-- Save account changes -->
+            <button type="submit" class="primary-btn">
+
+                Save Changes
+
+            </button>
+
+        </form>
+
+    </div>
+    <!-- =====================================
+        ACCOUNT SECURITY
+    ====================================== -->
+
+    <div class="profile-card">
+
+        <div class="profile-card-heading">
+
+            <!-- Security icon -->
+            <div class="profile-avatar">
+
+                <svg viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    aria-hidden="true">
+
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+
+                    <path d="m9 12 2 2 4-4"/>
+
+                </svg>
+
+            </div>
+
+            <div>
+
+                <h2>Account Security</h2>
+
+                <p>Manage your password and protect your account.</p>
+
+            </div>
+
+        </div>
+        <!-- Email verification settings -->
+        <div class="profile-verification">
+
+            <div class="profile-security-row">
+
+                <div>
+
+                    <h3>Email Verification</h3>
+
+                    {% if email_verified %}
+
+                        <p>{{ user.email }}</p>
+
+                        <span class="verification-status verified">
+                            ✓ Verified
+                        </span>
+
+                    {% elif user.email %}
+
+                        <p>{{ user.email }}</p>
+
+                        <span class="verification-status unverified">
+                            Not Verified
+                        </span>
+
+                    {% else %}
+
+                        <p>No email address has been added.</p>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Send verification request -->
+                {% if user.email and not email_verified %}
+
+                    <form method="POST"
+                        action="{% url 'send_verification_email' %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="primary-btn">
+
+                            Send Verification Email
+
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+</div>
+        <!-- Password management -->
+        <div class="profile-security-row">
+
+            <div>
+
+                <h3>Password</h3>
+
+                <p>
+                    Keep your account secure with a strong password.
+                </p>
+
+            </div>
+
+            <a href="{% url 'change_password' %}"
+            class="secondary-btn">
+
+                Change Password →
+
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

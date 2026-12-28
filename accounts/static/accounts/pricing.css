@@ -1,0 +1,471 @@
+
+/* =========================================
+   PRICING PAGE CONTAINER
+========================================= */
+
+.pricing-container {
+    width: 100%;
+    max-width: 1350px;
+    box-sizing: border-box;
+    margin: 50px auto;
+    padding: 0 28px;
+}
+
+
+/* =========================================
+   PRICING PAGE HEADING
+========================================= */
+
+.pricing-heading {
+    text-align: center;
+    margin: 30px auto 45px;
+}
+
+.pricing-eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.pricing-heading h1 {
+    color: var(--heading);
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.3;
+    margin: 15px 0;
+}
+
+.pricing-heading p {
+    color: var(--muted-text);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   ACTIVE MEMBERSHIP NOTICE
+========================================= */
+
+.pricing-active-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 22px;
+    margin-bottom: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.pricing-active-notice strong {
+    color: var(--primary);
+    font-size: 15px;
+}
+
+.pricing-active-notice p {
+    color: var(--muted-text);
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+
+/* =========================================
+   MEMBERSHIP CARD GRID
+========================================= */
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pricing-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(6, 43, 80, 0.09);
+}
+
+.pricing-card h2 {
+    color: var(--heading);
+    font-size: 21px;
+    margin: 0 0 10px;
+}
+
+.pricing-duration {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   MEMBERSHIP PRICE
+========================================= */
+
+.pricing-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    color: var(--primary);
+    margin-top: 25px;
+}
+
+.pricing-amount > span {
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.pricing-amount strong {
+    font-size: clamp(30px, 3vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.pricing-billing {
+    color: var(--muted-text);
+    font-size: 13px;
+    margin: 8px 0 18px;
+}
+
+
+/* Membership savings */
+
+/* Membership savings */
+.pricing-saving {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 60px;
+    padding: 12px;
+    color: #15803D;
+    background: #F0FDF4;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* Monthly equivalent */
+
+.pricing-equivalent {
+    display: grid;
+    gap: 7px;
+    padding: 18px 0;
+    margin-top: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.pricing-equivalent strong {
+    color: var(--heading);
+    font-size: 17px;
+}
+
+.pricing-equivalent span {
+    color: var(--muted-text);
+    font-size: 11px;
+}
+
+
+/* =========================================
+   MEMBERSHIP CARD FEATURES
+========================================= */
+
+.pricing-card-features {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0;
+}
+
+.pricing-card-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.pricing-card-features li::before {
+    content: "\2713";
+    color: #15803D;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   MEMBERSHIP PLAN BUTTON
+========================================= */
+
+.pricing-card-action {
+    margin-top: auto;
+}
+
+.pricing-plan-button {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 8px;
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.pricing-plan-button:disabled {
+    background: var(--selected);
+    color: var(--muted-text);
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   SHARED MEMBERSHIP FEATURES
+========================================= */
+
+.pricing-features-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 35px;
+    margin-top: 35px;
+}
+
+.pricing-features-section > h2 {
+    color: var(--heading);
+    text-align: center;
+    font-size: 25px;
+    margin: 0 0 12px;
+}
+
+.pricing-features-section > p {
+    color: var(--muted-text);
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.pricing-features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.pricing-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.pricing-feature > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    background: var(--selected);
+    color: var(--primary);
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.pricing-feature h3 {
+    color: var(--heading);
+    font-size: 15px;
+    margin: 3px 0 10px;
+}
+
+.pricing-feature p {
+    color: var(--muted-text);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* =========================================
+   FREE TRIAL BANNER
+========================================= */
+
+.pricing-trial-banner {
+    background: linear-gradient(
+        120deg,
+        var(--navbar),
+        var(--primary)
+    );
+    border-radius: 16px;
+    padding: 40px 25px;
+    text-align: center;
+    margin-top: 35px;
+}
+
+.pricing-trial-eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.pricing-trial-banner h2 {
+    color: #FFFFFF;
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.pricing-trial-banner p {
+    color: #D5E2EF;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.pricing-trial-button {
+    display: inline-block;
+    padding: 13px 22px;
+    background: #FFFFFF;
+    color: var(--primary);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.pricing-trial-button:hover {
+    background: var(--selected);
+}
+
+
+/* =========================================
+   FREQUENTLY ASKED QUESTIONS
+========================================= */
+
+.pricing-faq {
+    max-width: 850px;
+    margin: 50px auto 20px;
+}
+
+.pricing-faq h2 {
+    color: var(--heading);
+    font-size: 25px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.pricing-faq details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 12px;
+}
+
+.pricing-faq summary {
+    color: var(--heading);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.pricing-faq details p {
+    color: var(--muted-text);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   EMPTY MEMBERSHIP STATE
+========================================= */
+
+.pricing-empty {
+    grid-column: 1 / -1;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pricing-features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 600px) {
+
+    .pricing-container {
+        padding: 0 15px;
+        margin: 25px auto;
+    }
+
+    .pricing-heading {
+        margin-bottom: 28px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-card {
+        padding: 25px;
+    }
+
+    .pricing-features-section {
+        padding: 22px;
+    }
+
+    .pricing-features-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .pricing-trial-banner {
+        padding: 30px 18px;
+    }
+
+    .pricing-trial-banner h2 {
+        font-size: 23px;
+    }
+
+    .pricing-faq details {
+        padding: 16px;
+    }
+
+}

@@ -1,0 +1,582 @@
+/* =========================================
+   MOCK EXAMINATION RESULTS LAYOUT
+========================================= */
+
+.mock-results-container {
+    max-width: 1000px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 35px auto;
+    padding: 0 24px;
+}
+
+
+/* =========================================
+   EXAMINATION SCORE SUMMARY
+========================================= */
+
+.mock-results-summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 35px 25px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.mock-results-eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.mock-results-summary h1 {
+    color: var(--heading);
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.mock-results-summary h2 {
+    color: var(--heading);
+    font-size: 22px;
+    margin: 15px 0;
+}
+
+.mock-results-summary p {
+    color: var(--muted-text);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   CIRCULAR EXAMINATION SCORE
+========================================= */
+
+.mock-score-circle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 160px;
+    height: 160px;
+    margin: 30px auto;
+    border-radius: 50%;
+
+    /* Fill the circle according to the examination score */
+    background: conic-gradient(
+        var(--primary) var(--exam-score),
+        var(--selected) 0
+    );
+}
+
+.mock-score-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 138px;
+    height: 138px;
+    background: var(--surface);
+    border-radius: 50%;
+}
+
+.mock-score-inner strong {
+    color: var(--primary);
+    font-size: 38px;
+    font-weight: 700;
+}
+
+.mock-score-inner span {
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   PERFORMANCE STATISTICS
+========================================= */
+
+.mock-results-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.mock-result-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 18px;
+    text-align: center;
+}
+
+.mock-result-stat strong {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.mock-result-stat span {
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+.result-correct strong {
+    color: #15803D;
+}
+
+.result-incorrect strong {
+    color: #DC2626;
+}
+
+.result-unanswered strong {
+    color: var(--muted-text);
+}
+
+.result-accuracy strong {
+    color: var(--primary);
+}
+
+
+/* =========================================
+   RESULTS PAGE ACTIONS
+========================================= */
+
+.mock-results-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0 40px;
+}
+
+.mock-result-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    color: var(--primary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.mock-result-secondary:hover {
+    background: var(--selected);
+}
+
+
+/* =========================================
+   ANSWER REVIEW SECTION
+========================================= */
+
+.mock-review-section {
+    scroll-margin-top: 25px;
+}
+
+.mock-review-section h2 {
+    color: var(--heading);
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.mock-review-description {
+    color: var(--muted-text);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+
+/* Answer review filters */
+.mock-review-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.mock-review-filters a {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted-text);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.mock-review-filters a:hover {
+    background: var(--selected);
+}
+
+.mock-review-filters a.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+
+/* =========================================
+   INDIVIDUAL QUESTION REVIEW
+========================================= */
+
+.mock-review-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 22px;
+}
+
+.mock-review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.mock-review-topic {
+    color: var(--muted-text);
+    font-size: 12px;
+    margin: 15px 0;
+}
+
+.mock-review-card h3 {
+    color: var(--heading);
+    font-size: 19px;
+    line-height: 1.6;
+    margin: 15px 0 22px;
+}
+
+
+/* Question outcome labels */
+.review-status {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.review-status.correct {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.review-status.incorrect {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+.review-status.unanswered {
+    background: var(--soft-background);
+    color: var(--muted-text);
+}
+
+
+/* =========================================
+   REVIEW ANSWER OPTIONS
+========================================= */
+
+.mock-review-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mock-review-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* Highlight the correct answer */
+.mock-review-option.correct-option {
+    background: #F0FDF4;
+    border-color: #86EFAC;
+    color: #166534;
+}
+
+/* Highlight an incorrect selected answer */
+.mock-review-option.incorrect-option {
+    background: #FEF2F2;
+    border-color: #FCA5A5;
+    color: #B91C1C;
+}
+
+/* Answer identification labels */
+.mock-option-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.mock-option-labels small {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   QUESTION EXPLANATIONS AND REFERENCES
+========================================= */
+
+.mock-review-explanation {
+    background: var(--soft-background);
+    border-left: 3px solid var(--primary);
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 22px;
+}
+
+.mock-review-explanation h4 {
+    color: var(--primary);
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.mock-review-explanation p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.mock-review-reference {
+    color: var(--muted-text);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    margin-top: 18px;
+}
+
+.mock-review-empty {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    color: var(--muted-text);
+}
+
+/* =========================================
+   EXAM PERFORMANCE BREAKDOWN
+========================================= */
+
+.mock-performance-section {
+    margin: 35px 0;
+}
+
+.mock-performance-section h2 {
+    color: var(--heading);
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.mock-performance-description {
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+
+/* Topic and subtopic layout */
+.mock-performance-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.mock-performance-panel {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.mock-performance-panel h3 {
+    color: var(--heading);
+    font-size: 19px;
+    margin: 0 0 20px;
+}
+
+
+/* Individual performance item */
+.mock-performance-item {
+    --performance-color: var(--primary);
+
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.mock-performance-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.mock-performance-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mock-performance-row strong {
+    color: var(--heading);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.mock-performance-row small {
+    color: var(--muted-text);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.mock-performance-topic {
+    display: block;
+    color: var(--muted-text);
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+
+/* Performance categories */
+.mock-performance-item.strong {
+    --performance-color: #15803D;
+}
+
+.mock-performance-item.developing {
+    --performance-color: #D97706;
+}
+
+.mock-performance-item.weak {
+    --performance-color: #DC2626;
+}
+
+.mock-performance-item.limited {
+    --performance-color: var(--muted-text);
+}
+
+.mock-performance-row .mock-performance-score,
+.mock-performance-row .mock-performance-level {
+    color: var(--performance-color);
+}
+
+.mock-performance-score {
+    flex-shrink: 0;
+}
+
+
+/* Performance progress bars */
+.mock-performance-item progress {
+    display: block;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 9px;
+    border: none;
+    border-radius: 10px;
+    background: var(--selected);
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.mock-performance-item progress::-webkit-progress-bar {
+    background: var(--selected);
+    border-radius: 10px;
+}
+
+.mock-performance-item progress::-webkit-progress-value {
+    background: var(--performance-color);
+    border-radius: 10px;
+}
+
+.mock-performance-item progress::-moz-progress-bar {
+    background: var(--performance-color);
+    border-radius: 10px;
+}
+
+
+/* Performance interpretation note */
+.mock-performance-note {
+    color: var(--muted-text);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 16px;
+}
+
+
+/* =========================================
+   RESPONSIVE RESULTS PAGE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .mock-results-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mock-results-container {
+        padding: 0 15px;
+        margin: 20px auto;
+    }
+
+    .mock-results-summary {
+        padding: 25px 18px;
+    }
+
+    .mock-results-summary h1 {
+        font-size: 25px;
+    }
+
+    .mock-review-card {
+        padding: 20px;
+    }
+
+    .mock-review-card h3 {
+        font-size: 17px;
+    }
+
+    .mock-review-filters a {
+        font-size: 12px;
+        padding: 9px 12px;
+    }
+
+    .mock-review-option {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    /* Mobile performance breakdown */
+    .mock-performance-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .mock-performance-panel {
+        padding: 18px;
+    }
+
+    .mock-performance-section h2 {
+        font-size: 22px;
+    }
+
+    .mock-performance-row small {
+        font-size: 11px;
+    }
+}

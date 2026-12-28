@@ -1,0 +1,447 @@
+/* =========================================
+   MOCK EXAMINATION HISTORY
+========================================= */
+
+.mock-history-container {
+    width: 100%;
+    max-width: 1100px;
+    box-sizing: border-box;
+    margin: 35px auto;
+    padding: 0 24px;
+}
+
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.mock-history-heading {
+    margin: 30px 0;
+}
+
+.mock-history-eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.mock-history-heading h1 {
+    color: var(--heading);
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.mock-history-heading p {
+    color: var(--muted-text);
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   EXAMINATION FILTERS
+========================================= */
+
+.mock-history-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 25px;
+}
+
+/* Individual filter field */
+.mock-history-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.mock-history-field label {
+    color: var(--heading);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mock-history-field select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.mock-history-field select:focus {
+    outline: 1px solid var(--primary);
+    border-color: var(--primary);
+}
+
+/* Apply and reset controls */
+.mock-history-filter-actions {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.mock-history-filter-actions .primary-btn {
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 12px 18px;
+    font-size: 13px;
+}
+
+/* Secondary buttons */
+.mock-history-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--primary);
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.mock-history-secondary:hover {
+    background: var(--selected);
+}
+
+/* Number of matching attempts */
+.mock-history-count {
+    color: var(--muted-text);
+    font-size: 14px;
+    margin: 25px 0 18px;
+}
+
+
+/* =========================================
+   EXAMINATION HISTORY CARDS
+========================================= */
+
+.mock-history-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 20px;
+}
+
+.mock-history-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.mock-history-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mock-history-card-info h2 {
+    color: var(--heading);
+    font-size: 21px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    margin: 12px 0;
+}
+
+.mock-history-card-info p {
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   EXAMINATION STATUS
+========================================= */
+
+.mock-history-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mock-history-status.submitted {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.mock-history-status.expired {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.mock-history-status.in_progress {
+    background: var(--selected);
+    color: var(--primary);
+}
+
+
+/* =========================================
+   CIRCULAR EXAMINATION SCORE
+========================================= */
+
+.mock-history-score {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        var(--primary) var(--history-score),
+        var(--selected) 0
+    );
+}
+
+.mock-history-score-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    background: var(--surface);
+    border-radius: 50%;
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   EXAMINATION STATISTICS
+========================================= */
+
+.mock-history-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.mock-history-stats.unfinished {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Individual statistic */
+.mock-history-stats > div {
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 10px;
+    text-align: center;
+}
+
+.mock-history-stats strong {
+    display: block;
+    color: var(--primary);
+    font-size: 22px;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.mock-history-stats span {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+.mock-history-stats .history-correct strong {
+    color: #15803D;
+}
+
+.mock-history-stats .history-incorrect strong {
+    color: #DC2626;
+}
+
+
+/* =========================================
+   PERSONAL BEST AND IMPROVEMENT
+========================================= */
+
+.mock-history-achievements {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.mock-history-best {
+    color: var(--muted-text);
+}
+
+.mock-history-best strong {
+    color: var(--heading);
+}
+
+.history-improved {
+    color: #15803D;
+    font-weight: 600;
+}
+
+.history-decreased {
+    color: #DC2626;
+    font-weight: 600;
+}
+
+.history-no-change {
+    color: var(--muted-text);
+}
+
+
+/* =========================================
+   EXAMINATION CARD ACTIONS
+========================================= */
+
+.mock-history-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.mock-history-active-message {
+    color: var(--primary);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   EMPTY STATE AND PAGINATION
+========================================= */
+
+.mock-history-empty {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 40px 25px;
+    text-align: center;
+}
+
+.mock-history-empty p {
+    color: var(--muted-text);
+    line-height: 1.7;
+    margin: 15px 0 25px;
+}
+
+.mock-history-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.mock-history-pagination span {
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 850px) {
+
+    .mock-history-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mock-history-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 600px) {
+
+    .mock-history-container {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    .mock-history-heading h1 {
+        font-size: 28px;
+    }
+
+    .mock-history-filters {
+        padding: 18px;
+        gap: 15px;
+    }
+
+    .mock-history-filter-actions {
+        grid-column: 1 / -1;
+    }
+
+    .mock-history-card {
+        padding: 20px;
+    }
+
+    .mock-history-card-header {
+        gap: 12px;
+    }
+
+    .mock-history-card-info h2 {
+        font-size: 17px;
+    }
+
+    .mock-history-score {
+        width: 70px;
+        height: 70px;
+    }
+
+    .mock-history-score-inner {
+        width: 58px;
+        height: 58px;
+        font-size: 18px;
+    }
+
+    .mock-history-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mock-history-stats.unfinished {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mock-history-stats strong {
+        font-size: 19px;
+    }
+
+    .mock-history-stats span {
+        font-size: 11px;
+    }
+
+    .mock-history-card-actions .primary-btn {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}

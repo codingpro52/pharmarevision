@@ -1,0 +1,211 @@
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}
+    {{ subtopic.name }} | PharmaRevision
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'questionbank/overview.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+
+<section class="overview-container">
+
+    <!-- Return to subtopics -->
+    <a href="{% url 'subtopics' subtopic.topic.id %}"
+       class="overview-back">
+        &larr; Back to {{ subtopic.topic.name }}
+    </a>
+
+    <div class="overview-card">
+
+        <!-- Quiz heading -->
+        <div class="overview-heading">
+
+            <span class="overview-category">
+                {{ subtopic.topic.name }}
+            </span>
+
+            <h1>{{ subtopic.name }}</h1>
+
+            <p>
+                Strengthen your knowledge and track your performance.
+            </p>
+
+        </div>
+
+        <!-- General quiz information -->
+        <div class="overview-info">
+
+            <span>{{ total_questions }} Questions</span>
+
+            <span>Untimed Practice</span>
+
+            <span>{{ flagged_count }} Flagged</span>
+
+        </div>
+
+        {% if not total_questions %}
+
+            <div class="overview-notice">
+                Questions will be available soon.
+            </div>
+
+        {% elif status == "not_started" %}
+
+            <!-- New student -->
+            <div class="overview-notice">
+
+                <span class="overview-status">
+                    NOT STARTED
+                </span>
+
+                <h2>Ready to begin?</h2>
+
+                <p>
+                    Practice at your own pace. Your answers
+                    and progress will be saved automatically.
+                </p>
+
+            </div>
+
+            <a href="{% url 'quiz' subtopic.id %}"
+               class="primary-btn">
+                Start Practice &rarr;
+            </a>
+
+        {% else %}
+
+            <!-- Display previous progress -->
+            <div class="overview-notice">
+
+                {% if status == "in_progress" %}
+
+                    <span class="overview-status">
+                        IN PROGRESS
+                    </span>
+
+                    <h2>Continue where you left off</h2>
+
+                    <p>
+                        Your previous progress has been saved.
+                    </p>
+
+                {% else %}
+
+                    <span class="overview-status completed">
+                        COMPLETED
+                    </span>
+
+                    <h2>Practice completed!</h2>
+
+                    <p>
+                        Review your performance or start a new attempt.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+            <!-- Performance statistics -->
+            <div class="overview-stats">
+
+                <div class="overview-stat">
+                    <span>Answered</span>
+                    <strong>
+                        {{ answered_count }}/{{ total_questions }}
+                    </strong>
+                </div>
+
+                <div class="overview-stat stat-correct">
+                    <span>Correct</span>
+                    <strong>{{ correct_count }}</strong>
+                </div>
+
+                <div class="overview-stat stat-incorrect">
+                    <span>Incorrect</span>
+                    <strong>{{ incorrect_count }}</strong>
+                </div>
+
+                <div class="overview-stat">
+                    <span>Accuracy</span>
+                    <strong>{{ accuracy }}%</strong>
+                </div>
+
+                <div class="overview-stat">
+                    <span>Overall Score</span>
+                    <strong>{{ score }}%</strong>
+                </div>
+
+                <div class="overview-stat">
+                    <span>Total Attempts</span>
+                    <strong>{{ attempt_count }}</strong>
+                </div>
+
+            </div>
+
+            <!-- Progress bar -->
+            <div class="overview-progress">
+
+                <div class="overview-progress-label">
+                    <span>Practice Progress</span>
+                    <strong>{{ progress }}%</strong>
+                </div>
+
+                <progress value="{{ progress }}" max="100">
+                    {{ progress }}%
+                </progress>
+
+            </div>
+
+            <!-- Last saved activity -->
+            <p class="overview-last-active">
+                Last activity:
+                {{ attempt.updated_at|date:"d M Y, H:i" }}
+            </p>
+
+            <!-- Available actions -->
+            <div class="overview-actions">
+
+                {% if status == "in_progress" %}
+
+                    <a href="{% url 'quiz_question' subtopic.id resume_question %}"
+                       class="primary-btn">
+                        Continue Practice &rarr;
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'quiz_question' subtopic.id finish_question %}"
+                       class="primary-btn">
+                        Review Previous Attempt
+                    </a>
+
+                {% endif %}
+
+                <!-- Start a fresh attempt -->
+                <form method="POST"
+                      action="{% url 'restart_quiz' subtopic.id %}"
+                      onsubmit="return confirm('Start a new attempt? Your previous performance history and flagged questions will be preserved.');">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="overview-secondary-btn">
+                        Start New Attempt
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

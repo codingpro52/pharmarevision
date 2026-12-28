@@ -1,0 +1,136 @@
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}Bookmarked Question | PharmaRevision{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'questionbank/bookmarked.css' %}?v=2">
+{% endblock %}
+
+{% block content %}
+
+<section class="bookmark-detail-container">
+
+    <!-- Return to bookmarks -->
+    <a href="{% url 'bookmarked_questions' %}"
+       class="back-link">
+
+        ← Back to Bookmarks
+
+    </a>
+
+    <div class="bookmark-detail-card">
+
+        <!-- Question category -->
+        <div class="bookmark-detail-header">
+
+            <span class="bookmarked-category">
+
+                {{ question.subtopic.topic.name }}
+                /
+                {{ question.subtopic.name }}
+
+            </span>
+
+            <span class="difficulty-badge">
+
+                {{ question.get_difficulty_display }}
+
+            </span>
+
+        </div>
+
+        <!-- Display the question -->
+        <h2 class="question-text">
+
+            {{ question.question_text }}
+
+        </h2>
+
+        <!-- Display available answer options -->
+        <div class="bookmark-answer-options">
+
+            {% for option in options %}
+
+                <div class="bookmark-answer-option">
+
+                    <strong>{{ forloop.counter }}.</strong>
+
+                    <span>{{ option.answer_text }}</span>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Reveal the answer and explanation -->
+        <details class="bookmark-reveal">
+
+            <summary>Reveal Answer & Explanation</summary>
+
+            <div class="bookmark-feedback">
+
+                <!-- Correct answer -->
+                <h3 class="correct-text">✓ Correct Answer</h3>
+
+                {% for option in correct_options %}
+
+                    <p>{{ option.answer_text }}</p>
+
+                {% endfor %}
+
+                <!-- Question explanation -->
+                <h3>Explanation</h3>
+
+                <p>{{ question.explanation }}</p>
+
+                <!-- Question reference -->
+                {% if question.reference %}
+
+                    <div class="reference-box">
+
+                        <strong>Reference</strong>
+
+                        <p>{{ question.reference|urlize }}</p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </details>
+
+        <!-- Bookmark management -->
+        <div class="bookmark-detail-footer">
+
+            <a href="{% url 'bookmarked_questions' %}"
+               class="secondary-btn">
+
+                Back to Bookmarks
+
+            </a>
+
+            <form method="POST"
+                  action="{% url 'remove_bookmark' question.id %}">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="remove-bookmark-btn">
+
+                    Remove Bookmark
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

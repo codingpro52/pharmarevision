@@ -1,0 +1,399 @@
+/* =========================================
+   PERSONAL ACCOUNT SETTINGS
+========================================= */
+
+/* Main account container */
+.profile-container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Page heading */
+.profile-heading {
+    margin-bottom: 30px;
+}
+
+.profile-heading > span {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.profile-heading h1 {
+    color: var(--heading);
+    font-size: 36px;
+    margin: 8px 0;
+}
+
+.profile-heading p {
+    color: var(--muted-text);
+}
+
+/* Account information card */
+.profile-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+/* Card heading */
+.profile-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-card-heading h2 {
+    color: var(--heading);
+    font-size: 22px;
+}
+
+.profile-card-heading p {
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+/* Profile avatar */
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    background: var(--selected);
+    color: var(--primary);
+    border-radius: 50%;
+}
+
+.profile-avatar svg {
+    width: 30px;
+    height: 30px;
+}
+
+/* First and last name layout */
+.profile-name-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Individual form fields */
+.profile-field {
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.profile-field label {
+    display: block;
+    color: var(--heading);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Form input styling */
+.profile-field input {
+    width: 100%;
+    padding: 13px 15px;
+    background: var(--soft-background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* Focused input */
+.profile-field input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--selected);
+}
+
+/* Read-only username */
+.profile-field input[readonly] {
+    background: var(--background);
+    color: var(--muted-text);
+    cursor: default;
+}
+
+/* Field descriptions */
+.profile-field small {
+    display: block;
+    color: var(--muted-text);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* Form validation errors */
+.profile-card .errorlist {
+    color: #dc2626;
+    font-size: 13px;
+    list-style: none;
+    margin-top: 8px;
+}
+
+/* Notification message */
+.profile-message {
+    background: var(--selected);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+/* Successful account update */
+.profile-message.success {
+    background: #f0fdf4;
+    color: #166534;
+    border-color: #86efac;
+}
+
+/* =========================================
+   ACCOUNT SECURITY AND PASSWORD MANAGEMENT
+========================================= */
+
+/* Security settings row */
+.profile-security-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Security setting heading */
+.profile-security-row h3 {
+    color: var(--heading);
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+/* Security setting description */
+.profile-security-row p {
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+/* Password requirements container */
+.password-requirements {
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-top: 12px;
+    color: var(--muted-text);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Password validation requirements */
+.password-requirements ul {
+    padding-left: 18px;
+    margin: 0;
+}
+
+/* Password form controls */
+.profile-form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* =========================================
+   EMAIL VERIFICATION
+========================================= */
+
+/* Email verification settings section */
+.profile-verification {
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Email verification status */
+.verification-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* Successfully verified email */
+.verification-status.verified {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Email awaiting verification */
+.verification-status.unverified {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Verification page description */
+.verification-description {
+    color: var(--muted-text);
+    margin: 15px 0;
+}
+
+/* Display the email being verified */
+.verification-address {
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--heading);
+    font-weight: 600;
+    padding: 18px;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Verification button */
+.profile-verification .primary-btn {
+    font-size: 13px;
+}
+/* =========================================
+   RESPONSIVE ACCOUNT SETTINGS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .profile-container {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    .profile-heading h1 {
+        font-size: 28px;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-name-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .profile-form .primary-btn {
+        width: 100%;
+    }
+    /* Account security controls on mobile */
+    .profile-security-row {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    /* Stack password form controls */
+    .profile-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .profile-form-actions .secondary-btn {
+        text-align: center;
+    }
+      /* Full-width verification button on mobile */
+    .profile-verification form,
+    .profile-verification .primary-btn {
+        width: 100%;
+    }
+
+    /* Mobile password recovery layout */
+    .recovery-result {
+        padding: 25px 20px;
+    }
+
+    .recovery-result h1 {
+        font-size: 24px;
+    }
+
+    .recovery-container .primary-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* =========================================
+   PASSWORD RECOVERY
+========================================= */
+
+/* Narrower layout for recovery pages */
+.recovery-container {
+    max-width: 600px;
+}
+
+/* Recovery descriptions */
+.recovery-description {
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 15px 0 25px;
+}
+
+/* Return and retry links */
+.recovery-back-link {
+    display: block;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 22px;
+}
+
+/* Confirmation pages */
+.recovery-result {
+    text-align: center;
+    padding: 40px 30px;
+}
+
+.recovery-result h1 {
+    color: var(--heading);
+    font-size: 28px;
+}
+
+.recovery-result p {
+    color: var(--muted-text);
+    line-height: 1.8;
+    font-size: 14px;
+    margin: 20px 0;
+}
+
+/* Recovery icons */
+.recovery-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    background: var(--selected);
+    color: var(--primary);
+    border-radius: 50%;
+    margin: 0 auto 25px;
+}
+
+.recovery-icon svg {
+    width: 38px;
+    height: 38px;
+}
+
+/* Successful password reset */
+.recovery-success {
+    background: #dcfce7;
+    color: #166534;
+}

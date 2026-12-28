@@ -1,0 +1,54 @@
+{% extends 'questionbank/base.html' %}
+
+{% block title %}{{ topic.name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+
+    <a href="{% url 'topics' %}" class="back-link">
+        ← Back to Question Bank
+    </a>
+
+    <h1>{{ topic.name }}</h1>
+
+    <p>Choose a subtopic to practise.</p>
+
+</section>
+
+<section class="features">
+
+    <div class="card-container">
+
+        {% for subtopic in subtopics %}
+
+        <div class="card topic-card">
+
+            <!-- Clickable card that opens the selected quiz -->
+<a href="{% url 'quiz_overview' subtopic.id %}" class="card topic-card">
+
+    <!-- Subtopic category label -->
+    <span class="topic-label">PRACTICE QUESTIONS</span>
+
+    <!-- Display the subtopic name -->
+    <h3>{{ subtopic.name }}</h3>
+
+    <!-- Display the number of available questions -->
+    <p>{{ subtopic.questions.count }} questions</p>
+
+    <!-- Start quiz button text -->
+    <span class="card-link">Start practising →</span>
+
+</a>
+
+        </div>
+
+        {% empty %}
+            <p>No subtopics available yet.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

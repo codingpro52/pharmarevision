@@ -1,0 +1,80 @@
+# =========================================
+# PYTHON VIRTUAL ENVIRONMENTS
+# =========================================
+
+venv/
+venv315/
+.venv/
+env/
+
+
+# =========================================
+# PYTHON CACHE FILES
+# =========================================
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+
+# =========================================
+# LOCAL DATABASES AND BACKUPS
+# =========================================
+
+*.sqlite3
+*.sqlite3-*
+*.db
+*.sql
+*.dump
+*.bak
+*.backup
+*.zip
+
+
+# =========================================
+# PRIVATE QUESTION DATA
+# =========================================
+
+question_data/
+private_exports/
+
+
+# =========================================
+# SECRET KEYS AND ENVIRONMENT VARIABLES
+# =========================================
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+local_settings.py
+
+
+# =========================================
+# GENERATED STATIC AND MEDIA FILES
+# =========================================
+
+staticfiles/
+media/
+
+
+# =========================================
+# MACOS AND EDITOR FILES
+# =========================================
+
+.DS_Store
+.vscode/
+.idea/
+
+
+# =========================================
+# LOGS AND TEST CACHE
+# =========================================
+
+*.log
+.coverage
+htmlcov/
+.pytest_cache/

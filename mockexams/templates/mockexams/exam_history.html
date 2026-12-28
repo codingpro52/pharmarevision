@@ -1,0 +1,530 @@
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}
+    Mock Exam History | PharmaRevision
+{% endblock %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'mockexams/mock_history.css' %}?v=1">
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="mock-history-container">
+
+    <!-- Return to available examinations -->
+    <a href="{% url 'mockexams:exam_list' %}"
+       class="back-link">
+
+        ← All Mock Exams
+
+    </a>
+
+
+    <!-- =====================================
+         PAGE HEADING
+    ====================================== -->
+
+    <div class="mock-history-heading">
+
+        <span class="mock-history-eyebrow">
+
+            YOUR EXAMINATION PROGRESS
+
+        </span>
+
+        <h1>Mock Exam History</h1>
+
+        <p>
+            Review your previous attempts and track
+            your examination performance over time.
+        </p>
+
+    </div>
+
+
+    <!-- =====================================
+         EXAMINATION HISTORY FILTERS
+    ====================================== -->
+
+    <form method="GET" class="mock-history-filters">
+
+        <!-- Filter by examination -->
+        <div class="mock-history-field">
+
+            <label for="history-exam">
+                Examination
+            </label>
+
+            <select name="exam" id="history-exam">
+
+                <option value="">
+                    All examinations
+                </option>
+
+                {% for exam in exam_choices %}
+
+                    <option value="{{ exam.id }}"
+                        {% if selected_exam == exam.id %}
+                            selected
+                        {% endif %}>
+
+                        {{ exam.title }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- Filter by examination status -->
+        <div class="mock-history-field">
+
+            <label for="history-status">
+                Status
+            </label>
+
+            <select name="status" id="history-status">
+
+                <option value="all"
+                    {% if status_filter == 'all' %}selected{% endif %}>
+                    All attempts
+                </option>
+
+                <option value="submitted"
+                    {% if status_filter == 'submitted' %}selected{% endif %}>
+                    Submitted
+                </option>
+
+                <option value="expired"
+                    {% if status_filter == 'expired' %}selected{% endif %}>
+                    Time expired
+                </option>
+
+                <option value="in_progress"
+                    {% if status_filter == 'in_progress' %}selected{% endif %}>
+                    In progress
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Filter by date -->
+        <div class="mock-history-field">
+
+            <label for="history-period">
+                Date Range
+            </label>
+
+            <select name="period" id="history-period">
+
+                <option value="all"
+                    {% if period_filter == 'all' %}selected{% endif %}>
+                    All time
+                </option>
+
+                <option value="7"
+                    {% if period_filter == '7' %}selected{% endif %}>
+                    Last 7 days
+                </option>
+
+                <option value="30"
+                    {% if period_filter == '30' %}selected{% endif %}>
+                    Last 30 days
+                </option>
+
+                <option value="90"
+                    {% if period_filter == '90' %}selected{% endif %}>
+                    Last 90 days
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Filter by examination score -->
+        <div class="mock-history-field">
+
+            <label for="history-performance">
+                Performance
+            </label>
+
+            <select name="performance"
+                    id="history-performance">
+
+                <option value="all"
+                    {% if performance_filter == 'all' %}selected{% endif %}>
+                    All scores
+                </option>
+
+                <option value="high"
+                    {% if performance_filter == 'high' %}selected{% endif %}>
+                    80% and above
+                </option>
+
+                <option value="medium"
+                    {% if performance_filter == 'medium' %}selected{% endif %}>
+                    60% – 79%
+                </option>
+
+                <option value="low"
+                    {% if performance_filter == 'low' %}selected{% endif %}>
+                    Below 60%
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Sort examination attempts -->
+        <div class="mock-history-field">
+
+            <label for="history-sort">
+                Sort By
+            </label>
+
+            <select name="sort" id="history-sort">
+
+                <option value="recent"
+                    {% if sort_filter == 'recent' %}selected{% endif %}>
+                    Most recent
+                </option>
+
+                <option value="oldest"
+                    {% if sort_filter == 'oldest' %}selected{% endif %}>
+                    Oldest first
+                </option>
+
+                <option value="highest"
+                    {% if sort_filter == 'highest' %}selected{% endif %}>
+                    Highest score
+                </option>
+
+                <option value="lowest"
+                    {% if sort_filter == 'lowest' %}selected{% endif %}>
+                    Lowest score
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Apply or reset filters -->
+        <div class="mock-history-filter-actions">
+
+            <button type="submit" class="primary-btn">
+
+                Apply Filters
+
+            </button>
+
+            <a href="{% url 'mockexams:exam_history' %}"
+               class="mock-history-secondary">
+
+                Reset
+
+            </a>
+
+        </div>
+
+    </form>
+
+
+    <!-- Number of matching attempts -->
+    <p class="mock-history-count">
+
+        {{ page_obj.paginator.count }}
+        examination attempt{{ page_obj.paginator.count|pluralize }}
+
+    </p>
+
+
+    <!-- =====================================
+         INDIVIDUAL EXAMINATION ATTEMPTS
+    ====================================== -->
+
+    {% for attempt in attempts %}
+
+        <article class="mock-history-card">
+
+            <div class="mock-history-card-header">
+
+                <div class="mock-history-card-info">
+
+                    <!-- Examination status -->
+                    <span class="mock-history-status {{ attempt.status }}">
+
+                        {{ attempt.get_status_display }}
+
+                    </span>
+
+                    <!-- Original examination title -->
+                    <h2>{{ attempt.exam_title }}</h2>
+
+                    <p>
+
+                        {{ attempt.started_at|date:"d M Y, H:i" }}
+
+                        ·
+
+                        {{ attempt.total_questions }} questions
+
+                    </p>
+
+                </div>
+
+
+                <!-- Show scores only for finished exams -->
+                {% if attempt.is_finished %}
+
+                    <div class="mock-history-score"
+                         style="--history-score: {{ attempt.score }}%;">
+
+                        <div class="mock-history-score-inner">
+
+                            {{ attempt.score }}%
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            {% if attempt.is_finished %}
+
+                <!-- Completed examination statistics -->
+                <div class="mock-history-stats">
+
+                    <div class="history-correct">
+
+                        <strong>{{ attempt.correct_count }}</strong>
+                        <span>Correct</span>
+
+                    </div>
+
+                    <div class="history-incorrect">
+
+                        <strong>{{ attempt.incorrect_count }}</strong>
+                        <span>Incorrect</span>
+
+                    </div>
+
+                    <div>
+
+                        <strong>{{ attempt.unanswered_count }}</strong>
+                        <span>Unanswered</span>
+
+                    </div>
+
+                    <div>
+
+                        <strong>{{ attempt.accuracy }}%</strong>
+                        <span>Accuracy</span>
+
+                    </div>
+
+                    <div>
+
+                        <strong>{{ attempt.time_taken }}</strong>
+                        <span>Time Taken</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Personal performance comparison -->
+                <div class="mock-history-achievements">
+
+                    <span class="mock-history-best">
+
+                        🏆 Personal best:
+                        <strong>{{ attempt.personal_best }}%</strong>
+
+                    </span>
+
+                    {% if attempt.score_change is None %}
+
+                        <span class="history-no-change">
+
+                            First completed attempt
+
+                        </span>
+
+                    {% elif attempt.score_change > 0 %}
+
+                        <span class="history-improved">
+
+                            ↑ {{ attempt.score_change }}
+                            percentage points
+
+                        </span>
+
+                    {% elif attempt.score_change < 0 %}
+
+                        <span class="history-decreased">
+
+                            {{ attempt.score_change }}
+                            percentage points
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="history-no-change">
+
+                            Same score as previous attempt
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Reopen saved examination results -->
+                <div class="mock-history-card-actions">
+
+                    <a href="{% url 'mockexams:exam_results' attempt.id %}"
+                       class="primary-btn">
+
+                        View Results →
+
+                    </a>
+
+                </div>
+
+
+            {% else %}
+
+                <!-- Unfinished examination progress -->
+                <div class="mock-history-stats unfinished">
+
+                    <div>
+
+                        <strong>{{ attempt.answered_count }}</strong>
+                        <span>Answered</span>
+
+                    </div>
+
+                    <div>
+
+                        <strong>{{ attempt.unanswered_count }}</strong>
+                        <span>Remaining</span>
+
+                    </div>
+
+                    <div>
+
+                        <strong>{{ attempt.time_taken }}</strong>
+                        <span>Elapsed Time</span>
+
+                    </div>
+
+                </div>
+
+                <p class="mock-history-active-message">
+
+                    Your examination timer is still running.
+
+                </p>
+
+                <div class="mock-history-card-actions">
+
+                    <a href="{% url 'mockexams:exam_player' attempt.id %}"
+                       class="primary-btn">
+
+                        Resume Exam →
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </article>
+
+    {% empty %}
+
+        <!-- No matching examination attempts -->
+        <div class="mock-history-empty">
+
+            <h2>No examinations found</h2>
+
+            <p>
+                Start a mock examination or adjust your
+                filters to view your previous attempts.
+            </p>
+
+            <a href="{% url 'mockexams:exam_list' %}"
+               class="primary-btn">
+
+                Explore Mock Exams →
+
+            </a>
+
+        </div>
+
+    {% endfor %}
+
+
+    <!-- =====================================
+         PAGINATION
+    ====================================== -->
+
+    {% if page_obj.has_other_pages %}
+
+        <div class="mock-history-pagination">
+
+            {% if page_obj.has_previous %}
+
+                <a href="?{{ filter_query }}&amp;page={{ page_obj.previous_page_number }}"
+                   class="mock-history-secondary">
+
+                    ← Previous
+
+                </a>
+
+            {% endif %}
+
+            <span>
+
+                Page {{ page_obj.number }}
+                of {{ page_obj.paginator.num_pages }}
+
+            </span>
+
+            {% if page_obj.has_next %}
+
+                <a href="?{{ filter_query }}&amp;page={{ page_obj.next_page_number }}"
+                   class="mock-history-secondary">
+
+                    Next →
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

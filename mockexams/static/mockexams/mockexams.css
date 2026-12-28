@@ -1,0 +1,829 @@
+/* =========================================
+   MOCK EXAMINATION LAYOUT
+========================================= */
+
+.mock-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+/* Page heading */
+.mock-heading {
+    margin: 25px 0 35px;
+}
+
+.mock-eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.mock-heading h1 {
+    color: var(--heading);
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.mock-heading p {
+    color: var(--muted-text);
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   AVAILABLE EXAMINATIONS
+========================================= */
+
+/* Responsive examination grid */
+.mock-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Individual examination card */
+.mock-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.mock-card h2 {
+    color: var(--heading);
+    font-size: 21px;
+    margin: 18px 0 12px;
+}
+
+/* Examination icon */
+.mock-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background: var(--selected);
+    color: var(--primary);
+    border-radius: 12px;
+}
+
+.mock-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+/* Examination description */
+.mock-description {
+    flex-grow: 1;
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Duration and question count */
+.mock-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    border-top: 1px solid var(--border);
+    margin: 22px 0;
+    padding-top: 20px;
+}
+
+.mock-details strong {
+    display: block;
+    color: var(--primary);
+    font-size: 22px;
+}
+
+.mock-details span {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+/* Full-width examination link */
+.mock-card .primary-btn {
+    display: block;
+    text-align: center;
+}
+
+/* No examinations available */
+.mock-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 45px 25px;
+}
+
+.mock-empty p {
+    color: var(--muted-text);
+    margin: 15px 0 25px;
+}
+
+/* General information panel */
+.mock-information {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.mock-information h3 {
+    color: var(--heading);
+    margin-bottom: 10px;
+}
+
+.mock-information p {
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   INDIVIDUAL EXAM OVERVIEW
+========================================= */
+
+.mock-overview {
+    max-width: 850px;
+}
+
+/* Overview statistics */
+.mock-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.mock-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.mock-stat strong {
+    display: block;
+    color: var(--primary);
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.mock-stat span {
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+/* Examination instructions */
+.mock-instructions {
+    padding-left: 22px;
+    margin: 15px 0 25px;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.mock-instructions li {
+    padding-left: 5px;
+    margin-bottom: 12px;
+}
+
+.mock-instructions li::marker {
+    color: var(--primary);
+}
+
+/* Temporary examination availability message */
+.mock-unavailable {
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px;
+    color: var(--muted-text);
+    font-size: 14px;
+    text-align: center;
+}
+
+/* =========================================
+   START AND RESUME EXAMINATION
+========================================= */
+
+.mock-start-section {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    margin-top: 10px;
+}
+
+/* Message displayed before starting */
+.mock-start-message {
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* Full-width start and resume buttons */
+.mock-start-section .primary-btn {
+    width: 100%;
+    box-sizing: border-box;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* Existing active examination notice */
+.mock-active-notice {
+    background: #FFF7ED;
+    border: 1px solid #FED7AA;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.mock-active-notice strong {
+    color: #C2410C;
+}
+
+.mock-active-notice p {
+    color: #9A3412;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 8px 0 0;
+}
+
+/* Examination configuration errors */
+.mock-start-error {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #B91C1C;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   EXAMINATION PLAYER
+========================================= */
+
+/* Desktop countdown panel */
+.mock-timer-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 15px;
+    margin: 0;
+    text-align: center;
+    flex-shrink: 0;
+}
+.mock-timer-panel strong {
+    color: var(--heading);
+}
+
+.mock-timer-panel p {
+    font-size: 12px;
+    color: var(--muted-text);
+    margin: 6px 0 0;
+}
+
+/* Countdown numbers */
+#mock-timer {
+    color: var(--primary);
+    font-size: 32px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+#mock-timer.timer-warning {
+    color: #DC2626;
+}
+
+/* Question heading */
+.mock-question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Flag button */
+.mock-flag-btn {
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted-text);
+    padding: 9px 12px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.mock-flag-btn.is-flagged {
+    background: #FEF3C7;
+    border-color: #F59E0B;
+    color: #92400E;
+}
+
+/* Answer options container */
+.mock-answer-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 15px 0 25px;
+}
+
+/* Selectable answer option */
+.mock-answer-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.mock-answer-option:hover {
+    background: var(--soft-background);
+    border-color: var(--primary);
+}
+
+/* Selected answer styling */
+.mock-answer-option:has(input:checked) {
+    background: var(--selected);
+    border-color: var(--primary);
+}
+
+.mock-answer-option input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+}
+
+/* Save and clear answer controls */
+.mock-answer-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Secondary examination buttons */
+.mock-secondary-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px 16px;
+    cursor: pointer;
+}
+
+.mock-secondary-btn:hover:not(:disabled) {
+    background: var(--selected);
+}
+
+/* Previous and next question controls */
+.mock-question-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    padding-bottom: 20px
+}
+/* Desktop examination layout */
+#mock-exam-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-areas: "question sidebar";
+    align-items: start;
+    gap: 24px;
+}
+
+/* Sticky examination sidebar */
+.mock-sidebar {
+    grid-area: sidebar;
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+
+    /* Support examinations with many questions */
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+/* =========================================
+   RESPONSIVE EXAMINATION PLAYER LAYOUT
+========================================= */
+
+/* Desktop: question on the left, navigator on the right */
+#mock-exam-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-areas: "question navigator";
+    align-items: start;
+    gap: 24px;
+}
+
+/* Main examination question */
+.mock-question-card {
+    grid-area: question;
+    min-width: 0;
+
+    /* Space above the question after automatic scrolling */
+    scroll-margin-top: 25px;
+}
+/* =========================================
+   QUESTION NAVIGATOR
+========================================= */
+
+/* Right-hand question navigator */
+.mock-navigator {
+    margin-top: 0;
+    min-width: 0;
+}
+
+/* Responsive question number grid */
+.mock-number-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(42px, 1fr)
+    );
+    gap: 8px;
+    margin: 15px 0 20px;
+}
+
+/* Default unanswered question */
+.mock-number-btn {
+    height: 42px;
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Answered question */
+.mock-number-btn.answered {
+    background: var(--selected);
+    color: var(--primary);
+}
+
+/* Flagged question */
+.mock-number-btn.flagged {
+    background: #FEF3C7;
+    border-color: #F59E0B;
+    color: #92400E;
+}
+
+/* Currently displayed question */
+.mock-number-btn.current {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+/* Question status legend */
+.mock-navigator-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.mock-navigator-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted-text);
+}
+
+.mock-navigator-legend i {
+    width: 13px;
+    height: 13px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+}
+
+.legend-answered {
+    background: var(--selected);
+}
+
+.legend-unanswered {
+    background: var(--soft-background);
+}
+
+.legend-flagged {
+    background: #FEF3C7;
+}
+
+/* Final examination submission section */
+/* Separate final submission from question navigation */
+.mock-finish-section {
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+    padding-top: 20px;
+}
+
+/* Compact examination submission button */
+#mock-exam-form .mock-finish-btn {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 0 auto;
+    padding: 12px 28px;
+    background: transparent;
+    border: 1px solid #DC2626;
+    color: #DC2626;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Submission button hover effect */
+#mock-exam-form .mock-finish-btn:hover {
+    background: #DC2626;
+    color: #FFFFFF;
+}
+
+/* Finished examination message */
+.mock-finished {
+    text-align: center;
+}
+
+.mock-finished p {
+    color: var(--muted-text);
+    margin-bottom: 25px;
+}
+
+/* Bottom navigation */
+.mock-player-footer {
+    margin: 25px 0;
+}
+/* =========================================
+   MOCK EXAMINATION HISTORY LINK
+========================================= */
+
+/* Mock examination page action buttons */
+.mock-history-entry {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.mock-history-entry-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: var(--surface);
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    color: var(--primary);
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.mock-history-entry-btn svg {
+    width: 19px;
+    height: 19px;
+}
+
+.mock-history-entry-btn:hover {
+    background: var(--selected);
+}
+
+
+/* =========================================
+   RESPONSIVE MOCK EXAMINATIONS
+========================================= */
+/* =========================================
+   TABLET AND MOBILE EXAMINATION LAYOUT
+========================================= */
+
+@media (max-width: 950px) {
+
+    /* Examination selection cards */
+    .mock-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Switch the examination to a single column */
+    .mock-player #mock-exam-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "timer"
+            "navigator"
+            "question";
+        gap: 20px;
+        width: 100%;
+    }
+
+    /* Allow sidebar components to occupy separate rows */
+    .mock-player .mock-sidebar {
+        display: contents;
+    }
+
+    /* Sticky countdown at the top */
+    .mock-timer-panel {
+        grid-area: timer;
+        position: sticky;
+        top: 10px;
+        z-index: 20;
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        padding: 12px 16px;
+        box-shadow: 0 3px 12px rgba(6, 43, 80, 0.08);
+    }
+
+    /* Hide timer description */
+    .mock-timer-panel p {
+        display: none;
+    }
+
+    #mock-timer {
+        font-size: 26px;
+    }
+
+    /* Full-width navigator above the question */
+    .mock-navigator {
+        grid-area: navigator;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+    }
+
+    .mock-navigator .mock-number-grid {
+        margin-bottom: 15px;
+    }
+
+    .mock-navigator-legend {
+        margin-bottom: 0;
+    }
+
+    /* Full-width examination question */
+    .mock-question-card {
+        grid-area: question;
+        width: 100%;
+        min-width: 0;
+        scroll-margin-top: 140px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .mock-container {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    .mock-heading h1 {
+        font-size: 28px;
+    }
+
+    .mock-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mock-card {
+        padding: 20px;
+    }
+
+    .mock-stat-grid {
+        gap: 8px;
+    }
+
+    .mock-stat {
+        padding: 12px;
+    }
+
+    .mock-stat strong {
+        font-size: 22px;
+    }
+
+    .mock-stat span {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================
+   DESKTOP EXAMINATION LAYOUT
+========================================= */
+
+/* Examination player container */
+.mock-player {
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+}
+
+/* Two-column examination form */
+#mock-exam-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-areas: "question sidebar";
+    align-items: start;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Main question occupies the available left column */
+.mock-question-card {
+    grid-area: question;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    scroll-margin-top: 25px;
+}
+
+/* Timer and navigator occupy the right column */
+.mock-sidebar {
+    grid-area: sidebar;
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Navigator inside the sidebar */
+.mock-navigator {
+    margin: 0;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   AUTOMATIC ANSWER SAVING STATUS
+========================================= */
+
+.mock-autosave-status {
+    min-height: 20px;
+    margin: 15px 0;
+    color: var(--muted-text);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* Answer is currently being saved */
+.mock-autosave-status[data-state="saving"] {
+    color: var(--muted-text);
+}
+
+/* Answer successfully saved */
+.mock-autosave-status[data-state="saved"] {
+    color: #15803D;
+}
+
+/* Automatic saving failed */
+.mock-autosave-status[data-state="error"] {
+    color: #DC2626;
+}
+
+/* Hide the retry button unless automatic saving fails */
+#mock-exam-form #mock-retry-save[hidden] {
+    display: none;
+}

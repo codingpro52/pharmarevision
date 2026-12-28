@@ -1,0 +1,361 @@
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}
+    {{ attempt.exam_title }} | PharmaRevision
+{% endblock %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'mockexams/mockexams.css' %}?v=7">
+
+    <script src="{% static 'mockexams/mockexams.js' %}?v=2"
+            defer></script>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="mock-container mock-player">
+
+    <!-- Examination heading -->
+    <div class="mock-heading">
+
+        <span class="mock-eyebrow">
+            MOCK EXAMINATION
+        </span>
+
+        <h1>{{ attempt.exam_title }}</h1>
+
+    </div>
+
+
+    {% if attempt.status == "in_progress" %}
+
+        <!-- =====================================
+             EXAMINATION PROGRESS
+        ====================================== -->
+
+        <div class="mock-stat-grid">
+
+            <div class="mock-stat">
+                <strong id="mock-answered-count">{{ answered_count }}</strong>
+                <span>Answered</span>
+            </div>
+
+            <div class="mock-stat">
+                <strong id="mock-unanswered-count">{{ unanswered_count }}</strong>
+                <span>Remaining</span>
+            </div>
+
+            <div class="mock-stat">
+                <strong>{{ flagged_count }}</strong>
+                <span>Flagged</span>
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             EXAMINATION FORM
+        ====================================== -->
+
+        <form method="POST"
+        id="mock-exam-form"
+        action="{% url 'mockexams:exam_question' attempt.id question.position %}"
+        data-autosave-url="{% url 'mockexams:autosave_answer' attempt.id question.position %}">
+
+            {% csrf_token %}
+
+
+            <!-- =====================================
+                 EXAMINATION SIDEBAR
+            ====================================== -->
+
+            <aside class="mock-sidebar">
+
+                <!-- Single live countdown timer -->
+                <div class="mock-timer-panel">
+
+                    <div>
+
+                        <strong>Time Remaining</strong>
+
+                        <p>
+                            Your examination timer cannot be paused.
+                        </p>
+
+                    </div>
+
+                    <span id="mock-timer"
+                          data-remaining-ms="{{ remaining_ms }}">
+
+                        --:--
+
+                    </span>
+
+                </div>
+
+
+                <!-- Question navigator -->
+                <article class="mock-card mock-navigator">
+
+                    <h2>Question Navigator</h2>
+
+                    <div class="mock-number-grid">
+
+                        {% for item in navigator %}
+
+                            <button type="submit"
+                                    name="action"
+                                    value="jump:{{ item.position }}"
+                                    aria-label="Question {{ item.position }}"
+                                    class="mock-number-btn
+                                    {% if item.selected_option_number %}answered{% endif %}
+                                    {% if item.is_flagged %}flagged{% endif %}
+                                    {% if item.position == question.position %}current{% endif %}">
+
+                                {{ item.position }}
+
+                            </button>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Question status legend -->
+                    <div class="mock-navigator-legend">
+
+                        <span>
+                            <i class="legend-answered"></i>
+                            Answered
+                        </span>
+
+                        <span>
+                            <i class="legend-unanswered"></i>
+                            Unanswered
+                        </span>
+
+                        <span>
+                            <i class="legend-flagged"></i>
+                            Flagged
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </aside>
+
+
+            <!-- =====================================
+                 MAIN EXAMINATION QUESTION
+            ====================================== -->
+
+            <article class="mock-card mock-question-card"
+                     id="mock-question-start">
+
+                <!-- Question number and flag button -->
+                <div class="mock-question-header">
+
+                    <span class="mock-eyebrow">
+
+                        QUESTION {{ question.position }}
+                        OF {{ attempt.total_questions }}
+
+                    </span>
+
+                    <button type="submit"
+                            name="action"
+                            value="flag"
+                            class="mock-flag-btn
+                            {% if question.is_flagged %}is-flagged{% endif %}">
+
+                        ⚑
+
+                        {% if question.is_flagged %}
+                            Flagged
+                        {% else %}
+                            Flag for review
+                        {% endif %}
+
+                    </button>
+
+                </div>
+
+
+                <!-- Question text -->
+                <h2>{{ question.question_text }}</h2>
+
+
+                <!-- Selectable answer options -->
+                <div class="mock-answer-options">
+
+                    {% for option in question.options %}
+
+                        <label class="mock-answer-option">
+
+                            <input type="radio"
+                                   name="selected_option"
+                                   value="{{ forloop.counter }}"
+                                   {% if question.selected_option_number == forloop.counter %}
+                                       checked
+                                   {% endif %}>
+
+                            <span>{{ option }}</span>
+
+                        </label>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- Automatic answer saving status -->
+                <div id="mock-autosave-status"
+                    class="mock-autosave-status"
+                    role="status"
+                    aria-live="polite">
+
+                    {% if question.is_answered %}
+
+                        Answer saved
+
+                    {% else %}
+
+                        Your answer will be saved automatically.
+
+                    {% endif %}
+
+                </div>
+                <!-- Save and clear answer buttons -->
+                <div class="mock-answer-actions">
+
+                    <button type="submit"
+                            name="action"
+                            value="clear"
+                            class="mock-secondary-btn">
+
+                        Clear Answer
+
+                    </button>
+
+                    <button type="submit"
+                            id="mock-retry-save"
+                            name="action"
+                            value="save"
+                            class="mock-secondary-btn">
+
+                        Save Answer
+
+                    </button>
+
+                </div>
+
+
+                <!-- Previous and next question buttons -->
+                <div class="mock-question-navigation">
+
+                    <button type="submit"
+                            name="action"
+                            value="previous"
+                            class="mock-secondary-btn"
+                            {% if question.position == 1 %}
+                                disabled
+                            {% endif %}>
+
+                        ← Previous
+
+                    </button>
+
+                    <button type="submit"
+                            name="action"
+                            value="next"
+                            class="primary-btn"
+                            {% if question.position == attempt.total_questions %}
+                                disabled
+                            {% endif %}>
+
+                        Next Question →
+
+                    </button>
+
+                </div>
+
+
+                <!-- Final examination submission -->
+                <div class="mock-finish-section">
+
+                    <button type="submit"
+                            name="action"
+                            value="finish"
+                            class="primary-btn mock-finish-btn">
+
+                        Finish Exam
+
+                    </button>
+
+                </div>
+
+            </article>
+
+        </form>
+
+
+    {% else %}
+
+        <!-- =====================================
+             FINISHED EXAMINATION
+        ====================================== -->
+
+        <article class="mock-card mock-finished">
+
+            {% if attempt.status == "expired" %}
+
+                <h2>Time Expired</h2>
+
+                <p>
+                    Your examination time has ended.
+                    Your saved answers have been retained.
+                </p>
+
+            {% else %}
+
+                <h2>Examination Submitted</h2>
+
+                <p>
+                    Your examination has been
+                    successfully submitted.
+                </p>
+
+            {% endif %}
+
+            <div class="mock-unavailable">
+
+                Detailed results and answer reviews
+                will be available in the next development stage.
+
+            </div>
+
+        </article>
+
+    {% endif %}
+
+
+    <!-- Return to available examinations -->
+    <div class="mock-player-footer">
+
+        <a href="{% url 'mockexams:exam_list' %}"
+           class="back-link">
+
+            ← All Mock Exams
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

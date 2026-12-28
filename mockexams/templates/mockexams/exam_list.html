@@ -1,0 +1,181 @@
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}Mock Examinations | PharmaRevision{% endblock %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'mockexams/mockexams.css' %}?v=1">
+
+{% endblock %}
+
+{% block content %}
+
+<section class="mock-container">
+
+    <!-- Page heading -->
+    <div class="mock-heading">
+
+        <span class="mock-eyebrow">
+            EXAM PREPARATION
+        </span>
+
+        <h1>Mock Examinations</h1>
+
+        <p>
+            Challenge your knowledge and build confidence
+            under timed examination conditions.
+        </p>
+
+    </div>
+    <!-- Student examination history -->
+    <div class="mock-history-entry">
+        <!-- Create a personalized mock examination -->
+        <a href="{% url 'mockexams:create_custom_exam' %}"
+        class="primary-btn">
+
+            + Create Mock Exam
+
+        </a>
+        <!-- Open the private custom examination library -->
+        <a href="{% url 'mockexams:my_custom_exams' %}"
+            class="secondary-btn">
+
+            My Custom Exams
+
+        </a>
+
+        <a href="{% url 'mockexams:exam_history' %}"
+        class="mock-history-entry-btn">
+
+            <svg viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true">
+
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+
+                <path d="M3 3v5h5"/>
+
+                <path d="M12 7v5l3 2"/>
+
+            </svg>
+
+            My Exam History
+
+        </a>
+
+    </div>
+    <!-- Available examinations -->
+    <div class="mock-grid">
+
+        {% for exam in exams %}
+
+            <article class="mock-card">
+
+                <!-- Examination icon -->
+                <div class="mock-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         aria-hidden="true">
+
+                        <rect x="5" y="4"
+                              width="14" height="18" rx="2"/>
+
+                        <rect x="9" y="2"
+                              width="6" height="4" rx="1"/>
+
+                        <path d="M9 11h6M9 15h6M9 19h4"/>
+
+                    </svg>
+
+                </div>
+
+                <!-- Examination details -->
+                <h2>{{ exam.title }}</h2>
+
+                <p class="mock-description">
+                    {{ exam.description }}
+                </p>
+
+                <!-- Duration and question count -->
+                <div class="mock-details">
+
+                    <div>
+
+                        <strong>
+                            {{ exam.duration_minutes }} min
+                        </strong>
+
+                        <span>Duration</span>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            {{ exam.question_count }}
+                        </strong>
+
+                        <span>Questions</span>
+
+                    </div>
+
+                </div>
+
+                <!-- Open the examination overview -->
+                <a href="{% url 'mockexams:exam_overview' exam.id %}"
+                   class="primary-btn">
+
+                    View Exam →
+
+                </a>
+
+            </article>
+
+        {% empty %}
+
+            <div class="mock-empty">
+
+                <h2>New examinations coming soon</h2>
+
+                <p>
+                    Continue practising in the question bank
+                    while we prepare your mock examinations.
+                </p>
+
+                <a href="{% url 'topics' %}"
+                   class="primary-btn">
+
+                    Explore Question Bank →
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- General examination information -->
+    <div class="mock-information">
+
+        <h3>Before you begin</h3>
+
+        <p>
+            Mock examinations are designed to simulate
+            timed assessment conditions. Correct answers
+            and explanations are revealed only after
+            the examination has been submitted.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

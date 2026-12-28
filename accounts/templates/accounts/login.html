@@ -1,0 +1,64 @@
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+<!-- Load account-specific styling -->
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'accounts/accounts.css' %}?v=2">
+{% endblock %}
+
+{% block title %}Login | PharmaRevision{% endblock %}
+
+{% block content %}
+
+<section class="auth-container">
+
+    <div class="auth-card">
+
+        <!-- Login heading -->
+        <span class="auth-badge">WELCOME BACK</span>
+
+        <h1>Log in to your account</h1>
+
+        <p>Continue your pharmacy revision journey.</p>
+
+        <!-- Login form -->
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <!-- Forgotten password recovery link -->
+            <div class="forgot-password-link">
+
+                <a href="{% url 'password_reset' %}">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+            <!-- Login button -->
+            <button type="submit" class="primary-btn">
+                Log In
+            </button>
+
+        </form>
+
+        <!-- Registration link -->
+        <div class="auth-footer">
+
+            Don't have an account?
+
+            <a href="{% url 'register' %}">
+                Create an account
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

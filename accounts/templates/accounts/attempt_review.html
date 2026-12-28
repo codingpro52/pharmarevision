@@ -1,0 +1,325 @@
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}Attempt Review | PharmaRevision{% endblock %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'accounts/dashboard.css' %}?v=3">
+
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-container attempt-review">
+
+    <!-- Return to the dashboard -->
+    <a href="{% url 'dashboard' %}" class="back-link">
+
+        ← Back to Dashboard
+
+    </a>
+
+    <!-- =====================================
+         ATTEMPT INFORMATION
+    ====================================== -->
+
+    <div class="dashboard-panel">
+
+        <span class="dashboard-eyebrow">
+            PRACTICE HISTORY
+        </span>
+
+        <h1>Attempt Review</h1>
+
+        <h2>{{ attempt.subtopic.name }}</h2>
+
+        <p class="dashboard-description">
+            {{ attempt.subtopic.topic.name }}
+        </p>
+
+        <p class="dashboard-description">
+            Started: {{ attempt.started_at|date:"d M Y, H:i" }}
+        </p>
+
+        <p class="dashboard-description">
+            Last activity: {{ attempt.updated_at|date:"d M Y, H:i" }}
+        </p>
+
+        <span class="dashboard-status {{ attempt.status }}">
+
+            {% if attempt.status == "abandoned" %}
+                Restarted
+            {% else %}
+                {{ attempt.get_status_display }}
+            {% endif %}
+
+        </span>
+
+    </div>
+
+
+    <!-- =====================================
+         PERFORMANCE SUMMARY
+    ====================================== -->
+
+    <div class="dashboard-stats">
+
+        <div class="dashboard-stat">
+
+            <span>Overall Score</span>
+
+            <strong>{{ score }}%</strong>
+
+        </div>
+
+        <div class="dashboard-stat">
+
+            <span>Accuracy</span>
+
+            <strong>{{ accuracy }}%</strong>
+
+        </div>
+
+        <div class="dashboard-stat">
+
+            <span>Questions Answered</span>
+
+            <strong>
+                {{ answered_count }}/{{ total_questions }}
+            </strong>
+
+        </div>
+
+        <div class="dashboard-stat">
+
+            <span>Unanswered</span>
+
+            <strong>{{ unanswered_count }}</strong>
+
+        </div>
+
+        <div class="dashboard-stat">
+
+            <span>Correct Answers</span>
+
+            <strong class="review-correct">
+                {{ correct_count }}
+            </strong>
+
+        </div>
+
+        <div class="dashboard-stat">
+
+            <span>Incorrect Answers</span>
+
+            <strong class="review-incorrect">
+                {{ incorrect_count }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         INDIVIDUAL QUESTION REVIEW
+    ====================================== -->
+
+    <!-- Anchor for automatic scrolling after filtering -->
+    <h2 class="dashboard-section-title" id="review-answers">
+        Review Your Answers
+    </h2>
+
+    <!-- Historical answer filters -->
+    <div class="review-filters">
+
+        <!-- All submitted answers -->
+        <a href="?filter=all#review-answers"
+        class="review-filter-btn
+        {% if selected_filter == 'all' %}active{% endif %}">
+
+            All Answers ({{ answered_count }})
+
+        </a>
+
+        <!-- Correct answers only -->
+        <a href="?filter=correct#review-answers"
+        class="review-filter-btn
+        {% if selected_filter == 'correct' %}active{% endif %}">
+
+            Correct ({{ correct_count }})
+
+        </a>
+
+        <!-- Incorrect answers only -->
+        <a href="?filter=incorrect#review-answers"
+        class="review-filter-btn
+        {% if selected_filter == 'incorrect' %}active{% endif %}">
+
+            Incorrect ({{ incorrect_count }})
+
+        </a>
+
+    </div>
+
+    <!-- Display the number of matching answers -->
+    <p class="review-filter-count">
+
+        Showing {{ filtered_count }} of
+        {{ answered_count }} submitted answers
+
+    </p>
+
+    {% for answer in answers %}
+
+        <div class="dashboard-panel attempt-question">
+
+            <!-- Question heading and result -->
+            <div class="dashboard-row">
+
+                <span class="difficulty-badge">
+
+                    Answer {{ answer.review_number }}
+
+                </span>
+
+                {% if answer.is_correct %}
+
+                    <strong class="correct-text">
+                        ✓ Correct
+                    </strong>
+
+                {% else %}
+
+                    <strong class="incorrect-text">
+                        ✕ Incorrect
+                    </strong>
+
+                {% endif %}
+
+            </div>
+
+            <!-- Question text -->
+            <h3 class="question-text">
+
+                {{ answer.question.question_text }}
+
+            </h3>
+
+
+            <!-- Display all answer options -->
+            <div class="answer-options">
+
+                {% for option in answer.question.options.all %}
+
+                    <div class="answer-option
+                        {% if option.is_correct %}
+                            correct-answer
+                        {% elif option.id == answer.selected_option_id %}
+                            incorrect-answer
+                        {% endif %}">
+
+                        <div>
+
+                            {{ option.answer_text }}
+
+                            {% if option.id == answer.selected_option_id %}
+
+                                <small class="review-answer-label">
+                                    Your selected answer
+                                </small>
+
+                            {% endif %}
+
+                            {% if option.is_correct %}
+
+                                <small class="review-answer-label">
+                                    ✓ Correct answer
+                                </small>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Explanation and references -->
+            <div class="feedback-box">
+
+                <h3>Explanation</h3>
+
+                <p>{{ answer.question.explanation }}</p>
+
+                {% if answer.question.reference %}
+
+                    <div class="reference-box">
+
+                        <strong>Reference</strong>
+
+                        <p>
+                            {{ answer.question.reference|urlize }}
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="dashboard-panel dashboard-empty">
+
+            {% if answered_count == 0 %}
+
+                <h3>No submitted answers</h3>
+
+                <p>
+                    No questions were answered during this attempt.
+                </p>
+
+            {% elif selected_filter == "incorrect" %}
+
+                <h3>No incorrect answers!</h3>
+
+                <p>
+                    All your submitted answers were correct.
+                    Keep up the great work.
+                </p>
+
+            {% elif selected_filter == "correct" %}
+
+                <h3>No correct answers yet</h3>
+
+                <p>
+                    Review the explanations and keep practising
+                    to strengthen your understanding.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+        
+
+
+    <!-- Return to dashboard -->
+    <a href="{% url 'dashboard' %}" class="primary-btn">
+
+        ← Return to Dashboard
+
+    </a>
+
+</section>
+
+{% endblock %}

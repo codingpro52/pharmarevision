@@ -1,0 +1,408 @@
+/* =========================================
+   bookmarked QUESTIONS PAGE
+========================================= */
+
+/* Main page container */
+.bookmarked-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* Page heading */
+.bookmarked-heading {
+    margin-bottom: 30px;
+}
+
+.bookmarked-eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.bookmarked-heading h1 {
+    color: var(--heading);
+    font-size: 36px;
+    margin: 8px 0;
+}
+
+.bookmarked-heading p {
+    color: var(--muted-text);
+}
+
+/* Total bookmarked questions card */
+.bookmarked-summary {
+    background: linear-gradient(
+        135deg,
+        var(--navbar),
+        var(--primary)
+    );
+    color: white;
+    padding: 25px 30px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.bookmarked-summary span {
+    display: block;
+    font-size: 14px;
+    color: #E3EEFC;
+}
+
+.bookmarked-summary strong {
+    font-size: 42px;
+}
+
+/* Filter section */
+.bookmarked-filters {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.filter-group {
+    flex: 1;
+    min-width: 160px;
+}
+
+.filter-group label {
+    display: block;
+    color: var(--heading);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 12px;
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+/* Clear filters link */
+.bookmarked-clear {
+    color: var(--primary);
+    font-size: 14px;
+    padding: 12px 5px;
+}
+
+/* =========================================
+   BOOKMARK PRACTICE CONTROLS
+========================================= */
+
+/* Practice button container */
+.bookmark-practice-actions {
+    margin: 25px 0;
+}
+
+/* Arrange practice buttons horizontally */
+.bookmark-practice-actions form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Consistent practice button height */
+.bookmark-practice-actions button {
+    min-height: 44px;
+}
+
+/* Responsive practice buttons */
+@media (max-width: 600px) {
+
+    .bookmark-practice-actions form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bookmark-practice-actions button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Number of displayed questions */
+.bookmarked-count {
+    color: var(--muted-text);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Question collection */
+.bookmarked-list {
+    display: grid;
+    gap: 18px;
+}
+
+/* Individual bookmarked question card */
+.bookmarked-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 25px;
+    transition: box-shadow 0.2s ease;
+}
+
+.bookmarked-card:hover {
+    box-shadow: 0 5px 20px rgba(6, 43, 80, 0.08);
+}
+
+/* Question card header */
+.bookmarked-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.bookmarked-category {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Question text */
+.bookmarked-card h3 {
+    color: var(--heading);
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 18px 0;
+}
+
+/* Question card footer */
+.bookmarked-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+}
+
+.bookmarked-date {
+    font-size: 12px;
+    color: var(--muted-text);
+}
+
+/* Remove bookmark button */
+.remove-bookmark-btn {
+    background: transparent;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.remove-bookmark-btn:hover {
+    background: #fef2f2;
+}
+
+/* Empty collection message */
+.bookmarked-empty {
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 60px 25px;
+}
+
+.bookmarked-empty svg {
+    width: 55px;
+    height: 55px;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.bookmarked-empty h2 {
+    color: var(--heading);
+    margin-bottom: 12px;
+}
+
+.bookmarked-empty p {
+    color: var(--muted-text);
+    margin-bottom: 25px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+
+    .bookmarked-heading h1 {
+        font-size: 28px;
+    }
+
+    .bookmarked-card {
+        padding: 18px;
+    }
+
+    .bookmarked-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bookmarked-filters .primary-btn {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   BOOKMARKED QUESTION DETAILS
+========================================= */
+
+/* Clickable question title */
+.bookmarked-question-link {
+    color: var(--heading);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.bookmarked-question-link:hover {
+    color: var(--primary);
+}
+
+/* View question button */
+.view-question-btn {
+    display: inline-flex;
+    align-items: center;
+    background: var(--selected);
+    color: var(--primary);
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.view-question-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Main question details container */
+.bookmark-detail-container {
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* Main question card */
+.bookmark-detail-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 35px;
+    margin-top: 20px;
+    box-shadow: 0 8px 30px rgba(6, 43, 80, 0.07);
+}
+
+/* Question category and difficulty */
+.bookmark-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* Answer options container */
+.bookmark-answer-options {
+    display: grid;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+/* Individual answer option */
+.bookmark-answer-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 17px;
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+/* Answer option number */
+.bookmark-answer-option strong {
+    color: var(--primary);
+}
+
+/* Reveal answer section */
+.bookmark-reveal {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 30px;
+}
+
+/* Reveal answer button */
+.bookmark-reveal summary {
+    padding: 16px 20px;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bookmark-reveal summary:hover {
+    background: var(--primary-dark);
+}
+
+/* Correct answer and explanation */
+.bookmark-feedback {
+    padding: 25px;
+    background: var(--soft-background);
+}
+
+.bookmark-feedback h3 {
+    margin-bottom: 10px;
+}
+
+.bookmark-feedback p {
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+/* Bottom navigation */
+.bookmark-detail-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+
+    .bookmark-detail-card {
+        padding: 20px;
+    }
+
+    .bookmark-feedback {
+        padding: 18px;
+    }
+}

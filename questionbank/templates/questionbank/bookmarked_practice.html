@@ -1,0 +1,290 @@
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}
+    Bookmark Practice | PharmaRevision
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'questionbank/bookmarked.css' %}?v=4">
+{% endblock %}
+
+{% block content %}
+
+<section class="bookmark-detail-container">
+
+    <!-- Return to bookmarked questions -->
+    <a href="{% url 'bookmarked_questions' %}"
+       class="back-link">
+
+        ← Back to Bookmarks
+
+    </a>
+
+    {% if quiz_finished %}
+
+        <!-- =====================================
+             BOOKMARK PRACTICE RESULTS
+        ====================================== -->
+
+        <div class="quiz-card completion-card">
+
+            <span class="difficulty-badge">
+                BOOKMARK PRACTICE
+            </span>
+
+            <h1>Practice Completed!</h1>
+
+            <div class="final-score">
+                {{ score }}%
+            </div>
+
+            <p>
+                You answered {{ correct_count }} out of
+                {{ total_questions }} questions correctly.
+            </p>
+
+            <!-- Practice statistics -->
+            <div class="quiz-stats">
+
+                <div class="stat-card">
+                    <span>Answered</span>
+                    <strong>{{ answered_count }}</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Correct</span>
+                    <strong class="correct-text">
+                        {{ correct_count }}
+                    </strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Incorrect</span>
+                    <strong class="incorrect-text">
+                        {{ incorrect_count }}
+                    </strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Score</span>
+                    <strong>{{ score }}%</strong>
+                </div>
+
+            </div>
+
+            <a href="{% url 'bookmarked_questions' %}"
+               class="primary-btn">
+
+                Return to Bookmarks
+
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <!-- =====================================
+             ACTIVE BOOKMARK PRACTICE
+        ====================================== -->
+
+        <div class="quiz-header">
+
+            <h1>Bookmark Practice</h1>
+
+            <p>
+                Question {{ question_number }}
+                of {{ total_questions }}
+            </p>
+
+        </div>
+
+        <!-- Practice progress -->
+        <div class="progress-bar">
+
+            <div class="progress-fill"
+                 style="width: {{ progress }}%;">
+            </div>
+
+        </div>
+
+        <div class="bookmark-detail-card">
+
+            <!-- Category and difficulty -->
+            <div class="bookmark-detail-header">
+
+                <span class="saved-category">
+
+                    {{ question.subtopic.topic.name }}
+                    /
+                    {{ question.subtopic.name }}
+
+                </span>
+
+                <span class="difficulty-badge">
+
+                    {{ question.get_difficulty_display }}
+
+                </span>
+
+            </div>
+
+            <!-- Question text -->
+            <h2 class="question-text">
+
+                {{ question.question_text }}
+
+            </h2>
+
+            <!-- Answer submission form -->
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="answer-options">
+
+                    {% for option in options %}
+
+                        <label class="answer-option
+                            {% if submitted %}
+                                {% if option.is_correct %}
+                                    correct-answer
+                                {% elif option == selected_option %}
+                                    incorrect-answer
+                                {% endif %}
+                            {% endif %}">
+
+                            <input type="radio"
+                                   name="answer"
+                                   value="{{ option.id }}"
+
+                                   {% if option == selected_option %}
+                                       checked
+                                   {% endif %}
+
+                                   {% if submitted %}
+                                       disabled
+                                   {% endif %}
+
+                                   required>
+
+                            <span>{{ option.answer_text }}</span>
+
+                        </label>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- Display validation errors -->
+                {% if error %}
+
+                    <p class="error-message">
+                        {{ error }}
+                    </p>
+
+                {% endif %}
+
+                <!-- Submit an unanswered question -->
+                {% if not submitted %}
+
+                    <button type="submit"
+                            class="primary-btn">
+
+                        Submit Answer
+
+                    </button>
+
+                {% endif %}
+
+            </form>
+
+            <!-- Answer feedback -->
+            {% if submitted %}
+
+                <div class="feedback-box">
+
+                    {% if is_correct %}
+
+                        <h3 class="correct-text">
+                            ✓ Correct Answer
+                        </h3>
+
+                    {% else %}
+
+                        <h3 class="incorrect-text">
+                            ✕ Incorrect Answer
+                        </h3>
+
+                    {% endif %}
+
+                    <p>
+                        <strong>Correct answer:</strong>
+                        {{ correct_option.answer_text }}
+                    </p>
+
+                    <h3>Explanation</h3>
+
+                    <p>{{ question.explanation }}</p>
+
+                    {% if question.reference %}
+
+                        <div class="reference-box">
+
+                            <strong>Reference</strong>
+
+                            <p>
+                                {{ question.reference|urlize }}
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+            <!-- Previous and next question navigation -->
+            <div class="quiz-navigation">
+
+                {% if question_number > 1 %}
+
+                    <a href="{% url 'bookmark_practice' previous_question %}"
+                       class="secondary-btn">
+
+                        ← Previous Question
+
+                    </a>
+
+                {% endif %}
+
+                {% if submitted %}
+
+                    <a href="{% url 'bookmark_practice' next_question %}"
+                       class="primary-btn">
+
+                        {% if question_number == total_questions %}
+
+                            View Results →
+
+                        {% else %}
+
+                            Next Question →
+
+                        {% endif %}
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

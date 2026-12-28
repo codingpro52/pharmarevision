@@ -1,0 +1,144 @@
+/* =========================================
+   USER AUTHENTICATION PAGES
+========================================= */
+
+/* Centre the authentication card */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+    padding: 40px 20px;
+}
+
+/* Main login and registration card */
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow: 0 10px 35px rgba(6, 43, 80, 0.08);
+}
+
+/* Small heading above the title */
+.auth-badge {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Main page heading */
+.auth-card h1 {
+    color: var(--heading);
+    font-size: 28px;
+    line-height: 1.3;
+    margin: 15px 0;
+}
+
+/* Supporting text */
+.auth-card p {
+    color: var(--muted-text);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Space above the form */
+.auth-card form {
+    margin-top: 30px;
+}
+
+/* Input field labels */
+.auth-card label {
+    display: block;
+    color: var(--heading);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Username and password fields */
+.auth-card input:not([type="hidden"]) {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--soft-background);
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* Highlight the selected input */
+.auth-card input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--selected);
+}
+
+/* Password requirements */
+.auth-card .helptext,
+.auth-card ul {
+    font-size: 12px;
+    color: var(--muted-text);
+}
+
+/* Form validation errors */
+.auth-card .errorlist {
+    color: #dc2626;
+    background: #fef2f2;
+    padding: 12px 25px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* Full-width submission button */
+.auth-card .primary-btn {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Login and registration links */
+.auth-footer {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 25px;
+    color: var(--muted-text);
+}
+
+.auth-footer a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Navigation logout button */
+button.login-btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .auth-card {
+        padding: 25px;
+    }
+}
+/* Forgotten password link */
+.forgot-password-link {
+    text-align: right;
+    margin: 0;
+}
+
+.forgot-password-link a {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.forgot-password-link a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}

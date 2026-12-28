@@ -1,0 +1,1788 @@
+/* =========================================
+   GLOBAL WEBSITE COLOUR THEME
+========================================= */
+
+:root {
+    --primary: #0755A5;
+    --primary-dark: #043D78;
+    --navbar: #062B50;
+    --accent: #38BCD6;
+
+    --background: #E8F1F8;
+    --surface: #FFFFFF;
+    --selected: #E3EEFC;
+    --soft-background: #F4F8FC;
+
+    --heading: #10243D;
+    --text: #334155;
+    --muted-text: #64748B;
+    --border: #D5E2EF;
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Main website appearance */
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Main navigation bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 20px;
+    padding: 18px 5%;
+    background: var(--navbar);
+    border-bottom: 1px solid var(--border);
+}
+/* Website logo container */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* Two-tone capsule icon */
+/* Two-tone capsule icon with a soft cyan glow */
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    /* Soft glowing effect */
+    filter: drop-shadow(0 0 4px rgba(56, 189, 214, 0.5))
+            drop-shadow(0 0 8px rgba(56, 189, 214, 0.25));
+
+    transition: filter 0.3s ease;
+}
+
+/* Slightly brighter glow when hovering over the logo */
+.logo:hover .logo-icon {
+    filter: drop-shadow(0 0 6px rgba(56, 189, 214, 0.8))
+            drop-shadow(0 0 12px rgba(56, 189, 214, 0.4));
+}
+
+/* Website brand name */
+.logo-name {
+    color: white;
+    letter-spacing: -0.5px;
+}
+
+/* Highlight Revision in cyan */
+.logo-name span {
+    color: var(--accent);
+}
+
+
+/* =========================================
+   WEBSITE NAVIGATION
+========================================= */
+
+/* Main navigation container */
+.nav-links {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Group navigation links */
+.nav-menu-links {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Individual navigation links */
+.nav-menu-links a {
+    color: #E3EEFC;
+    font-size: 15px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+/* Navigation link hover effect */
+.nav-menu-links a:hover {
+    color: var(--accent);
+}
+
+/* Authentication section on the far right */
+/* Authentication and account controls */
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+/* Remove unnecessary form spacing */
+.nav-auth form {
+    margin: 0;
+}
+
+/* Personal account navigation link */
+.nav-account-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #E3EEFC;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+/* Profile icon */
+.nav-account-link svg {
+    width: 19px;
+    height: 19px;
+    color: var(--accent);
+}
+
+/* Account link hover effect */
+.nav-account-link:hover {
+    color: var(--accent);
+}
+
+/* Sign In and Sign Out buttons */
+.login-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    color: white;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* Authentication button hover effect */
+.login-btn:hover {
+    background: var(--primary-dark);
+}
+
+/* Hide hamburger menu on desktop */
+.nav-actions {
+    display: none;
+}
+
+/* Hamburger button */
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Three horizontal hamburger lines */
+.menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: white;
+    border-radius: 3px;
+    transition: transform 0.25s ease,
+                opacity 0.25s ease;
+}
+
+/* Convert hamburger to close icon */
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 1150px) {
+
+    /* Keep logo and hamburger on the same row */
+    .navbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 4%;
+    }
+
+    /* Position logo on the left */
+    .navbar .logo {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    /* Position hamburger on the far right */
+    .nav-actions {
+        display: flex;
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        align-items: center;
+    }
+
+    /* Hide navigation until hamburger is clicked */
+    .navbar .nav-links {
+        display: none;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Display navigation when opened */
+    .navbar .nav-links.is-open {
+        display: flex;
+    }
+
+    /* Arrange menu links vertically */
+    .nav-menu-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+    /* Mobile navigation link spacing */
+    .nav-menu-links a {
+        display: block;
+        padding: 12px 15px;
+        border-radius: 8px;
+    }
+
+    /* Mobile link hover effect */
+    .nav-menu-links a:hover {
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Authentication at the bottom of the menu */
+    .nav-auth {
+        width: 100%;
+        margin: 10px 0 0;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Full-width authentication button */
+    .nav-auth .login-btn {
+        width: 100%;
+    }
+
+    /* Account controls at the bottom of the mobile menu */
+    .nav-auth {
+        width: 100%;
+        margin: 10px 0 0;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    /* Mobile account link spacing */
+    .nav-account-link {
+        padding: 12px 15px;
+    }
+
+    /* Position the mobile streak beside the hamburger */
+    .nav-actions {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Anchor the tracker to the mobile navigation controls */
+        .nav-actions .nav-streak {
+            position: static;
+        }
+
+        /* Compact mobile streak button */
+        .nav-actions .nav-streak-toggle {
+            padding: 6px 9px;
+        }
+
+        /* Keep the tracker within the mobile screen */
+        .nav-actions .streak-tooltip {
+            top: calc(100% + 10px);
+            right: 0;
+            width: min(290px, calc(100vw - 32px));
+            box-sizing: border-box;
+        }
+}
+
+
+/* Smaller mobile screens */
+@media (max-width: 480px) {
+
+    .navbar .logo {
+        font-size: 19px;
+        gap: 8px;
+    }
+
+    .navbar .logo-icon {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, var(--selected), var(--soft-background));
+}
+
+.badge {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spac ing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto 35px;
+    color: #64748b;
+    font-size: 18px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+}
+
+.features {
+    padding: 60px 7%;
+}
+
+.features h2 {
+    margin-bottom: 30px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Website footer */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: var(--navbar);
+    color: white;
+    font-size: 14px;
+}
+
+.page-header {
+    padding: 55px 7%;
+    background: var(--selected);
+    border-bottom: 1px solid var(--border);
+}
+
+.page-header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: #64748b;
+}
+
+.topic-card {
+    display: block;
+    color: var(--heading);
+    min-height: 200px;
+}
+
+.topic-label {
+    display: block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.card-link {
+    display: block;
+    color: var(--primary);
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   QUIZ PAGE STYLING
+========================================= */
+
+
+/* Main quiz page container */
+.quiz-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Quiz heading */
+.quiz-header {
+    margin-bottom: 20px;
+}
+
+.quiz-header h1 {
+    font-size: 32px;
+    color: var(--heading);
+}
+
+.quiz-header p {
+    color: #64748b;
+    margin-top: 10px;
+}
+
+
+/* Progress bar background */
+.progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+
+/* Filled portion of the progress bar */
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+
+/* Main question card */
+.quiz-card {
+    background: white;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+
+/* Question difficulty badge */
+.difficulty-badge {
+    display: inline-block;
+    background: var(--selected);
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* Question text */
+.question-text {
+    font-size: 21px;
+    line-height: 1.6;
+    color: var(--heading);
+    margin: 25px 0;
+}
+
+
+/* Container for the answer options */
+.answer-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+
+/* Individual answer option */
+.answer-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    line-height: 1.5;
+    transition: 0.2s ease;
+}
+
+
+/* Highlight an option when hovering over it */
+.answer-option:hover {
+    background: var(--soft-background);
+    border-color: var(--primary);
+}
+
+
+/* Highlight the student's selected option */
+.answer-option:has(input:checked) {
+    background: var(--selected);
+    border-color: var(--primary);
+}
+
+
+/* Customize the radio buttons */
+.answer-option input {
+    accent-color: var(--primary);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+
+/* Highlight the correct answer in green */
+.answer-option.correct-answer {
+    background: #f0fdf4;
+    border-color: #22c55e;
+    color: #166534;
+}
+
+
+/* Highlight an incorrect selected answer in red */
+.answer-option.incorrect-answer {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+
+/* Feedback and explanation container */
+.feedback-box {
+    background: var(--soft-background);
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 30px;
+    line-height: 1.8;
+}
+
+.feedback-box h3 {
+    margin-bottom: 10px;
+    margin-top: 15px;
+}
+
+
+/* Correct answer feedback */
+.correct-text {
+    color: #15803d;
+}
+
+
+/* Incorrect answer feedback */
+.incorrect-text,
+.error-message {
+    color: #dc2626;
+}
+
+
+/* Reference section */
+.reference-box {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 15px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+
+/* Next question button container */
+.quiz-navigation {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+
+/* Remove default browser button styling */
+button.primary-btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+
+/* Secondary navigation button */
+.secondary-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+
+/* Quiz completion screen */
+.completion-card {
+    text-align: center;
+    padding: 60px 30px;
+}
+
+.completion-card p {
+    margin: 20px 0 30px;
+}
+
+
+/* Adjust the layout for mobile devices */
+@media (max-width: 600px) {
+
+    .quiz-container {
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    .quiz-card {
+        padding: 20px;
+    }
+
+    .question-text {
+        font-size: 18px;
+    }
+
+    .answer-option {
+        padding: 14px;
+    }
+
+    .quiz-header h1 {
+        font-size: 26px;
+    }
+
+}
+
+/* =========================================
+   QUIZ PERFORMANCE DASHBOARD
+========================================= */
+
+
+/* Arrange performance statistics in four columns */
+.quiz-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+
+/* Individual statistics card */
+.stat-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 20px 10px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+
+/* Statistics label */
+.stat-card span {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+
+/* Statistics numerical value */
+.stat-card strong {
+    display: block;
+    font-size: 25px;
+}
+
+
+/* Large percentage score on the results page */
+.final-score {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 160px;
+    height: 160px;
+    margin: 30px auto;
+    background: var(--selected);
+    border: 8px solid var(--primary);
+    border-radius: 50%;
+    color: var(--primary);
+    font-size: 42px;
+    font-weight: bold;
+}
+
+
+/* Space between previous and next buttons */
+.quiz-navigation {
+    justify-content: space-between;
+    gap: 15px;
+}
+
+
+/* Add spacing between completion buttons */
+.completion-card form {
+    margin-bottom: 15px;
+}
+
+
+/* Display two statistics cards per row on mobile */
+@media (max-width: 600px) {
+
+    .quiz-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-card strong {
+        font-size: 20px;
+    }
+}
+
+
+/* =========================================
+   QUESTION NAVIGATION PANEL
+========================================= */
+
+
+/* Main navigation panel */
+.question-navigator {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin: 25px 0;
+}
+
+
+/* Navigation panel heading */
+.navigator-header h3 {
+    color: var(--heading);
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+
+/* Instruction text below the heading */
+.navigator-header p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+
+/* Automatically arrange numbered buttons into rows */
+.question-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+    gap: 10px;
+}
+
+
+/* Default appearance of each question button */
+.question-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+
+/* Unanswered question */
+.question-number.unanswered {
+    background: #f1f5f9;
+    color: #64748b;
+    border-color: var(--border);
+}
+
+
+/* Correctly answered question */
+.question-number.correct {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+}
+
+
+/* Incorrectly answered question */
+.question-number.incorrect {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #fca5a5;
+}
+
+
+/* Highlight the question currently being viewed */
+.question-number.current-question {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+
+/* Hover effect when selecting a question */
+.question-number:hover {
+    transform: translateY(-2px);
+}
+
+
+/* Container explaining the different question statuses */
+.navigator-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* Align each legend label with its colored indicator */
+.navigator-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+
+/* Common appearance of legend indicators */
+.legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+
+/* Legend colors */
+.legend-correct {
+    background: #86efac;
+}
+
+.legend-incorrect {
+    background: #fca5a5;
+}
+
+.legend-unanswered {
+    background: var(--border);
+}
+
+.legend-current {
+    background: white;
+    border: 2px solid var(--primary);
+}
+
+
+/* Adjust navigation layout for mobile screens */
+@media (max-width: 600px) {
+
+    .question-navigator {
+        padding: 15px;
+    }
+
+    .question-grid {
+        grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+        gap: 8px;
+    }
+
+    .question-number {
+        min-height: 35px;
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   TWO-COLUMN QUIZ LAYOUT
+========================================= */
+
+
+/* Increase the available width of the quiz page */
+.quiz-container {
+    max-width: 1350px;
+    margin: 30px auto;
+    padding: 20px 30px;
+}
+
+
+/* Reduce unnecessary spacing around the heading */
+.quiz-header {
+    margin-bottom: 15px;
+}
+
+.quiz-header h1 {
+    font-size: 30px;
+}
+
+
+/* Create two columns using CSS Grid */
+.quiz-layout {
+    display: grid;
+
+    /* Left: question area | Right: sidebar */
+    grid-template-columns: minmax(0, 1fr) 320px;
+
+    gap: 25px;
+    align-items: start;
+}
+
+
+/* Position the main question area on the left */
+.quiz-main {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+}
+
+
+/* Position the sidebar on the right */
+.quiz-sidebar {
+    grid-column: 2;
+    grid-row: 1;
+
+    /* Keep the sidebar visible while scrolling */
+    position: sticky;
+    top: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    /* Prevent a long navigator from exceeding the screen */
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 4px;
+}
+
+
+/* Display statistics in a compact two-by-two grid */
+.quiz-sidebar .quiz-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+}
+
+
+/* Reduce the size of individual statistics cards */
+.quiz-sidebar .stat-card {
+    padding: 15px 10px;
+}
+
+
+/* Adjust the statistics labels */
+.quiz-sidebar .stat-card span {
+    font-size: 12px;
+}
+
+
+/* Adjust the statistics values */
+.quiz-sidebar .stat-card strong {
+    font-size: 23px;
+}
+
+
+/* Remove unnecessary margins from the navigator */
+.quiz-sidebar .question-navigator {
+    margin: 0;
+    padding: 18px;
+}
+
+
+/* Arrange question numbers into five equal columns */
+.quiz-sidebar .question-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+
+/* Make question navigation buttons compact */
+.quiz-sidebar .question-number {
+    min-height: 36px;
+    font-size: 13px;
+}
+
+
+/* Reduce the size of the navigator legend */
+.quiz-sidebar .navigator-legend {
+    gap: 10px;
+    font-size: 11px;
+}
+
+
+/* Adjust the main question card */
+.quiz-main .quiz-card {
+    padding: 30px;
+}
+
+
+/* Reduce unnecessary spacing between answer options */
+.answer-options {
+    gap: 10px;
+}
+
+
+/* Make individual answer options more compact */
+.answer-option {
+    padding: 15px;
+}
+
+
+/* Allow long reference links to wrap correctly */
+.reference-box {
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   TABLET AND MOBILE RESPONSIVE LAYOUT
+========================================= */
+
+
+/* Switch to a single column on smaller screens */
+@media (max-width: 900px) {
+
+    .quiz-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    /* Display the question before the sidebar */
+    .quiz-main {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    /* Display the sidebar below the question */
+    .quiz-sidebar {
+        grid-column: 1;
+        grid-row: 2;
+
+        /* Disable sticky positioning on smaller screens */
+        position: static;
+        max-height: none;
+        overflow: visible;
+    }
+
+    /* Display four statistics in one row */
+    .quiz-sidebar .quiz-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* Automatically arrange navigation buttons */
+    .quiz-sidebar .question-grid {
+        grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+    }
+}
+
+
+/* Additional adjustments for mobile phones */
+@media (max-width: 600px) {
+
+    .quiz-container {
+        padding: 15px;
+        margin: 15px auto;
+    }
+
+    .quiz-main .quiz-card {
+        padding: 20px;
+    }
+
+    .quiz-sidebar .quiz-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quiz-header h1 {
+        font-size: 25px;
+    }
+
+    .quiz-navigation {
+        flex-wrap: wrap;
+    }
+}
+
+/* Style clickable reference links */
+.reference-box a {
+    color: var(--primary);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+/* Darken reference links when hovering */
+.reference-box a:hover {
+    color: var(--primary-dark);
+}
+
+/* =========================================
+   PRACTICE CONTROLS
+========================================= */
+
+
+/* Main practice controls card */
+.practice-controls {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+
+/* Card heading */
+.practice-controls h3 {
+    font-size: 17px;
+    color: var(--heading);
+    margin-bottom: 18px;
+}
+
+
+/* Shared appearance for all control buttons */
+.control-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--heading);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+
+/* Add spacing between forms */
+.practice-controls form {
+    margin-bottom: 10px;
+}
+
+
+/* Hover effect for control buttons */
+.control-btn:hover {
+    background: #f1f5f9;
+}
+
+
+/* Flag button */
+.flag-btn {
+    color: #64748b;
+}
+
+
+/* Highlight Flagged questions in gold */
+.flag-btn.Flagged {
+    background: #fffbeb;
+    border-color: #fcd34d;
+    color: #b45309;
+}
+
+
+/* Restart button */
+.restart-btn {
+    color: #b45309;
+}
+
+
+/* Finish practice button */
+.finish-btn {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+
+/* Darken finish button when hovering */
+.finish-btn:hover {
+    background: var(--primary-dark);
+    color: white;
+}
+
+/* =========================================
+   RESULTS AND QUESTION REVIEW
+========================================= */
+
+
+/* Unfinished practice message */
+.resume-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px 0;
+}
+
+
+/* Incorrect answer review section */
+.review-section {
+    text-align: left;
+    margin: 30px 0;
+}
+
+
+/* Individual question review link */
+.review-question {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    margin-bottom: 10px;
+    background: #fff7f7;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--heading);
+    line-height: 1.6;
+}
+
+
+/* Question number badge */
+.review-number {
+    flex-shrink: 0;
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   Flagged QUESTION STYLING
+========================================= */
+
+/* =========================================
+   Flagged QUESTION NAVIGATOR
+========================================= */
+
+/* Apply yellow styling to Flagged question numbers */
+.question-grid .question-number.quiz-Flagged {
+    background-color: #fef3c7;
+    color: #92400e;
+    border-color: #fbbf24;
+}
+
+/* Highlight Flagged questions when hovering */
+.question-grid .question-number.quiz-Flagged:hover {
+    background-color: #fde68a;
+}
+
+/* Yellow indicator in the navigator legend */
+.legend-dot.legend-Flagged {
+    background-color: #fef3c7;
+    border: 1px solid #fbbf24;
+}
+
+/* =========================================
+   Flagged QUESTION STYLING
+========================================= */
+
+/* Turn the entire numbered question button yellow */
+.question-grid .question-number.Flagged {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fbbf24;
+}
+
+/* Darker yellow when hovering over a Flagged question */
+.question-grid .question-number.Flagged:hover {
+    background-color: #fde68a;
+}
+
+/* Keep the blue outline when viewing a Flagged question */
+.question-number.Flagged.current-question {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Yellow square beside the Flagged legend label */
+.legend-dot.legend-Flagged {
+    background-color: #fef3c7;
+    border: 1px solid #fbbf24;
+}
+
+/* Highlight the Flag control button when activated */
+.flag-btn.Flagged {
+    background-color: #fef3c7;
+    border-color: #fbbf24;
+    color: #92400e;
+}
+
+/* Leave a small gap above the question when automatically scrolling */
+#active-question {
+    scroll-margin-top: 20px;
+}
+
+/* Leave a small gap above the question when automatically scrolling */
+#active-question {
+    scroll-margin-top: 20px;
+}
+
+/* =========================================
+   PERFORMANCE LEVEL CARD
+========================================= */
+
+/* Main performance level container */
+.level-card {
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    margin: 30px 0;
+    text-align: center;
+}
+
+
+/* Small heading above the current level */
+.level-label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+
+/* Current performance level */
+.level-card h2 {
+    color: var(--primary);
+    font-size: 26px;
+    margin: 15px 0 25px;
+}
+
+
+/* Background of the level progress bar */
+.level-progress {
+    height: 12px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+
+/* Filled portion of the progress bar */
+.level-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 20px;
+}
+
+
+/* Labels underneath the progress bar */
+.level-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 10px;
+}
+
+
+/* Information about reaching the next level */
+.next-level-box {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.next-level-box h3 {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.next-level-box strong {
+    color: var(--heading);
+    font-size: 20px;
+}
+
+.next-level-box p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 10px 0;
+}
+
+
+/* Highest level achievement message */
+.mastery-message {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 12px;
+    color: #166534;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+/* =========================================
+   QUESTION TOOLBAR
+========================================= */
+
+/* Align difficulty and question controls */
+.question-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Keep the difficulty badge aligned */
+.question-toolbar .difficulty-badge {
+    margin: 0;
+}
+
+/* Group flag and bookmark buttons */
+.question-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Remove unnecessary form spacing */
+.question-tools form {
+    margin: 0;
+}
+
+/* Consistent appearance for both buttons */
+.question-tools .flag-btn,
+.question-tools .bookmark-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: auto;
+    margin: 0;
+    padding: 9px 13px;
+    background: var(--surface);
+    color: var(--muted-text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Icon dimensions */
+.question-tools svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Flag hover effect */
+.question-tools .flag-btn:hover {
+    background: #fef3c7;
+    color: #b45309;
+    border-color: #f59e0b;
+}
+
+/* Active flag */
+.question-tools .flag-btn.Flagged {
+    background: #fef3c7;
+    color: #b45309;
+    border-color: #f59e0b;
+}
+
+/* Fill the active flag icon */
+.question-tools .flag-btn.Flagged svg {
+    fill: #f59e0b;
+}
+
+/* Bookmark hover and active states */
+.question-tools .bookmark-btn:hover,
+.question-tools .bookmark-btn.bookmarked {
+    background: var(--selected);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Fill the saved bookmark icon */
+.question-tools .bookmark-btn.bookmarked svg {
+    fill: var(--primary);
+}
+
+/* Mobile-friendly layout */
+@media (max-width: 600px) {
+
+    .question-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .question-tools {
+        width: 100%;
+    }
+
+    .question-tools form {
+        flex: 1;
+    }
+
+    .question-tools button {
+        width: 100%;
+    }
+}
+
+
+/* Sticky sidebar on desktop screens */
+@media (min-width: 1000px) {
+
+    .quiz-sidebar {
+        position: sticky;
+        top: 20px;
+        align-self: start;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+    }
+}
+
+
+
+/* =========================================
+   NAVIGATION STUDY STREAK
+========================================= */
+
+/* Streak container */
+.nav-streak {
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Compact flame indicator */
+.nav-streak-toggle {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border: none;
+    border-radius: 8px;
+    color: #FDBA74;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.nav-streak-toggle span {
+    font-size: 21px;
+}
+
+/* Indicator hover effect */
+.nav-streak-toggle:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Hidden weekly activity tooltip */
+.streak-tooltip {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: min(290px, calc(100vw - 30px));
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(6, 43, 80, 0.15);
+    color: var(--text);
+    z-index: 1000;
+}
+
+/* Display the tracker when opened */
+.nav-streak.is-open .streak-tooltip {
+    display: block;
+}
+
+/* Tooltip heading */
+.streak-tooltip-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.streak-tooltip-heading > span {
+    font-size: 35px;
+}
+
+.streak-tooltip-heading h3 {
+    color: #C2410C;
+    font-size: 19px;
+    margin: 0;
+}
+
+.streak-tooltip-heading p {
+    font-size: 11px;
+    color: var(--muted-text);
+    margin: 5px 0 0;
+}
+
+/* Weekly summary heading */
+.streak-week-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 0 12px;
+    font-size: 13px;
+}
+
+.streak-week-heading small {
+    color: var(--muted-text);
+}
+
+/* Seven-day tracker */
+.streak-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+/* Individual day */
+.streak-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.streak-day small {
+    font-size: 11px;
+    color: var(--muted-text);
+}
+
+/* Inactive study day */
+.streak-day-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    background: var(--soft-background);
+    border-radius: 50%;
+    color: #94A3B8;
+}
+
+/* Completed study day */
+.streak-day-circle.active {
+    background: #FFEDD5;
+    color: #EA580C;
+    font-weight: 700;
+}
+
+/* Highlight today's date */
+.streak-day-circle.today {
+    outline: 1px solid #EA580C;
+}
+
+/* Daily progress message */
+.streak-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 18px;
+    padding-top: 14px;
+    font-size: 12px;
+    color: var(--muted-text);
+}
+
+.streak-completed {
+    color: #15803D;
+    font-weight: 600;
+}

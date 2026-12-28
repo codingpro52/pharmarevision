@@ -1,0 +1,310 @@
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}bookmarked Questions | PharmaRevision{% endblock %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'questionbank/bookmarked.css' %}?v=1">
+
+{% endblock %}
+
+{% block content %}
+
+<section class="bookmarked-container">
+
+    <!-- Page heading -->
+    <div class="bookmarked-heading">
+
+        <span class="bookmarked-eyebrow">PERSONAL REVISION</span>
+
+        <h1>bookmarked Questions</h1>
+
+        <p>
+            Revisit important concepts and questions
+            you have bookmarked during practice.
+        </p>
+
+    </div>
+
+    <!-- Total bookmarks -->
+    <div class="bookmarked-summary">
+
+        <span>Total bookmarked Questions</span>
+
+        <strong>{{ total_bookmarks }}</strong>
+
+    </div>
+
+    {% if total_bookmarks %}
+
+        <!-- Filter bookmarked questions -->
+        <form method="GET" class="bookmarked-filters">
+
+            <div class="filter-group">
+
+                <label for="topic">Topic</label>
+
+                <select name="topic" id="topic">
+
+                    <option value="">All Topics</option>
+
+                    {% for topic in available_topics %}
+
+                        <option value="{{ topic.id }}"
+                            {% if selected_topic == topic.id|stringformat:"s" %}
+                                selected
+                            {% endif %}>
+
+                            {{ topic.name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="filter-group">
+
+                <label for="difficulty">Difficulty</label>
+
+                <select name="difficulty" id="difficulty">
+
+                    <option value="">All Difficulties</option>
+
+                    <option value="easy"
+                        {% if selected_difficulty == "easy" %}selected{% endif %}>
+                        Easy
+                    </option>
+
+                    <option value="medium"
+                        {% if selected_difficulty == "medium" %}selected{% endif %}>
+                        Medium
+                    </option>
+
+                    <option value="hard"
+                        {% if selected_difficulty == "hard" %}selected{% endif %}>
+                        Hard
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Apply Filters
+            </button>
+
+            <a href="{% url 'bookmarked_questions' %}"
+               class="bookmarked-clear">
+                Clear Filters
+            </a>
+
+        </form>
+        <!-- Bookmark practice options -->
+        <div class="bookmark-practice-actions">
+
+            <!-- Start a bookmark practice session -->
+            <form method="POST"
+                action="{% url 'start_bookmark_practice' %}">
+
+                {% csrf_token %}
+
+                <!-- Preserve the selected filters -->
+                <input type="hidden"
+                    name="topic"
+                    value="{{ selected_topic }}">
+
+                <input type="hidden"
+                    name="difficulty"
+                    value="{{ selected_difficulty }}">
+
+                <!-- Practise all bookmarked questions -->
+                <button type="submit"
+                        name="mode"
+                        value="all"
+                        class="primary-btn">
+
+                    Practise All
+
+                </button>
+
+                <!-- Practise filtered questions -->
+                {% if filtered_count %}
+
+                    <button type="submit"
+                            name="mode"
+                            value="filtered"
+                            class="view-question-btn">
+
+                        Practise Filtered ({{ filtered_count }})
+
+                    </button>
+
+                    <!-- Shuffle the filtered questions -->
+                    <button type="submit"
+                            name="mode"
+                            value="shuffle"
+                            class="view-question-btn">
+
+                        ⇄ Shuffle Questions
+
+                    </button>
+
+                {% endif %}
+
+            </form>
+
+        </div>
+
+        <!-- Number of matching questions -->
+        <p class="bookmarked-count">
+            Showing {{ filtered_count }} of
+            {{ total_bookmarks }} bookmarked questions
+        </p>
+
+        <!-- Display bookmarked questions -->
+        <div class="bookmarked-list">
+
+            {% for bookmark in bookmarks %}
+
+                <article class="bookmarked-card">
+
+                    <!-- Question category and difficulty -->
+                    <div class="bookmarked-card-header">
+
+                        <span class="bookmarked-category">
+
+                            {{ bookmark.question.subtopic.topic.name }}
+                            /
+                            {{ bookmark.question.subtopic.name }}
+
+                        </span>
+
+                        <span class="difficulty-badge">
+
+                            {{ bookmark.question.get_difficulty_display }}
+
+                        </span>
+
+                    </div>
+
+                    <!-- Question text -->
+                    <!-- Clickable bookmarked question -->
+                    <h3>
+                        <a href="{% url 'bookmarked_question_detail' bookmark.question.id %}"
+                        class="bookmarked-question-link">
+
+                            {{ bookmark.question.question_text }}
+
+                        </a>
+                    </h3>
+
+                    <!-- Bookmark information and controls -->
+                    <div class="bookmarked-card-footer">
+
+                        <span class="bookmarked-date">
+
+                            bookmarked on
+                            {{ bookmark.bookmarked_at|date:"d M Y" }}
+
+                        </span>
+                        <!-- View the complete question -->
+
+                        <a href="{% url 'bookmarked_question_detail' bookmark.question.id %}"
+                        class="view-question-btn">
+
+                            View Question →
+                            
+                        </a>
+                        <!-- Practise an individual bookmarked question -->
+                        <form method="POST"
+                            action="{% url 'start_bookmark_practice' %}">
+
+                            {% csrf_token %}
+
+                            <input type="hidden"
+                                name="mode"
+                                value="individual">
+
+                            <input type="hidden"
+                                name="question_id"
+                                value="{{ bookmark.question.id }}">
+
+                            <button type="submit" class="view-question-btn">
+
+                                Practise Question →
+
+                            </button>
+
+                        </form>
+
+                        <!-- Remove bookmark -->
+                        <form method="POST"
+                              action="{% url 'remove_bookmark' bookmark.question.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="remove-bookmark-btn">
+
+                                Remove Bookmark
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="bookmarked-empty">
+
+                    <h2>No matching questions</h2>
+
+                    <p>Try selecting different filters.</p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <!-- Empty collection -->
+        <div class="bookmarked-empty">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+
+                <path d="M6 3h12v18l-6-4-6 4z"/>
+
+            </svg>
+
+            <h2>No bookmarked questions yet</h2>
+
+            <p>
+                Bookmark questions during practice to build
+                your personal revision collection.
+            </p>
+
+            <a href="{% url 'topics' %}" class="primary-btn">
+                Explore Question Bank →
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

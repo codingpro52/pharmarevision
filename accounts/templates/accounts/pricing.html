@@ -1,0 +1,481 @@
+
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}
+    Membership Plans | PharmaRevision
+{% endblock %}
+
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'accounts/pricing.css' %}?v=1">
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="pricing-container">
+
+    <!-- =====================================
+         PRICING PAGE HEADING
+    ====================================== -->
+
+    <header class="pricing-heading">
+
+        <span class="pricing-eyebrow">
+            SIMPLE, AFFORDABLE MEMBERSHIPS
+        </span>
+
+        <h1>Invest in Your Pharmacy Career</h1>
+
+        <p>
+            One platform. Full access.
+            Choose a membership that works for you.
+        </p>
+
+    </header>
+
+
+    <!-- =====================================
+         ACTIVE MEMBERSHIP NOTICE
+    ====================================== -->
+
+    {% if access.has_access %}
+
+        <div class="pricing-active-notice">
+
+            {% if access.status == "active_trial" %}
+
+                <div>
+
+                    <strong>Your free trial is active.</strong>
+
+                    <p>
+                        Your trial expires on
+                        {{ access.expires_at|date:"d M Y, H:i" }}.
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <div>
+
+                    <strong>You already have active membership.</strong>
+
+                    <p>
+                        Your current access expires on
+                        {{ access.expires_at|date:"d M Y, H:i" }}.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+            <a href="{% url 'dashboard' %}"
+               class="primary-btn">
+
+                Continue Studying →
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =====================================
+         MEMBERSHIP PRICING CARDS
+    ====================================== -->
+
+    <div class="pricing-grid">
+
+        {% for plan in plans %}
+
+            <article class="pricing-card">
+
+                <!-- Membership name -->
+                <h2>{{ plan.get_code_display }}</h2>
+
+
+                <!-- Membership duration -->
+                <span class="pricing-duration">
+
+                    {{ plan.duration_months }}
+                    month{{ plan.duration_months|pluralize }}
+                    of full access
+
+                </span>
+
+
+                <!-- Total membership price -->
+                <div class="pricing-amount">
+
+                    <span>£</span>
+
+                    <strong>
+                        {{ plan.price|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+
+                <!-- Payment period -->
+                <p class="pricing-billing">
+
+                    {% if plan.code == "monthly" %}
+
+                        Per month
+
+                    {% elif plan.code == "annual" %}
+
+                        Per year
+
+                    {% else %}
+
+                        Per {{ plan.duration_months }} months
+
+                    {% endif %}
+
+                </p>
+
+
+                <!-- Calculated membership savings -->
+                <div class="pricing-saving">
+
+                    {% if plan.savings_percentage %}
+
+                        Save {{ plan.savings_percentage }}%
+                        compared with monthly pricing
+
+                    {% elif plan.code == "monthly" %}
+
+                        Maximum flexibility
+
+                    {% else %}
+
+                        Full platform access
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Equivalent monthly cost -->
+                <div class="pricing-equivalent">
+
+                    <strong>
+                        £{{ plan.monthly_equivalent|floatformat:2 }}
+                    </strong>
+
+                    <span>Equivalent monthly cost</span>
+
+                </div>
+
+
+                <!-- Membership benefits -->
+                <ul class="pricing-card-features">
+
+                    <li>Full question bank</li>
+
+                    <li>Timed mock exams</li>
+
+                    <li>Custom examinations</li>
+
+                    <li>Performance analytics</li>
+
+                    <li>All learning features</li>
+
+                </ul>
+
+
+                <!-- Payment integration placeholder -->
+                <div class="pricing-card-action">
+
+                    <button type="button"
+                            class="pricing-plan-button"
+                            disabled>
+
+                        Checkout Coming Soon
+
+                    </button>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="pricing-empty">
+
+                <h2>Membership plans coming soon</h2>
+
+                <p>
+                    Please check back for available
+                    membership options.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- =====================================
+         FEATURES INCLUDED IN ALL PLANS
+    ====================================== -->
+
+    <section class="pricing-features-section">
+
+        <h2>Everything You Need to Prepare</h2>
+
+        <p>
+            Every membership includes the same complete
+            learning experience.
+        </p>
+
+        <div class="pricing-features-grid">
+
+            <div class="pricing-feature">
+
+                <span>✓</span>
+
+                <div>
+
+                    <h3>Complete Question Bank</h3>
+
+                    <p>
+                        Practice pharmacy questions with
+                        detailed explanations.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="pricing-feature">
+
+                <span>✓</span>
+
+                <div>
+
+                    <h3>Timed Mock Examinations</h3>
+
+                    <p>
+                        Build confidence under realistic
+                        examination conditions.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="pricing-feature">
+
+                <span>✓</span>
+
+                <div>
+
+                    <h3>Custom Examinations</h3>
+
+                    <p>
+                        Create personalized exams using
+                        your chosen revision topics.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="pricing-feature">
+
+                <span>✓</span>
+
+                <div>
+
+                    <h3>Performance Analytics</h3>
+
+                    <p>
+                        Identify strengths, weaknesses
+                        and areas for improvement.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="pricing-feature">
+
+                <span>✓</span>
+
+                <div>
+
+                    <h3>Personalized Revision</h3>
+
+                    <p>
+                        Focus on incorrect, unanswered
+                        and bookmarked questions.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="pricing-feature">
+
+                <span>✓</span>
+
+                <div>
+
+                    <h3>Study Progress</h3>
+
+                    <p>
+                        Track your study streak,
+                        examination history and progress.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         FREE TRIAL PROMOTION
+    ====================================== -->
+
+    {% if trial_settings.is_enabled and not access.has_access and not access.trial_used %}
+
+        {% if not user.is_authenticated or access.can_start_trial or access.status == "verification_required" %}
+
+            <section class="pricing-trial-banner">
+
+                <span class="pricing-trial-eyebrow">
+
+                    EXPERIENCE THE PLATFORM
+
+                </span>
+
+                <h2>Try Before You Subscribe</h2>
+
+                <p>
+
+                    Enjoy {{ trial_settings.trial_days }}
+                    days of full platform access.
+
+                    No payment details required.
+                    No automatic charges.
+
+                </p>
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'trial_access' %}"
+                       class="pricing-trial-button">
+
+                        {% if access.status == "verification_required" %}
+
+                            Verify Email to Start Trial →
+
+                        {% else %}
+
+                            Start Free Trial →
+
+                        {% endif %}
+
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'register' %}"
+                       class="pricing-trial-button">
+
+                        Create Account &amp; Start Trial →
+
+                    </a>
+
+                {% endif %}
+
+            </section>
+
+        {% endif %}
+
+    {% endif %}
+
+
+    <!-- =====================================
+         FREQUENTLY ASKED QUESTIONS
+    ====================================== -->
+
+    <section class="pricing-faq">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <details>
+
+            <summary>
+                Do all memberships include the same features?
+            </summary>
+
+            <p>
+                Yes. All membership plans provide the same
+                learning features. Only the price and
+                membership duration differ.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                Will I be charged after my free trial?
+            </summary>
+
+            <p>
+                No. Your free trial expires automatically.
+                You can choose a paid membership if you
+                wish to continue studying.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                What happens when my membership expires?
+            </summary>
+
+            <p>
+                Learning access becomes unavailable,
+                but your study progress, bookmarks
+                and examination history remain saved.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                Can I use PharmaRevision on my phone?
+            </summary>
+
+            <p>
+                Yes. PharmaRevision is designed to work
+                on desktop computers, tablets and
+                mobile phones.
+            </p>
+
+        </details>
+
+    </section>
+
+</section>
+
+{% endblock %}

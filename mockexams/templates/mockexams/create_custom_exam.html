@@ -1,0 +1,308 @@
+
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}
+    Create Mock Exam | PharmaRevision
+{% endblock %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'mockexams/mock_custom.css' %}?v=2">
+
+    <script src="{% static 'mockexams/mock_custom.js' %}?v=1"
+            defer></script>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="custom-exam-container">
+
+    <!-- Return to the examination library -->
+    <a href="{% url 'mockexams:exam_list' %}"
+       class="back-link">
+
+        ← All Mock Exams
+
+    </a>
+
+
+    <!-- Page heading -->
+    <div class="custom-exam-heading">
+
+        <span>PERSONALIZED REVISION</span>
+
+        <h1>Create Your Mock Exam</h1>
+
+        <p>
+
+            Choose your revision topics, difficulty
+            and examination settings.
+
+        </p>
+
+    </div>
+
+
+    <form method="POST"
+        class="custom-exam-form"
+        id="custom-exam-form"
+        data-count-url="{% url 'mockexams:available_question_count' %}">
+
+        {% csrf_token %}
+
+
+        <!-- Display general validation errors -->
+        {% if form.non_field_errors %}
+
+            <div class="custom-exam-errors"
+                 role="alert">
+
+                {{ form.non_field_errors }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Examination name -->
+        <div class="custom-exam-section">
+
+            <h2>Examination Name</h2>
+
+            <p>Give your examination a name (optional).</p>
+
+            <label for="{{ form.title.id_for_label }}">
+                Examination name
+            </label>
+
+            {{ form.title }}
+            {{ form.title.errors }}
+
+        </div>
+
+
+        <!-- Select examination topics -->
+        <div class="custom-exam-section">
+
+            <h2>1. Select Topics</h2>
+
+            <p>
+
+                Selecting a topic includes questions
+                from all its subtopics.
+
+            </p>
+
+            <div class="custom-topic-options">
+
+                {{ form.topics }}
+                {{ form.topics.errors }}
+
+            </div>
+
+        </div>
+
+
+        <!-- Individual subtopic selection -->
+        <div class="custom-exam-section">
+
+            <h2>2. Select Individual Subtopics</h2>
+
+            <p>
+
+                Select specific subtopics instead of,
+                or in addition to, entire topics.
+
+            </p>
+
+            <div class="custom-topic-options">
+
+                {{ form.subtopics }}
+                {{ form.subtopics.errors }}
+
+            </div>
+
+        </div>
+
+
+        <!-- Examination settings -->
+
+    <!-- =====================================
+        QUESTION SELECTION MODE
+    ====================================== -->
+
+    <div class="custom-exam-section">
+
+        <h2>3. Question Selection Mode</h2>
+
+        <p>
+            Personalize your examination using your
+            previous revision activity.
+        </p>
+
+        <div class="question-source-options">
+
+            {% for radio in form.question_source %}
+
+                <label class="question-source-card">
+
+                    {{ radio.tag }}
+
+                    <div class="question-source-content">
+
+                        <strong>
+                            {{ radio.choice_label }}
+                        </strong>
+
+                        <small>
+
+                            {% if radio.data.value == "all" %}
+
+                                Random questions from your selected topics.
+
+                            {% elif radio.data.value == "incorrect" %}
+
+                                Focus on questions you have previously
+                                answered incorrectly.
+
+                            {% elif radio.data.value == "unanswered" %}
+
+                                Explore questions you have not
+                                answered before.
+
+                            {% elif radio.data.value == "bookmarked" %}
+
+                                Revise your personally bookmarked questions.
+
+                            {% endif %}
+
+                        </small>
+
+                    </div>
+
+                </label>
+
+            {% endfor %}
+
+        </div>
+
+        {{ form.question_source.errors }}
+
+    </div>
+
+        <div class="custom-exam-section">
+
+            <h2>4. Examination Settings</h2>
+
+            <div class="custom-exam-settings">
+
+                <div class="custom-exam-field">
+
+                    {{ form.difficulty.label_tag }}
+                    {{ form.difficulty }}
+                    {{ form.difficulty.errors }}
+
+                </div>
+
+                <div class="custom-exam-field">
+
+                    {{ form.question_count.label_tag }}
+                    {{ form.question_count }}
+                    {{ form.question_count.errors }}
+
+                </div>
+
+                <div class="custom-exam-field">
+
+                    {{ form.duration_minutes.label_tag }}
+                    {{ form.duration_minutes }}
+                    {{ form.duration_minutes.errors }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- =====================================
+            LIVE QUESTION AVAILABILITY
+        ====================================== -->
+
+        <div class="custom-availability"
+            id="custom-availability"
+            role="status"
+            aria-live="polite">
+
+            <span class="custom-availability-label">
+
+                Available Questions
+
+            </span>
+
+            <strong id="available-question-count">
+
+                —
+
+            </strong>
+
+            <p id="availability-message">
+
+                Select topics or subtopics to check
+                question availability.
+
+            </p>
+
+        </div>
+
+        <!-- Examination information -->
+        <div class="custom-exam-notice">
+
+            <h3>Before you begin</h3>
+
+            <ul>
+
+                <li>
+                    Questions are selected randomly
+                    from your chosen topics.
+                </li>
+
+                <li>
+                    Your examination is private
+                    and only accessible to you.
+                </li>
+
+                <li>
+                    The examination timer starts
+                    immediately after generation.
+                </li>
+
+                <li>
+                    Your results will be saved
+                    in your examination history.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- Generate the examination -->
+        <div class="custom-exam-actions">
+
+            <button type="submit" class="primary-btn">
+
+                Generate &amp; Start Exam →
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

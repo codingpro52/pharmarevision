@@ -1,0 +1,204 @@
+
+/* =========================================
+   NAVBAR MEMBERSHIP INDICATOR
+========================================= */
+
+.navbar .nav-auth .nav-membership {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.navbar .nav-auth .nav-membership svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+
+/* Active trial or membership */
+
+.navbar .nav-auth .nav-membership.membership-active {
+    color: #38BCD6;
+    border-color: rgba(56, 188, 214, 0.6);
+    background: rgba(56, 188, 214, 0.08);
+}
+
+
+/* Hover effect */
+
+.navbar .nav-auth .nav-membership:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #38BCD6;
+}
+
+
+/* Expired membership */
+
+.navbar .nav-auth .nav-membership.membership-expired {
+    color: #FCA5A5;
+    border-color: rgba(252, 165, 165, 0.5);
+}
+
+
+/* =========================================
+   DETAILED MEMBERSHIP COUNTDOWN
+========================================= */
+
+.membership-countdown {
+    margin: 25px 0;
+    padding: 22px 16px;
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.membership-countdown h3 {
+    color: var(--heading);
+    font-size: 16px;
+    margin: 0 0 20px;
+}
+
+.membership-countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.membership-countdown-unit {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 5px;
+    text-align: center;
+}
+
+.membership-countdown-unit strong {
+    display: block;
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.membership-countdown-unit span {
+    display: block;
+    color: var(--muted-text);
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.membership-countdown p {
+    margin: 18px 0 0;
+    font-size: 12px;
+    color: var(--muted-text);
+}
+
+
+/* Expired countdown */
+
+.membership-countdown.countdown-expired
+.membership-countdown-unit strong {
+    color: #B91C1C;
+}
+
+/* =========================================
+   COMPACT DESKTOP MEMBERSHIP INDICATOR
+========================================= */
+
+/* Hide the compact label on mobile */
+.navbar .nav-auth .nav-membership-compact {
+    display: none;
+}
+
+
+/* Desktop membership badge */
+@media (min-width: 1151px) {
+
+    .navbar .nav-auth .nav-membership {
+        position: relative;
+        padding: 7px 10px;
+        gap: 5px;
+        border-radius: 6px;
+        font-size: 11px;
+    }
+
+    /* Keep the membership icon small */
+    .navbar .nav-auth .nav-membership svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    /* Hide lengthy labels visually while
+       preserving them for screen readers */
+    .navbar .nav-auth .nav-membership
+    > span:not(.nav-membership-compact) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* Display the compact desktop label */
+    .navbar .nav-auth .nav-membership-compact {
+        display: inline;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 1150px) {
+
+    .navbar .nav-auth .nav-membership {
+        justify-content: center;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 12px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .membership-countdown {
+        padding: 18px 10px;
+    }
+
+    .membership-countdown-grid {
+        gap: 6px;
+    }
+
+    .membership-countdown-unit {
+        padding: 13px 3px;
+    }
+
+    .membership-countdown-unit strong {
+        font-size: 22px;
+    }
+
+    .membership-countdown-unit span {
+        font-size: 10px;
+    }
+
+}

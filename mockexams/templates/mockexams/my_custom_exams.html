@@ -1,0 +1,389 @@
+
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}
+    My Custom Exams | PharmaRevision
+{% endblock %}
+
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'mockexams/my_custom_exams.css' %}?v=1">
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="custom-library-container">
+
+
+    <!-- Return to the public examination library -->
+    <a href="{% url 'mockexams:exam_list' %}"
+       class="back-link">
+
+        ← All Mock Exams
+
+    </a>
+
+
+    <!-- =====================================
+         PAGE HEADING
+    ====================================== -->
+
+    <div class="custom-library-heading">
+
+        <div>
+
+            <span class="custom-library-eyebrow">
+
+                PERSONALIZED REVISION
+
+            </span>
+
+            <h1>My Custom Exams</h1>
+
+            <p>
+
+                Manage and revisit your personalized
+                examinations.
+
+            </p>
+
+        </div>
+
+        <a href="{% url 'mockexams:create_custom_exam' %}"
+           class="primary-btn">
+
+            + Create New Mock Exam
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================
+         LIBRARY SUMMARY
+    ====================================== -->
+
+    <div class="custom-library-summary">
+
+        <div class="custom-library-stat">
+
+            <span>Created Exams</span>
+
+            <strong>{{ total_custom_exams }}</strong>
+
+            <small>Your personalized examinations</small>
+
+        </div>
+
+        <div class="custom-library-stat">
+
+            <span>Active Exams</span>
+
+            <strong>{{ active_custom_exams }}</strong>
+
+            <small>Examinations currently in progress</small>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         SEARCH EXAMINATIONS
+    ====================================== -->
+
+    <form method="GET"
+          class="custom-library-search"
+          role="search">
+
+        <input type="search"
+               name="q"
+               value="{{ search_query }}"
+               placeholder="Search your custom exams..."
+               aria-label="Search your custom exams">
+
+        <button type="submit"
+                class="primary-btn">
+
+            Search
+
+        </button>
+
+        {% if search_query %}
+
+            <a href="{% url 'mockexams:my_custom_exams' %}"
+               class="secondary-btn">
+
+                Clear
+
+            </a>
+
+        {% endif %}
+
+    </form>
+
+
+    <!-- =====================================
+         CUSTOM EXAMINATION CARDS
+    ====================================== -->
+
+    <div class="custom-library-grid">
+
+        {% for exam in page_obj %}
+
+            <article class="custom-library-card">
+
+
+                <!-- Examination heading -->
+                <div class="custom-card-heading">
+
+                    <div class="custom-card-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+
+                            <rect x="5"
+                                  y="4"
+                                  width="14"
+                                  height="17"
+                                  rx="2"/>
+
+                            <rect x="9"
+                                  y="2"
+                                  width="6"
+                                  height="4"
+                                  rx="1"/>
+
+                            <path d="M9 11h6M9 15h6"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <span class="custom-card-label">
+
+                            CUSTOM EXAM
+
+                        </span>
+
+                        <h2>{{ exam.title }}</h2>
+
+                        <small>
+
+                            Created
+                            {{ exam.created_at|date:"d M Y" }}
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Examination status -->
+                {% if exam.active_attempt_id %}
+
+                    <span class="custom-card-status active">
+
+                        In Progress
+
+                    </span>
+
+                {% else %}
+
+                    <span class="custom-card-status">
+
+                        Available
+
+                    </span>
+
+                {% endif %}
+
+
+                <!-- Examination description -->
+                <p class="custom-card-description">
+
+                    {{ exam.description|truncatewords:25 }}
+
+                </p>
+
+
+                <!-- Examination statistics -->
+                <div class="custom-card-stats">
+
+                    <div>
+
+                        <strong>
+
+                            {{ exam.question_count }}
+
+                        </strong>
+
+                        <span>Questions</span>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+
+                            {{ exam.duration_minutes }} min
+
+                        </strong>
+
+                        <span>Duration</span>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+
+                            {{ exam.attempt_count }}
+
+                        </strong>
+
+                        <span>Attempts</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Examination actions -->
+                <div class="custom-card-actions">
+
+                    {% if exam.active_attempt_id %}
+
+                        <a href="{% url 'mockexams:exam_player' exam.active_attempt_id %}"
+                           class="primary-btn">
+
+                            Resume Exam →
+
+                        </a>
+
+                    {% else %}
+
+                        <a href="{% url 'mockexams:exam_overview' exam.id %}"
+                           class="primary-btn">
+
+                            View Exam →
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+
+        {% empty %}
+
+            <!-- Empty examination library -->
+            <div class="custom-library-empty">
+
+                {% if search_query %}
+
+                    <h2>No matching examinations</h2>
+
+                    <p>
+
+                        Try searching using a different
+                        examination name.
+
+                    </p>
+
+                    <a href="{% url 'mockexams:my_custom_exams' %}"
+                       class="secondary-btn">
+
+                        Clear Search
+
+                    </a>
+
+                {% else %}
+
+                    <h2>Create your first custom exam</h2>
+
+                    <p>
+
+                        Choose your revision topics,
+                        difficulty and examination duration
+                        to build a personalized exam.
+
+                    </p>
+
+                    <a href="{% url 'mockexams:create_custom_exam' %}"
+                       class="primary-btn">
+
+                        Create Mock Exam →
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- =====================================
+         PAGINATION
+    ====================================== -->
+
+    {% if page_obj.has_other_pages %}
+
+        <nav class="custom-library-pagination"
+             aria-label="Examination library pages">
+
+            {% if page_obj.has_previous %}
+
+                <a href="?page={{ page_obj.previous_page_number }}&amp;q={{ search_query|urlencode }}"
+                   class="secondary-btn">
+
+                    ← Previous
+
+                </a>
+
+            {% endif %}
+
+            <span>
+
+                Page {{ page_obj.number }}
+                of {{ page_obj.paginator.num_pages }}
+
+            </span>
+
+            {% if page_obj.has_next %}
+
+                <a href="?page={{ page_obj.next_page_number }}&amp;q={{ search_query|urlencode }}"
+                   class="secondary-btn">
+
+                    Next →
+
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+    {% endif %}
+
+
+</section>
+
+{% endblock %}

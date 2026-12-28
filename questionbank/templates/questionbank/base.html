@@ -1,0 +1,403 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Pharmacy Revision{% endblock %}</title>
+
+    <!-- Load the latest version of the stylesheet -->
+    <link rel="stylesheet" href="{% static 'questionbank/style.css' %}?v=11">
+    <!-- Global membership status stylesheet -->
+    <link rel="stylesheet"
+      href="{% static 'accounts/membership_status.css' %}?v=2">
+    <!-- Load the website's JavaScript functionality -->
+    <script src="{% static 'questionbank/script.js' %}?v=13"></script>
+    <!-- Live membership countdown -->
+    <script src="{% static 'accounts/membership.js' %}?v=1"
+        defer></script>
+    <!-- Allow individual pages to load additional stylesheets -->
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <!-- Website logo and pharmacy icon -->
+        <!-- PharmaRevision brand logo -->
+        <a href="{% url 'home' %}" class="logo">
+
+            <!-- Two-tone diagonal capsule icon -->
+            <svg class="logo-icon"
+                viewBox="0 0 40 40"
+                aria-hidden="true">
+
+                <defs>
+                    <linearGradient id="capsuleGradient"
+                                    x1="0%" y1="0%"
+                                    x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#67E8F9"/>
+                        <stop offset="100%" stop-color="#0891B2"/>
+                    </linearGradient>
+                </defs>
+
+                <g transform="rotate(45 20 20)">
+
+                    <!-- Filled turquoise half -->
+                    <path d="M12 20 H28 V29
+                            A8 8 0 0 1 12 29 Z"
+                        fill="url(#capsuleGradient)"/>
+
+                    <!-- Capsule outline -->
+                    <rect x="12" y="3"
+                        width="16" height="34"
+                        rx="8"
+                        fill="none"
+                        stroke="#A5E7F5"
+                        stroke-width="2"/>
+
+                    <!-- Middle dividing line -->
+                    <path d="M12 20 H28"
+                        stroke="#A5E7F5"
+                        stroke-width="2"/>
+
+                </g>
+
+            </svg>
+
+            <!-- Website name -->
+            <span class="logo-name">Pharma<span>Revision</span></span>
+        </a>
+        <!-- Main navigation menu -->
+        <div class="nav-links" id="main-navigation">
+
+            <!-- Website navigation links -->
+            <div class="nav-menu-links">
+
+                <a href="{% url 'home' %}">Home</a>
+                <!-- Display pricing in the public navigation -->
+                {% if not user.is_authenticated %}
+
+                    <a href="{% url 'pricing' %}">
+                        Pricing
+                    </a>
+
+                {% endif %}
+
+                <a href="{% url 'topics' %}">Question Bank</a>
+
+                <a href="{% url 'mockexams:exam_list' %}">
+                    Mock Exams
+                </a>
+
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'bookmarked_questions' %}">
+                        Bookmarks
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+            <!-- Authentication controls -->
+            <div class="nav-auth">
+
+            {% if user.is_authenticated %}
+
+                <!-- =====================================
+                    STUDY STREAK
+                ====================================== -->
+                <!-- Original desktop position of the study streak -->
+                <span id="desktop-streak-slot" hidden></span>
+                <div class="nav-streak">
+
+                    <!-- Compact streak indicator -->
+                    <button type="button"
+                        class="nav-streak-toggle"
+                        aria-label="Study streak: {{ nav_study_streak }} days"
+                        aria-controls="streak-tooltip"
+                        aria-expanded="false">
+
+                        <span aria-hidden="true">🔥</span>
+
+                        <strong>{{ nav_study_streak }}</strong>
+
+                    </button>
+
+                    <!-- Weekly activity hover tooltip -->
+                    <div class="streak-tooltip" id="streak-tooltip">
+
+                        <div class="streak-tooltip-heading">
+
+                            <span>🔥</span>
+
+                            <div>
+
+                                <h3>{{ nav_study_streak }}-day streak</h3>
+
+                                <p>Keep your momentum going!</p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Weekly activity summary -->
+                        <div class="streak-week-heading">
+
+                            <strong>This week</strong>
+
+                            <small>{{ nav_active_days }}/7 days</small>
+
+                        </div>
+
+                        <!-- Daily study activity -->
+                        <div class="streak-week">
+
+                            {% for day in nav_weekly_days %}
+
+                                <div class="streak-day">
+
+                                    <small>{{ day.label }}</small>
+
+                                    <span class="streak-day-circle
+                                        {% if day.is_active %}active{% endif %}
+                                        {% if day.is_today %}today{% endif %}"
+
+                                        title="{{ day.date|date:'l, d M' }}">
+
+                                        {% if day.is_active %}
+                                            ✓
+                                        {% else %}
+                                            ·
+                                        {% endif %}
+
+                                    </span>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- Daily progress message -->
+                        <div class="streak-footer">
+
+                            {% if nav_studied_today %}
+
+                                <span class="streak-completed">
+                                    ✓ You've studied today!
+                                </span>
+
+                            {% else %}
+
+                                Answer a question to keep your streak going.
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- =====================================
+                    NAVBAR MEMBERSHIP STATUS
+                ====================================== -->
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'trial_access' %}"
+                    class="nav-membership
+                    {% if nav_membership.has_access %}membership-active{% endif %}">
+
+                        <!-- Membership icon -->
+                        <!-- Premium membership crown icon -->
+                        <svg viewBox="0 0 24 24"
+                            width="17"
+                            height="17"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <path d="M2 8l5 4 5-8 5 8 5-4-3 12H5L2 8z"/>
+
+                            <path d="M5 17h14"/>
+
+                        </svg>
+                        <!-- Compact desktop membership indicator -->
+                        <span class="nav-membership-compact" aria-hidden="true">
+
+                            {% if nav_membership.status == "active_membership" %}
+
+                                PRO
+
+                            {% elif nav_membership.status == "active_trial" %}
+
+                                TRIAL
+
+                            {% else %}
+
+                                JOIN
+
+                            {% endif %}
+
+                        </span>
+
+
+                        <!-- Active free trial -->
+                        {% if nav_membership.status == "active_trial" %}
+
+                            <span class="nav-trial-countdown"
+                                data-membership-countdown="compact"
+                                data-remaining-seconds="{{ membership_remaining_seconds }}">
+
+                                Trial Active
+
+                            </span>
+
+
+                        <!-- Active paid membership -->
+                        {% elif nav_membership.status == "active_membership" %}
+
+                            <span>Membership Active</span>
+
+
+                        <!-- Eligible for free trial -->
+                        {% elif nav_membership.can_start_trial %}
+
+                            <span>Start Free Trial</span>
+
+
+                        <!-- Email verification required -->
+                        {% elif nav_membership.status == "verification_required" %}
+
+                            <span>Verify Email</span>
+
+
+                        <!-- Expired trial -->
+                        {% elif nav_membership.status == "trial_expired" %}
+
+                            <span>Trial Ended</span>
+
+
+                        <!-- Expired membership -->
+                        {% elif nav_membership.status == "membership_expired" %}
+
+                            <span>Renew Membership</span>
+
+
+                        <!-- Other membership states -->
+                        {% else %}
+
+                            <span>Membership</span>
+
+                        {% endif %}
+
+                    </a>
+
+                {% endif %}
+
+
+                <!-- =====================================
+                    PERSONAL ACCOUNT SETTINGS
+                ====================================== -->
+
+                <a href="{% url 'my_account' %}"
+                class="nav-account-link">
+
+                    <!-- Profile icon -->
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        aria-hidden="true">
+
+                        <circle cx="12" cy="8" r="4"/>
+
+                        <path d="M4 22v-3a8 8 0 0 1 16 0v3"/>
+
+                    </svg>
+
+                    My Account
+
+                </a>
+
+
+                <!-- =====================================
+                    SIGN OUT
+                ====================================== -->
+
+                <form method="POST" action="{% url 'logout' %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="login-btn">
+
+                        Sign Out
+
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <!-- Sign in for unauthenticated visitors -->
+                <a href="{% url 'login' %}" class="login-btn">
+
+                    Sign In
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        </div>
+        <!-- =====================================
+            NAVIGATION STUDY STREAK
+        ====================================== -->
+
+
+        <!-- Mobile hamburger menu -->
+        <div class="nav-actions">
+
+            <button type="button"
+                    class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Toggle navigation menu"
+                    aria-controls="main-navigation"
+                    aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+    </nav>
+
+    <main>
+  
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+        <p>PharmaRevision | Learn. Practice. Progress.</p>
+    </footer>
+
+    <script src="{% static 'questionbank/script.js' %}"></script>
+
+</body>
+</html>

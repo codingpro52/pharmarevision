@@ -1,0 +1,52 @@
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+<!-- Load account-specific styling -->
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'accounts/accounts.css' %}?v=2">
+{% endblock %}
+
+{% block title %}Create Account | PharmaRevision{% endblock %}
+
+{% block content %}
+
+<section class="auth-container">
+
+    <div class="auth-card">
+
+        <!-- Registration heading -->
+        <span class="auth-badge">START YOUR JOURNEY</span>
+
+        <h1>Create your account</h1>
+
+        <p>Build your knowledge. Track your progress.</p>
+
+        <!-- Registration form -->
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="primary-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <!-- Link for existing users -->
+        <div class="auth-footer">
+
+            Already have an account?
+
+            <a href="{% url 'login' %}">
+                Log in
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

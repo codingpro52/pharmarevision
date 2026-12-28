@@ -1,0 +1,377 @@
+/* =========================================
+   CUSTOM MOCK EXAMINATION CONTAINER
+========================================= */
+
+.custom-exam-container {
+    width: 100%;
+    max-width: 900px;
+    box-sizing: border-box;
+    margin: 35px auto;
+    padding: 0 24px;
+}
+
+
+/* Page heading */
+.custom-exam-heading {
+    margin: 30px 0;
+}
+
+.custom-exam-heading > span {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.custom-exam-heading h1 {
+    color: var(--heading);
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.custom-exam-heading p {
+    color: var(--muted-text);
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   CUSTOM EXAMINATION FORM
+========================================= */
+
+.custom-exam-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+}
+
+.custom-exam-section {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+}
+
+.custom-exam-section h2 {
+    color: var(--heading);
+    font-size: 20px;
+    margin: 0 0 10px;
+}
+
+.custom-exam-section p {
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   TOPIC AND SUBTOPIC CHECKBOXES
+========================================= */
+
+.custom-topic-options > div > div {
+    margin-bottom: 10px;
+}
+
+.custom-topic-options label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--soft-background);
+    color: var(--heading);
+    font-size: 14px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.custom-topic-options label:has(input:checked) {
+    background: var(--selected);
+    border-color: var(--primary);
+}
+
+.custom-topic-options input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+    margin: 0;
+}
+
+
+/* =========================================
+   EXAMINATION SETTINGS
+========================================= */
+
+.custom-exam-settings {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.custom-exam-field {
+    min-width: 0;
+}
+
+.custom-exam-field label,
+.custom-exam-section > label {
+    display: block;
+    color: var(--heading);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.custom-exam-form select,
+.custom-exam-form input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+}
+
+.custom-exam-form select:focus,
+.custom-exam-form input[type="text"]:focus {
+    outline: 1px solid var(--primary);
+    border-color: var(--primary);
+}
+
+
+/* =========================================
+   FORM VALIDATION ERRORS
+========================================= */
+
+.custom-exam-form .errorlist {
+    color: #B91C1C;
+    font-size: 13px;
+    line-height: 1.7;
+    padding-left: 20px;
+}
+
+.custom-exam-errors {
+    background: #FEF2F2;
+    border: 1px solid #FCA5A5;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   EXAMINATION INFORMATION
+========================================= */
+
+.custom-exam-notice {
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.custom-exam-notice h3 {
+    color: var(--heading);
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.custom-exam-notice ul {
+    padding-left: 20px;
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   EXAMINATION START BUTTON
+========================================= */
+
+.custom-exam-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.custom-exam-actions button {
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* =========================================
+   LIVE QUESTION AVAILABILITY
+========================================= */
+
+.custom-availability {
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.custom-availability-label {
+    display: block;
+    color: var(--muted-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#available-question-count {
+    display: block;
+    color: var(--primary);
+    font-size: 36px;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+#availability-message {
+    color: var(--muted-text);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Enough questions are available */
+.custom-availability[data-state="success"] #availability-message {
+    color: #15803D;
+    font-weight: 600;
+}
+
+/* Insufficient questions or request failure */
+.custom-availability[data-state="error"] #availability-message {
+    color: #DC2626;
+    font-weight: 600;
+}
+
+/* Availability is being checked */
+.custom-availability[data-state="loading"] #available-question-count {
+    color: var(--muted-text);
+}
+
+
+/* =========================================
+   QUESTION SELECTION MODE
+========================================= */
+
+.question-source-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+
+/* Individual question selection card */
+
+.question-source-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+
+/* Hover effect */
+
+.question-source-card:hover {
+    border-color: var(--primary);
+}
+
+
+/* Selected question mode */
+
+.question-source-card:has(input:checked) {
+    background: var(--selected);
+    border-color: var(--primary);
+}
+
+
+/* Keyboard accessibility */
+
+.question-source-card:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+
+/* Radio button */
+
+.question-source-card input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+}
+
+
+/* Selection mode description */
+
+.question-source-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.question-source-content strong {
+    display: block;
+    color: var(--heading);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.question-source-content small {
+    display: block;
+    color: var(--muted-text);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+
+
+/* =========================================
+   MOBILE RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 650px) {
+
+    .custom-exam-container {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    .custom-exam-heading h1 {
+        font-size: 27px;
+    }
+
+    .custom-exam-form {
+        padding: 20px;
+    }
+
+    .custom-exam-settings {
+        grid-template-columns: 1fr;
+    }
+
+    .custom-exam-section h2 {
+        font-size: 18px;
+    }
+
+    .custom-exam-actions button {
+        width: 100%;
+    }
+
+}

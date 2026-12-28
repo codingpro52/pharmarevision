@@ -1,0 +1,234 @@
+/* =========================================
+   QUIZ OVERVIEW PAGE
+========================================= */
+
+/* Main page container */
+.overview-container {
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* Back navigation */
+.overview-back {
+    display: inline-block;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* Main overview card */
+.overview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 30px rgba(6, 43, 80, 0.07);
+}
+
+/* Topic category */
+.overview-category {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Main heading */
+.overview-heading h1 {
+    color: var(--heading);
+    font-size: 36px;
+    margin: 8px 0;
+}
+
+.overview-heading p {
+    color: var(--muted-text);
+}
+
+/* General quiz information */
+.overview-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.overview-info span {
+    background: var(--selected);
+    color: var(--primary-dark);
+    padding: 8px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Student progress notice */
+.overview-notice {
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.overview-notice h2 {
+    color: var(--heading);
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.overview-notice p {
+    color: var(--muted-text);
+}
+
+/* Attempt status badge */
+.overview-status {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.overview-status.completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* Performance statistics grid */
+.overview-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+/* Individual statistic */
+.overview-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.overview-stat span {
+    display: block;
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+.overview-stat strong {
+    display: block;
+    color: var(--heading);
+    font-size: 30px;
+    margin-top: 5px;
+}
+
+/* Correct and incorrect answer colors */
+.stat-correct strong {
+    color: #16a34a;
+}
+
+.stat-incorrect strong {
+    color: #dc2626;
+}
+
+/* Progress bar section */
+.overview-progress {
+    margin: 30px 0;
+}
+
+.overview-progress-label {
+    display: flex;
+    justify-content: space-between;
+    color: var(--heading);
+    margin-bottom: 10px;
+}
+
+/* Progress bar */
+.overview-progress progress {
+    display: block;
+    width: 100%;
+    height: 12px;
+    appearance: none;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--selected);
+}
+
+.overview-progress progress::-webkit-progress-bar {
+    background: var(--selected);
+}
+
+.overview-progress progress::-webkit-progress-value {
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--accent)
+    );
+}
+
+.overview-progress progress::-moz-progress-bar {
+    background: var(--primary);
+}
+
+/* Last activity information */
+.overview-last-active {
+    color: var(--muted-text);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+/* Action buttons */
+.overview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Secondary button */
+.overview-secondary-btn {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.overview-secondary-btn:hover {
+    background: var(--selected);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+
+    .overview-card {
+        padding: 22px;
+    }
+
+    .overview-heading h1 {
+        font-size: 28px;
+    }
+
+    .overview-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .overview-actions .primary-btn,
+    .overview-actions form,
+    .overview-secondary-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

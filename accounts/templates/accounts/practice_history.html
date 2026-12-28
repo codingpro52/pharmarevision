@@ -1,0 +1,361 @@
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}Practice History | PharmaRevision{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'accounts/dashboard.css' %}?v=4">
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-container">
+
+    <!-- Return to dashboard -->
+    <a href="{% url 'dashboard' %}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <!-- Page heading -->
+    <div class="history-page-heading">
+
+        <h1>Practice History</h1>
+
+        <p class="dashboard-description">
+            Track your previous attempts and review
+            your answers.
+        </p>
+
+    </div>
+
+    <!-- =====================================
+         SEARCH AND FILTERS
+    ====================================== -->
+
+    <div class="dashboard-panel">
+
+        <form method="GET" class="history-filters">
+
+            <!-- Search field -->
+            <div class="history-search">
+
+                <label for="history-search">
+                    Search
+                </label>
+
+                <input type="search"
+                       id="history-search"
+                       name="q"
+                       value="{{ search }}"
+                       placeholder="Search topics or subtopics...">
+
+            </div>
+
+            <!-- Topic filter -->
+            <div>
+
+                <label for="topic">Topic</label>
+
+                <select name="topic" id="topic">
+
+                    <option value="">All Topics</option>
+
+                    {% for id, name in available_topics %}
+
+                        <option value="{{ id }}"
+                            {% if selected_topic == id|stringformat:"s" %}
+                                selected
+                            {% endif %}>
+
+                            {{ name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Subtopic filter -->
+            <div>
+
+                <label for="subtopic">Subtopic</label>
+
+                <select name="subtopic" id="subtopic">
+
+                    <option value="">All Subtopics</option>
+
+                    {% for id, name in available_subtopics %}
+
+                        <option value="{{ id }}"
+                            {% if selected_subtopic == id|stringformat:"s" %}
+                                selected
+                            {% endif %}>
+
+                            {{ name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Status filter -->
+            <div>
+
+                <label for="status">Status</label>
+
+                <select name="status" id="status">
+
+                    <option value="">All Statuses</option>
+
+                    <option value="completed"
+                        {% if selected_status == "completed" %}selected{% endif %}>
+                        Completed
+                    </option>
+
+                    <option value="in_progress"
+                        {% if selected_status == "in_progress" %}selected{% endif %}>
+                        In Progress
+                    </option>
+
+                    <option value="abandoned"
+                        {% if selected_status == "abandoned" %}selected{% endif %}>
+                        Restarted
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Date filter -->
+            <div>
+
+                <label for="period">Last Activity</label>
+
+                <select name="period" id="period">
+
+                    <option value="">All Time</option>
+
+                    <option value="7"
+                        {% if selected_period == "7" %}selected{% endif %}>
+                        Last 7 Days
+                    </option>
+
+                    <option value="30"
+                        {% if selected_period == "30" %}selected{% endif %}>
+                        Last 30 Days
+                    </option>
+
+                    <option value="90"
+                        {% if selected_period == "90" %}selected{% endif %}>
+                        Last 90 Days
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Sorting options -->
+            <div>
+
+                <label for="sort">Sort By</label>
+
+                <select name="sort" id="sort">
+
+                    <option value="recent"
+                        {% if selected_sort == "recent" %}selected{% endif %}>
+                        Most Recent
+                    </option>
+
+                    <option value="oldest"
+                        {% if selected_sort == "oldest" %}selected{% endif %}>
+                        Oldest First
+                    </option>
+
+                    <option value="highest"
+                        {% if selected_sort == "highest" %}selected{% endif %}>
+                        Highest Score
+                    </option>
+
+                    <option value="lowest"
+                        {% if selected_sort == "lowest" %}selected{% endif %}>
+                        Lowest Score
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Filter controls -->
+            <div class="history-filter-actions">
+
+                <button type="submit" class="primary-btn">
+                    Apply Filters
+                </button>
+
+                <a href="{% url 'practice_history' %}"
+                   class="dashboard-attempt-link">
+                    Clear
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- =====================================
+         PRACTICE HISTORY TABLE
+    ====================================== -->
+
+    <div class="dashboard-panel">
+
+        <h2>Previous Attempts</h2>
+
+        <p class="dashboard-description">
+            {{ total_attempts }} matching attempt{{ total_attempts|pluralize }}
+        </p>
+
+        <div class="dashboard-table-wrapper">
+
+            <table class="dashboard-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Subtopic</th>
+                        <th>Status</th>
+                        <th>Answered</th>
+                        <th>Score</th>
+                        <th>Last Activity</th>
+                        <th>Review</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for attempt in page_obj %}
+
+                        <tr>
+
+                            <td>
+
+                                <small class="dashboard-category">
+                                    {{ attempt.subtopic.topic.name }}
+                                </small>
+
+                                <br>
+
+                                <strong>
+                                    {{ attempt.subtopic.name }}
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                <span class="dashboard-status {{ attempt.status }}">
+
+                                    {% if attempt.status == "abandoned" %}
+                                        Restarted
+                                    {% else %}
+                                        {{ attempt.get_status_display }}
+                                    {% endif %}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+                                {{ attempt.answered_count }}/{{ attempt.total_questions }}
+                            </td>
+
+                            <td>{{ attempt.score }}%</td>
+
+                            <td>
+                                {{ attempt.updated_at|date:"d M Y" }}
+                            </td>
+
+                            <td>
+
+                                <a href="{% url 'attempt_review' attempt.id %}"
+                                   class="dashboard-attempt-link">
+
+                                    Review →
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="6">
+                                No matching practice attempts.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- =====================================
+             PAGINATION
+        ====================================== -->
+
+        {% if page_obj.paginator.num_pages > 1 %}
+
+            <div class="history-pagination">
+
+                {% if page_obj.has_previous %}
+
+                    <a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.previous_page_number }}"
+                       class="secondary-btn">
+
+                        ← Previous
+
+                    </a>
+
+                {% endif %}
+
+                <span>
+
+                    Page {{ page_obj.number }}
+                    of {{ page_obj.paginator.num_pages }}
+
+                </span>
+
+                {% if page_obj.has_next %}
+
+                    <a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.next_page_number }}"
+                       class="secondary-btn">
+
+                        Next →
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

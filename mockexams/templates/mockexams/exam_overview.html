@@ -1,0 +1,178 @@
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}{{ exam.title }} | PharmaRevision{% endblock %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'mockexams/mockexams.css' %}?v=1">
+
+{% endblock %}
+
+{% block content %}
+
+<section class="mock-container mock-overview">
+
+    <!-- Return to examination list -->
+    <a href="{% url 'mockexams:exam_list' %}"
+       class="back-link">
+
+        ← All Mock Exams
+
+    </a>
+
+    <!-- Examination heading -->
+    <div class="mock-heading">
+
+        <span class="mock-eyebrow">
+            EXAM OVERVIEW
+        </span>
+
+        <h1>{{ exam.title }}</h1>
+
+        <p>{{ exam.description }}</p>
+
+    </div>
+
+    <!-- Examination statistics -->
+    <div class="mock-stat-grid">
+
+        <div class="mock-stat">
+
+            <strong>{{ exam.duration_minutes }} min</strong>
+
+            <span>Time Limit</span>
+
+        </div>
+
+        <div class="mock-stat">
+
+            <strong>{{ exam.question_count }}</strong>
+
+            <span>Total Questions</span>
+
+        </div>
+
+        <div class="mock-stat">
+
+            <strong>1</strong>
+
+            <span>Mark per Correct Answer</span>
+
+        </div>
+
+    </div>
+
+    <!-- Examination instructions -->
+    <div class="mock-card">
+
+        <h2>Examination Instructions</h2>
+
+        <ul class="mock-instructions">
+
+            <li>
+                The timer starts when you begin the examination.
+            </li>
+
+            <li>
+                Select one answer for each question.
+            </li>
+
+            <li>
+                You can change your answers before submission.
+            </li>
+
+            <li>
+                Flag questions you want to review later.
+            </li>
+
+            <li>
+                The timer continues if you leave the page.
+            </li>
+
+            <li>
+                Your examination will be automatically submitted
+                when the time expires.
+            </li>
+
+            <li>
+                Results and explanations are available
+                after submission.
+            </li>
+
+        </ul>
+
+        <!-- =====================================
+            START OR RESUME EXAMINATION
+        ====================================== -->
+
+        <div class="mock-start-section">
+
+            <!-- Examination configuration error -->
+            {% if start_error %}
+
+                <div class="mock-start-error">
+
+                    {{ start_error }}
+
+                </div>
+
+            {% endif %}
+
+
+            {% if active_attempt %}
+
+                <!-- Existing examination attempt -->
+                <div class="mock-active-notice">
+
+                    <strong>Examination in progress</strong>
+
+                    <p>
+                        You have an unfinished attempt.
+                        Your examination timer is still running.
+                    </p>
+
+                </div>
+
+                <!-- Resume without creating another attempt -->
+                <a href="{% url 'mockexams:exam_player' active_attempt.id %}"
+                class="primary-btn">
+
+                    Resume Exam →
+
+                </a>
+
+            {% else %}
+
+                <!-- Instructions before starting -->
+                <p class="mock-start-message">
+
+                    Make sure you have enough time to complete
+                    the examination before starting.
+
+                </p>
+
+                <!-- Start a new examination securely -->
+                <form method="POST"
+                    action="{% url 'mockexams:start_exam' exam.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="primary-btn">
+
+                        Start Exam →
+
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

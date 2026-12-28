@@ -1,0 +1,1619 @@
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}My Dashboard | PharmaRevision{% endblock %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'accounts/dashboard.css' %}?v=2">
+
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-container">
+
+    <!-- =====================================
+         PERSONALIZED WELCOME
+    ====================================== -->
+
+    <div class="dashboard-welcome">
+
+        <div>
+
+            <span class="dashboard-eyebrow">
+                YOUR LEARNING SPACE
+            </span>
+
+            <h1>
+                Welcome back, {{ user.first_name|default:user.username|capfirst }}!
+            </h1>
+
+            <p>
+                Every question brings you one step closer
+                to your goal.
+            </p>
+
+            <a href="{% url 'topics' %}"
+               class="dashboard-start-btn">
+
+                Start Revising →
+
+            </a>
+
+        </div>
+
+        <div class="dashboard-streak">
+
+            <span>🔥</span>
+
+            <strong>{{ study_streak }}</strong>
+
+            <p>Day Study Streak</p>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+        DASHBOARD NAVIGATION TABS
+    ====================================== -->
+
+    <nav class="dashboard-tabs"
+        aria-label="Dashboard sections">
+
+        <a href="?tab=overview"
+        class="dashboard-tab {% if dashboard_tab == 'overview' %}active{% endif %}"
+        {% if dashboard_tab == 'overview' %}aria-current="page"{% endif %}>
+
+            <svg viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true">
+
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+
+            </svg>
+
+            Overview
+
+        </a>
+
+        <a href="?tab=practice"
+        class="dashboard-tab {% if dashboard_tab == 'practice' %}active{% endif %}"
+        {% if dashboard_tab == 'practice' %}aria-current="page"{% endif %}>
+
+            <svg viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true">
+
+                <path d="M12 7v14"/>
+                <path d="M3 4c4-1 7 0 9 3 2-3 5-4 9-3v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/>
+
+            </svg>
+
+            Question Bank
+
+        </a>
+
+        <a href="?tab=mock"
+        class="dashboard-tab {% if dashboard_tab == 'mock' %}active{% endif %}"
+        {% if dashboard_tab == 'mock' %}aria-current="page"{% endif %}>
+
+            <svg viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true">
+
+                <rect x="5" y="4" width="14" height="17" rx="2"/>
+                <rect x="9" y="2" width="6" height="4" rx="1"/>
+                <path d="M9 11h6M9 15h6"/>
+
+            </svg>
+
+            Mock Exams
+
+        </a>
+
+    </nav>
+
+    <!-- =====================================
+        DASHBOARD OVERVIEW SUMMARY
+    ====================================== -->
+
+    {% if dashboard_tab == "overview" %}
+
+        <h2 class="dashboard-section-title">
+
+            Your Learning Progress
+
+        </h2>
+
+        <div class="dashboard-stats">
+
+            <!-- Question bank activity -->
+            <a href="?tab=practice"
+            class="dashboard-stat dashboard-stat-link">
+
+                <span>Practice Answers</span>
+
+                <strong>{{ total_answered }}</strong>
+
+                <small>View Question Bank performance →</small>
+
+            </a>
+
+            <!-- Finished mock examinations -->
+            <a href="?tab=mock"
+            class="dashboard-stat dashboard-stat-link">
+
+                <span>Finished Mock Exams</span>
+
+                <strong>{{ mock_exam_summary.completed_count }}</strong>
+
+                <small>View mock exam performance →</small>
+
+            </a>
+
+            <!-- Current study streak -->
+            <div class="dashboard-stat">
+
+                <span>Study Streak</span>
+
+                <strong>{{ study_streak }}</strong>
+
+                <small>Consecutive study days</small>
+
+            </div>
+
+            <!-- Average mock examination score -->
+            <a href="?tab=mock"
+            class="dashboard-stat dashboard-stat-link">
+
+                <span>Average Exam Score</span>
+
+                <strong>
+
+                    {% if mock_exam_summary.completed_count %}
+
+                        {{ mock_exam_summary.average_score }}%
+
+                    {% else %}
+
+                        —
+
+                    {% endif %}
+
+                </strong>
+
+                <small>Across finished mock exams →</small>
+
+            </a>
+
+        </div>
+
+        {% if mock_exam_summary.active_count %}
+
+            <div class="dashboard-mock-active">
+
+                <div>
+
+                    <strong>You have an active mock examination.</strong>
+
+                    <p>Your examination timer is still running.</p>
+
+                </div>
+
+                <a href="?tab=mock" class="primary-btn">
+
+                    View Active Exams →
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+    {% if dashboard_tab != "mock" %}
+    <!-- =====================================
+         OVERALL PERFORMANCE
+    ====================================== -->
+
+    {% if dashboard_tab == "practice" %}
+
+    <!-- Performance statistics heading -->    
+    <h2 class="dashboard-section-title">
+        Your Performance
+    </h2>
+
+    <div class="dashboard-stats">
+
+        <div class="dashboard-stat">
+
+            <span>Questions Answered</span>
+
+            <strong>{{ total_answered }}</strong>
+
+            <small>Across all practice attempts</small>
+
+        </div>
+
+        <div class="dashboard-stat">
+
+            <span>Overall Accuracy</span>
+
+            <strong>{{ overall_accuracy }}%</strong>
+
+            <small>{{ total_correct }} correct answers</small>
+
+        </div>
+
+        <div class="dashboard-stat">
+
+            <span>Completed Quizzes</span>
+
+            <strong>{{ completed_quizzes }}</strong>
+
+            <small>Completed practice attempts</small>
+
+        </div>
+
+        <a href="{% url 'bookmarked_questions' %}"
+           class="dashboard-stat dashboard-stat-link">
+
+            <span>Bookmarks</span>
+
+            <strong>{{ total_bookmarks }}</strong>
+
+            <small>View bookmarked questions →</small>
+
+        </a>
+
+    </div>
+
+    {% endif %}
+    <!-- =====================================
+         CONTINUE UNFINISHED PRACTICE
+    ====================================== -->
+
+    <div class="dashboard-panel">
+
+        <h2>Continue Studying</h2>
+
+        <p class="dashboard-description">
+            Pick up where you left off.
+        </p>
+
+        {% for attempt in unfinished_attempts %}
+
+            <div class="dashboard-practice-item">
+
+                <div class="dashboard-row">
+
+                    <div>
+
+                        <small class="dashboard-category">
+                            {{ attempt.subtopic.topic.name }}
+                        </small>
+
+                        <h3>{{ attempt.subtopic.name }}</h3>
+
+                    </div>
+
+                    <strong>{{ attempt.progress }}%</strong>
+
+                </div>
+
+                <progress value="{{ attempt.progress }}"
+                          max="100">
+                </progress>
+
+                <div class="dashboard-row">
+
+                    <span class="dashboard-description">
+
+                        {{ attempt.answered_count }} /
+                        {{ attempt.total_questions }} answered
+
+                    </span>
+
+                    <a href="{% url 'quiz_overview' attempt.subtopic.id %}"
+                       class="dashboard-action">
+
+                        Continue →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="dashboard-empty">
+
+                <p>No unfinished practice sessions.</p>
+
+                <a href="{% url 'topics' %}"
+                   class="primary-btn">
+
+                    Explore Question Bank
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% if dashboard_tab == "practice" %}
+    <!-- =====================================
+         TOPIC PERFORMANCE
+    ====================================== -->
+
+    <div class="dashboard-columns">
+
+        <div class="dashboard-panel">
+
+            <h2>Topic Performance</h2>
+
+            <p class="dashboard-description">
+                Identify your strengths and areas to improve.
+            </p>
+
+            {% for topic in topic_performance %}
+
+                <div class="dashboard-topic">
+
+                    <div class="dashboard-row">
+
+                        <strong>
+                            {{ topic.attempt__subtopic__topic__name }}
+                        </strong>
+
+                        <span>{{ topic.accuracy }}%</span>
+
+                    </div>
+
+                    <progress value="{{ topic.accuracy }}"
+                              max="100">
+                    </progress>
+
+                    <small>
+
+                        {{ topic.correct }} correct out of
+                        {{ topic.answered }} answers
+
+                    </small>
+
+                </div>
+
+            {% empty %}
+
+                <p class="dashboard-empty">
+                    Complete some questions to see your
+                    topic performance.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- =====================================
+             PERFORMANCE HISTORY
+        ====================================== -->
+
+        <div class="dashboard-panel">
+
+            <h2>Performance History</h2>
+
+            <p class="dashboard-description">
+                Your last five completed quiz attempts.
+            </p>
+
+            {% for attempt in performance_history %}
+
+                <div class="dashboard-topic">
+
+                    <div class="dashboard-row">
+
+                       <a href="{% url 'attempt_review' attempt.id %}"
+                            class="dashboard-attempt-link">
+
+                                {{ attempt.subtopic.name }} →
+
+                        </a>
+                        <span>{{ attempt.score }}%</span>
+
+                    </div>
+
+                    <progress value="{{ attempt.score }}"
+                              max="100">
+                    </progress>
+
+                    <small>
+                        {{ attempt.ended_at|date:"d M Y" }}
+                    </small>
+
+                </div>
+
+            {% empty %}
+
+                <p class="dashboard-empty">
+                    Your completed quiz scores will appear here.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+        ADVANCED PERFORMANCE ANALYTICS
+    ====================================== -->
+
+    <div class="dashboard-columns">
+
+        <!-- Individual subtopic performance -->
+        <div class="dashboard-panel">
+
+            <h2>Subtopic Performance</h2>
+
+            <p class="dashboard-description">
+                Identify areas requiring more revision.
+            </p>
+
+            {% for item in subtopic_performance %}
+
+                <div class="analytics-topic {{ item.level }}">
+
+                    <!-- Parent topic -->
+                    <small class="dashboard-category">
+
+                        {{ item.attempt__subtopic__topic__name }}
+
+                    </small>
+
+                    <!-- Subtopic name and accuracy -->
+                    <div class="dashboard-row">
+
+                        <strong>
+                            {{ item.attempt__subtopic__name }}
+                        </strong>
+
+                        <strong class="analytics-accuracy">
+                            {{ item.accuracy }}%
+                        </strong>
+
+                    </div>
+
+                    <!-- Accuracy progress bar -->
+                    <progress value="{{ item.accuracy }}"
+                            max="100"
+                            aria-label="Subtopic accuracy">
+                    </progress>
+
+                    <!-- Answer statistics -->
+                    <div class="dashboard-row">
+
+                        <small>
+                            {{ item.correct }}/{{ item.answered }}
+                            correct
+                        </small>
+
+                        <small class="analytics-level">
+                            {{ item.level_label }}
+                        </small>
+
+                    </div>
+
+                    <!-- Open the relevant subtopic -->
+                    <a href="{% url 'quiz_overview' item.attempt__subtopic_id %}"
+                    class="dashboard-action">
+
+                        Revise Subtopic →
+
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <p class="dashboard-empty">
+
+                    Complete some practice questions to see
+                    your subtopic performance.
+
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Weekly study activity -->
+        <div class="dashboard-panel">
+
+            <h2>Weekly Study Activity</h2>
+
+            <p class="dashboard-description">
+
+                Question bank and mock exam activity over the last seven days.
+
+            </p>
+
+            <!-- Weekly summary -->
+            <div class="weekly-summary">
+
+                <div>
+
+                    <strong>{{ weekly_total }}</strong>
+
+                    <span>Answers in the last 7 days</span>
+                </div>
+
+                <div>
+
+                    <strong>{{ weekly_active_days }}/7</strong>
+
+                    <span>Active days</span>
+
+                </div>
+
+            </div>
+
+            <!-- Daily study activity chart -->
+            <div class="weekly-chart">
+
+                {% for day in weekly_activity %}
+
+                    <div class="weekly-chart-row
+                        {% if day.is_today %}today{% endif %}">
+
+                        <!-- Day of the week -->
+                        <span class="weekly-day"
+                            title="{{ day.date|date:'d M Y' }}">
+
+                            {{ day.label }}
+
+                        </span>
+
+                        <!-- Number of submitted answers -->
+                        <progress value="{{ day.total }}"
+                                max="{{ weekly_max }}"
+                                aria-label="{{ day.label }}: {{ day.total }} answers">
+                        </progress>
+
+                        <strong>{{ day.total }}</strong>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <p class="dashboard-description">
+
+                Build a consistent revision routine,
+                one question at a time.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+        ACCURACY TREND AND QUESTION COVERAGE
+    ====================================== -->
+
+    <div class="dashboard-columns">
+
+        <!-- Accuracy trend chart -->
+        <div class="dashboard-panel">
+
+            <h2>Accuracy Trend</h2>
+
+            <p class="dashboard-description">
+                Your daily accuracy over the last 14 days.
+            </p>
+
+            {% if trend_line %}
+
+                <div class="accuracy-chart">
+
+                    <svg viewBox="0 0 660 220"
+                        role="img"
+                        aria-label="Daily accuracy over the last 14 days">
+
+                        <!-- Percentage grid lines -->
+                        {% for tick in trend_ticks %}
+
+                            <line x1="48"
+                                y1="{{ tick.y }}"
+                                x2="620"
+                                y2="{{ tick.y }}"
+                                class="chart-grid-line"/>
+
+                            <text x="38"
+                                y="{{ tick.y }}"
+                                class="chart-axis-label"
+                                text-anchor="end"
+                                dominant-baseline="middle">
+
+                                {{ tick.value }}%
+
+                            </text>
+
+                        {% endfor %}
+
+                        <!-- Accuracy trend line -->
+                        <polyline points="{{ trend_line }}"
+                                class="accuracy-chart-line"/>
+
+                        <!-- Individual daily results -->
+                        {% for day in accuracy_trend %}
+
+                            {% if day.total %}
+
+                                <circle cx="{{ day.x }}"
+                                        cy="{{ day.y }}"
+                                        r="5"
+                                        class="accuracy-chart-point">
+
+                                    <title>
+                                        {{ day.date|date:"d M" }}:
+                                        {{ day.accuracy }}% accuracy
+                                        ({{ day.correct }}/{{ day.total }})
+                                    </title>
+
+                                </circle>
+
+                            {% endif %}
+
+                            <!-- Date labels -->
+                            {% if day.show_label %}
+
+                                <text x="{{ day.x }}"
+                                    y="207"
+                                    text-anchor="middle"
+                                    class="chart-axis-label">
+
+                                    {{ day.date|date:"d M" }}
+
+                                </text>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </svg>
+
+                </div>
+
+                <p class="dashboard-description">
+                    Only days with submitted answers are plotted.
+                </p>
+
+                <!-- Accessible daily performance details -->
+                <details class="trend-details">
+
+                    <summary>View daily accuracy data</summary>
+
+                    {% for day in accuracy_trend %}
+
+                        {% if day.total %}
+
+                            <div class="dashboard-row">
+
+                                <span>{{ day.date|date:"d M Y" }}</span>
+
+                                <span>
+                                    {{ day.correct }}/{{ day.total }}
+                                    correct — {{ day.accuracy }}%
+                                </span>
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </details>
+
+            {% else %}
+
+                <p class="dashboard-empty">
+                    Answer some questions to start tracking
+                    your accuracy trend.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Question bank coverage -->
+        <div class="dashboard-panel">
+
+            <h2>Question Bank Coverage</h2>
+
+            <p class="dashboard-description">
+                Track how much of the question bank you have explored.
+            </p>
+
+            <!-- Circular coverage chart -->
+            <div class="coverage-chart">
+
+                <svg viewBox="0 0 140 140"
+                    role="img"
+                    aria-label="{{ bank_coverage }}% coverage">
+
+                    <circle cx="70"
+                            cy="70"
+                            r="55"
+                            class="coverage-track"/>
+
+                    <circle cx="70"
+                            cy="70"
+                            r="55"
+                            pathLength="100"
+                            stroke-dasharray="{{ bank_coverage }} 100"
+                            transform="rotate(-90 70 70)"
+                            class="coverage-fill"/>
+
+                    <text x="70"
+                        y="68"
+                        text-anchor="middle"
+                        class="coverage-percentage">
+
+                        {{ bank_coverage }}%
+
+                    </text>
+
+                    <text x="70"
+                        y="87"
+                        text-anchor="middle"
+                        class="coverage-caption">
+
+                        Attempted
+
+                    </text>
+
+                </svg>
+
+            </div>
+
+            <!-- Coverage statistics -->
+            <div class="coverage-details">
+
+                <div class="dashboard-row">
+
+                    <span>Unique questions attempted</span>
+
+                    <strong>{{ unique_attempted }}</strong>
+
+                </div>
+
+                <div class="dashboard-row">
+
+                    <span>Not yet attempted</span>
+
+                    <strong>{{ bank_remaining }}</strong>
+
+                </div>
+
+                <div class="dashboard-row">
+
+                    <span>Total questions available</span>
+
+                    <strong>{{ bank_total }}</strong>
+
+                </div>
+
+            </div>
+
+            <a href="{% url 'topics' %}"
+            class="dashboard-action">
+
+                Explore Question Bank →
+
+            </a>
+
+        </div>
+
+    </div>
+    {% endif %}
+
+    <!-- =====================================
+        PERSONALIZED REVISION RECOMMENDATIONS
+    ====================================== -->
+
+    <div class="dashboard-panel">
+
+        <h2>Recommended for You</h2>
+
+        <p class="dashboard-description">
+            Focus your revision on areas that need improvement.
+        </p>
+
+        <div class="recommendation-grid">
+
+            {% for item in revision_recommendations %}
+
+                <div class="recommendation-card">
+
+                    <small class="dashboard-category">
+
+                        {{ item.attempt__subtopic__topic__name }}
+
+                    </small>
+
+                    <h3>{{ item.attempt__subtopic__name }}</h3>
+
+                    <div class="dashboard-row">
+
+                        <span>Current accuracy</span>
+
+                        <strong>{{ item.accuracy }}%</strong>
+
+                    </div>
+
+                    <progress value="{{ item.accuracy }}"
+                            max="100">
+                    </progress>
+
+                    <p>
+
+                        You answered {{ item.correct }} out of
+                        {{ item.answered }} questions correctly.
+                        Additional revision may help.
+
+                    </p>
+
+                    <a href="{% url 'quiz_overview' item.attempt__subtopic_id %}"
+                    class="primary-btn">
+
+                        Start Revising →
+
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <div class="recommendation-empty">
+
+                    <h3>Keep building your knowledge</h3>
+
+                    <p>
+                        No priority recommendations are available yet.
+                        Continue practising to build your performance profile.
+                    </p>
+
+                    <a href="{% url 'topics' %}"
+                    class="secondary-btn">
+
+                        Explore Question Bank
+
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+        STUDY ACTIVITY CALENDAR
+    ====================================== -->
+
+    <div class="dashboard-panel">
+
+        <h2>Study Activity</h2>
+
+        <p class="dashboard-description">
+            Your combined question bank and mock exam activity
+            over the last 13 calendar weeks.
+        </p>
+
+        <!-- Calendar summary statistics -->
+        <div class="calendar-summary">
+
+            <div>
+                <strong>{{ calendar_total }}</strong>
+                <span>Answers Submitted</span>
+            </div>
+
+            <div>
+                <strong>{{ calendar_active_days }}</strong>
+                <span>Active Days</span>
+            </div>
+
+            <div>
+                <strong>{{ study_streak }}</strong>
+                <span>Current Streak (Days)</span>
+            </div>
+
+        </div>
+
+        <!-- Scrollable calendar on smaller screens -->
+        <div class="calendar-scroll">
+
+            <div class="study-calendar" aria-hidden="true">
+
+                <!-- Day labels -->
+                <div class="calendar-weekdays">
+
+                    <span></span>
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+                    <span>Sun</span>
+
+                </div>
+
+                <!-- Generate calendar weeks -->
+                {% for week in calendar_weeks %}
+
+                    <div class="calendar-week">
+
+                        <!-- Month label -->
+                        <span class="calendar-month">
+                            {{ week.month }}
+                        </span>
+
+                        <!-- Generate daily activity squares -->
+                        {% for day in week.days %}
+
+                            {% if day.is_future %}
+
+                                <span class="calendar-cell future">
+                                </span>
+
+                            {% else %}
+
+                                <span class="calendar-cell level-{{ day.level }}
+                                    {% if day.is_today %}calendar-today{% endif %}"
+
+                                    title="{{ day.date|date:'d M Y' }}:
+                                    {{ day.total }} answers">
+
+                                </span>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- Calendar color legend -->
+        <div class="calendar-legend">
+
+            <span>Less</span>
+
+            <span class="calendar-cell level-0"
+                title="0 answers"></span>
+
+            <span class="calendar-cell level-1"
+                title="1–9 answers"></span>
+
+            <span class="calendar-cell level-2"
+                title="10–24 answers"></span>
+
+            <span class="calendar-cell level-3"
+                title="25–49 answers"></span>
+
+            <span class="calendar-cell level-4"
+                title="50 or more answers"></span>
+
+            <span>More</span>
+
+        </div>
+
+        <!-- Daily activity details -->
+        <details class="trend-details">
+
+            <summary>View daily study activity</summary>
+
+            {% for record in calendar_records %}
+
+                <div class="dashboard-row">
+
+                    <span>
+                        {{ record.study_day|date:"d M Y" }}
+                    </span>
+
+                    <strong>
+                        {{ record.total }} answers
+                    </strong>
+
+                </div>
+
+            {% empty %}
+
+                <p class="dashboard-empty">
+                    No study activity recorded during this period.
+                </p>
+
+            {% endfor %}
+
+        </details>
+
+    </div>
+    <!-- =====================================
+         RECENT ACTIVITY
+    ====================================== -->
+
+    <div class="dashboard-panel">
+
+        <!-- Recent activity heading and history link -->
+        <div class="history-heading">
+
+            <h2>Recent Activity</h2>
+
+            <a href="{% url 'practice_history' %}"
+            class="dashboard-attempt-link">
+
+                View All Attempts →
+
+            </a>
+
+        </div>
+        <p class="dashboard-description">
+            Your latest practice attempts.
+        </p>
+
+        <div class="dashboard-table-wrapper">
+
+            <table class="dashboard-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Subtopic</th>
+                        <th>Status</th>
+                        <th>Score</th>
+                        <th>Last Activity</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for attempt in recent_attempts %}
+
+                        <tr>
+
+                            <!-- Open the specific historical quiz attempt -->
+                            <td>
+
+                                <a href="{% url 'attempt_review' attempt.id %}"
+                                class="dashboard-attempt-link">
+
+                                    {{ attempt.subtopic.name }} →
+
+                                </a>
+
+                            </td>
+                            <td>
+
+                                <span class="dashboard-status {{ attempt.status }}">
+
+                                    {% if attempt.status == "abandoned" %}
+                                        Restarted
+                                    {% else %}
+                                        {{ attempt.get_status_display }}
+                                    {% endif %}
+
+                                </span>
+
+                            </td>
+
+                            <td>{{ attempt.score }}%</td>
+
+                            <td>
+                                {{ attempt.updated_at|date:"d M Y" }}
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="4">
+                                No practice activity yet.
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+    {% else %}
+    <!-- =====================================
+        MOCK EXAMINATION PERFORMANCE
+    ====================================== -->
+
+    <section class="dashboard-mock-section">
+
+        <!-- Section heading -->
+        <div class="dashboard-mock-heading">
+
+            <h2>Mock Exam Performance</h2>
+
+            <p>
+                Track your performance under timed
+                examination conditions.
+            </p>
+
+        </div>
+
+
+        <!-- =====================================
+            MOCK EXAM STATISTICS
+        ====================================== -->
+
+        <div class="dashboard-mock-stats">
+
+            <!-- Finished examinations -->
+            <div class="dashboard-mock-stat">
+
+                <span class="dashboard-mock-icon">📋</span>
+
+                <strong>
+                    {{ mock_exam_summary.completed_count }}
+                </strong>
+
+                <span>Finished Exams</span>
+
+            </div>
+
+
+            <!-- Average examination score -->
+            <div class="dashboard-mock-stat">
+
+                <span class="dashboard-mock-icon">📊</span>
+
+                <strong>
+
+                    {% if mock_exam_summary.completed_count %}
+
+                        {{ mock_exam_summary.average_score }}%
+
+                    {% else %}
+
+                        —
+
+                    {% endif %}
+
+                </strong>
+
+                <span>Average Score</span>
+
+            </div>
+
+
+            <!-- Highest examination score -->
+            <div class="dashboard-mock-stat">
+
+                <span class="dashboard-mock-icon">🏆</span>
+
+                <strong>
+
+                    {% if mock_exam_summary.completed_count %}
+
+                        {{ mock_exam_summary.best_score }}%
+
+                    {% else %}
+
+                        —
+
+                    {% endif %}
+
+                </strong>
+
+                <span>Best Score</span>
+
+            </div>
+
+
+            <!-- Active examinations -->
+            <div class="dashboard-mock-stat">
+
+                <span class="dashboard-mock-icon">⏱</span>
+
+                <strong>
+                    {{ mock_exam_summary.active_count }}
+                </strong>
+
+                <span>In Progress</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+            ACTIVE EXAMINATION NOTICE
+        ====================================== -->
+
+        {% if mock_exam_summary.active_count %}
+
+            <div class="dashboard-mock-active">
+
+                <div>
+
+                    <strong>
+
+                        You have
+                        {{ mock_exam_summary.active_count }}
+                        active exam{{ mock_exam_summary.active_count|pluralize }}.
+
+                    </strong>
+
+                    <p>
+                        Your examination timer is still running.
+                    </p>
+
+                </div>
+
+                {% if mock_exam_summary.active_count == 1 %}
+
+                    <a href="{% url 'mockexams:exam_player' mock_exam_summary.latest_active_attempt.id %}"
+                    class="primary-btn">
+
+                        Resume Exam →
+
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'mockexams:exam_history' %}?status=in_progress"
+                    class="primary-btn">
+
+                        View Active Exams →
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- =====================================
+            RECENT MOCK EXAMINATIONS
+        ====================================== -->
+        <!-- =====================================
+            MOCK EXAM SCORE TREND
+        ====================================== -->
+
+        {% with trend=mock_exam_summary.mock_trend %}
+
+            {% if trend %}
+
+                <article class="dashboard-mock-trend">
+
+                    <h3>Mock Exam Score Trend</h3>
+
+                    <p class="dashboard-mock-trend-description">
+
+                        {{ trend.exam_title }}
+
+                    </p>
+
+
+                    <!-- Score comparison statistics -->
+                    <div class="mock-trend-summary">
+
+                        <div>
+
+                            <strong>{{ trend.first_score }}%</strong>
+
+                            <span>First Displayed Score</span>
+
+                        </div>
+
+                        <div>
+
+                            <strong>{{ trend.latest_score }}%</strong>
+
+                            <span>Latest Score</span>
+
+                        </div>
+
+                        <div>
+
+                            {% if trend.total_attempts == 1 %}
+
+                                <strong>—</strong>
+
+                            {% elif trend.score_change > 0 %}
+
+                                <strong class="trend-positive">
+
+                                    +{{ trend.score_change }} pp
+
+                                </strong>
+
+                            {% elif trend.score_change < 0 %}
+
+                                <strong class="trend-negative">
+
+                                    {{ trend.score_change }} pp
+
+                                </strong>
+
+                            {% else %}
+
+                                <strong>0 pp</strong>
+
+                            {% endif %}
+
+                            <span>Score Change</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =====================================
+                        SCORE TREND CHART
+                    ====================================== -->
+
+                    <div class="mock-trend-chart">
+
+                        <svg viewBox="0 0 660 220"
+                            role="img"
+                            aria-label="Mock examination score trend">
+
+                            <!-- Percentage grid lines -->
+                            {% for tick in trend.ticks %}
+
+                                <line x1="48"
+                                    y1="{{ tick.y }}"
+                                    x2="620"
+                                    y2="{{ tick.y }}"
+                                    class="mock-trend-grid-line"/>
+
+                                <text x="38"
+                                    y="{{ tick.y }}"
+                                    text-anchor="end"
+                                    dominant-baseline="middle"
+                                    class="mock-trend-axis-label">
+
+                                    {{ tick.value }}%
+
+                                </text>
+
+                            {% endfor %}
+
+
+                            <!-- Connect examination scores -->
+                            {% if trend.total_attempts > 1 %}
+
+                                <polyline points="{{ trend.line }}"
+                                        class="mock-trend-line"/>
+
+                            {% endif %}
+
+
+                            <!-- Individual examination scores -->
+                            {% for point in trend.points %}
+
+                                <circle cx="{{ point.x }}"
+                                        cy="{{ point.y }}"
+                                        r="5"
+                                        class="mock-trend-point">
+
+                                    <title>
+
+                                        {{ point.date|date:"d M Y, H:i" }}:
+                                        {{ point.score }}%
+
+                                    </title>
+
+                                </circle>
+
+                                <!-- Attempt number -->
+                                <text x="{{ point.x }}"
+                                    y="207"
+                                    text-anchor="middle"
+                                    class="mock-trend-axis-label">
+
+                                    {{ point.number }}
+
+                                </text>
+
+                            {% endfor %}
+
+                        </svg>
+
+                    </div>
+
+
+                    <!-- Chart interpretation -->
+                    <p class="dashboard-mock-trend-description">
+
+                        Last {{ trend.total_attempts }}
+                        finished attempt{{ trend.total_attempts|pluralize }}
+                        of this examination, from oldest to newest.
+                        Score changes are measured in percentage points.
+
+                    </p>
+
+                    {% if trend.total_attempts == 1 %}
+
+                        <p class="dashboard-mock-trend-description">
+
+                            Complete another attempt to start
+                            tracking your improvement.
+
+                        </p>
+
+                    {% endif %}
+
+
+                    <!-- Accessible examination score details -->
+                    <details class="mock-trend-details">
+
+                        <summary>View individual examination scores</summary>
+
+                        {% for point in trend.points %}
+
+                            <div class="mock-trend-detail-row">
+
+                                <a href="{% url 'mockexams:exam_results' point.attempt_id %}">
+
+                                    {{ point.date|date:"d M Y, H:i" }} →
+
+                                </a>
+
+                                <strong>{{ point.score }}%</strong>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </details>
+
+                </article>
+
+            {% endif %}
+
+        {% endwith %}
+        <div class="dashboard-mock-recent">
+
+            <h3>Recent Mock Exams</h3>
+
+            {% for attempt in mock_exam_summary.recent_attempts %}
+
+                <div class="dashboard-mock-attempt">
+
+                    <!-- Examination information -->
+                    <div class="dashboard-mock-attempt-info">
+
+                        <h4>{{ attempt.exam_title }}</h4>
+
+                        <p>
+
+                            {{ attempt.started_at|date:"d M Y" }}
+
+                            ·
+
+                            {{ attempt.dashboard_status }}
+
+                        </p>
+
+                        <a href="{% url 'mockexams:exam_results' attempt.id %}"
+                        class="dashboard-mock-result-link">
+
+                            View Results →
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Circular examination score -->
+                    <div class="dashboard-mock-score"
+                        style="--mock-score: {{ attempt.score }}%;">
+
+                        <div class="dashboard-mock-score-inner">
+
+                            {{ attempt.score }}%
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="dashboard-mock-empty">
+
+                    <h4>No completed mock exams yet</h4>
+
+                    <p>
+
+                        Complete your first mock examination
+                        to start tracking your performance.
+
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+
+            <!-- Open examination history -->
+            {% if mock_exam_summary.completed_count or mock_exam_summary.active_count %}
+
+                <div class="dashboard-mock-history">
+
+                    <a href="{% url 'mockexams:exam_history' %}">
+
+                        View All Exam Attempts →
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Browse available mock examinations -->
+        <div class="dashboard-mock-actions">
+
+            <a href="{% url 'mockexams:exam_list' %}"
+            class="primary-btn">
+
+                Explore Mock Exams →
+
+            </a>
+
+        </div>
+
+    </section>
+
+{% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,710 @@
+{% extends 'questionbank/base.html' %}
+
+{% block title %}{{ subtopic.name }} Quiz{% endblock %}
+
+{% block content %}
+
+<section class="quiz-container">
+
+    <!-- =========================================
+         SECTION 1: QUIZ RESULTS
+    ========================================== -->
+
+    {% if quiz_finished %}
+
+        <div class="quiz-card completion-card">
+
+            <span class="difficulty-badge">QUIZ RESULTS</span>
+
+            <h1>Quiz Results</h1>
+
+            <p>{{ subtopic.name }}</p>
+
+            <!-- Display the final percentage score -->
+            <div class="final-score">
+                {{ score }}%
+            </div>
+
+            <p>
+                You answered {{ correct_count }} out of
+                {{ total_questions }} questions correctly.
+            </p>
+
+            <!-- Final performance statistics -->
+            <div class="quiz-stats">
+
+                <!-- Number of unanswered questions -->
+                <div class="stat-card">
+                    <span>Unanswered</span>
+                    <strong>{{ unanswered_count }}</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Correct</span>
+                    <strong class="correct-text">
+                        {{ correct_count }}
+                    </strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Incorrect</span>
+                    <strong class="incorrect-text">
+                        {{ incorrect_count }}
+                    </strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Accuracy</span>
+                    <strong>{{ accuracy }}%</strong>
+                </div>
+
+            </div>
+            <!-- =========================================
+                PERFORMANCE LEVEL AND PROGRESSION
+            ========================================== -->
+
+            <div class="level-card">
+
+                <!-- Display the current performance level -->
+                <span class="level-label">YOUR CURRENT LEVEL</span>
+
+                <h2>{{ practice_level }}</h2>
+
+                <!-- Visual performance progress bar -->
+                <div class="level-progress">
+                    <div class="level-progress-fill"
+                         style="width: {{ score }}%;">
+                    </div>
+                </div>
+
+                <!-- Display the current score -->
+                <div class="level-progress-label">
+                    <span>Current score: {{ score }}%</span>
+                    <span>100%</span>
+                </div>
+
+                <!-- Display the requirements for the next level -->
+                {% if next_level %}
+
+                    <div class="next-level-box">
+
+                        <h3>Next Level</h3>
+
+                        <strong>{{ next_level }}</strong>
+
+                        <p>
+                            Aim for {{ questions_to_next_level }}
+                            more correct answers to reach the next level.
+                        </p>
+
+                        <p>
+                            Target score: {{ next_level_threshold }}%
+                        </p>
+
+                    </div>
+
+                {% else %}
+
+                    <!-- Display a message when the highest level is reached -->
+                    <div class="mastery-message">
+
+                        <h3>Highest Level Achieved!</h3>
+
+                        <p>
+                            Keep practising to maintain your knowledge.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+            <!-- =========================================
+                RESUME UNFINISHED PRACTICE
+            ========================================== -->
+
+            {% if resume_question %}
+
+                <div class="resume-box">
+
+                    <h3>Unfinished Practice</h3>
+
+                    <p>You still have {{ unanswered_count }} unanswered questions.</p>
+
+                    <!-- Return to the first unanswered question -->
+                    <a href="{% url 'quiz_question' subtopic.id resume_question %}"
+                    class="primary-btn">
+
+                        Resume Practice →
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+
+<!-- =========================================
+        REVIEW INCORRECT ANSWERS
+    ========================================== -->
+
+    {% if incorrect_questions %}
+
+        <div class="review-section">
+
+            <h3>Review Incorrect Answers</h3>
+
+            <p>Revisit questions you answered incorrectly.</p>
+
+            <!-- Display each incorrectly answered question -->
+            {% for item in incorrect_questions %}
+
+                <a href="{% url 'quiz_question' subtopic.id item.number %}"
+                class="review-question">
+
+                    <span class="review-number">
+                        Q{{ item.number }}
+                    </span>
+
+                    <span>
+                        {{ item.text }}
+                    </span>
+
+                    <span>→</span>
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+            <!-- Clear saved answers and restart the quiz -->
+            <form method="POST"
+                  action="{% url 'restart_quiz' subtopic.id %}">
+
+                {% csrf_token %}
+
+                <button type="submit" class="primary-btn">
+                    Practise Again
+                </button>
+
+            </form>
+
+            <!-- Return to the question bank -->
+            <a href="{% url 'topics' %}" class="secondary-btn">
+                Question Bank
+            </a>
+
+        </div>
+
+
+    <!-- =========================================
+         SECTION 2: EMPTY QUIZ
+    ========================================== -->
+
+    {% elif empty_quiz %}
+
+        <div class="quiz-card completion-card">
+
+            <h1>No Questions Available</h1>
+
+            <p>
+                Questions for this subtopic will be added soon.
+            </p>
+
+            <a href="{% url 'topics' %}" class="primary-btn">
+                Question Bank
+            </a>
+
+        </div>
+
+
+    <!-- =========================================
+         SECTION 3: ACTIVE QUIZ
+    ========================================== -->
+
+    {% else %}
+
+        <!-- Quiz heading -->
+        <div class="quiz-header">
+
+            <a href="{% url 'subtopics' subtopic.topic.id %}"
+               class="back-link">
+                ← Back to Subtopics
+            </a>
+
+            <h1>{{ subtopic.name }}</h1>
+
+            <p>
+                Question {{ question_number }} of {{ total_questions }}
+            </p>
+
+        </div>
+
+        <!-- Display progress based on answered questions -->
+        <div class="progress-bar">
+
+            <div class="progress-fill"
+                 style="width: {{ progress }}%;">
+            </div>
+
+        </div>
+
+
+        <!-- =========================================
+             START OF TWO-COLUMN LAYOUT
+        ========================================== -->
+
+        <div class="quiz-layout">
+
+            <!-- =========================================
+                 LEFT COLUMN: MAIN QUESTION AREA
+            ========================================== -->
+
+            <div class="quiz-main">
+
+                <div class="quiz-card" id="active-question">
+
+                    <!-- Display question difficulty -->
+                    <!-- =========================================
+                        QUESTION TOOLBAR
+                    ========================================== -->
+
+                    <div class="question-toolbar">
+
+                        <!-- Display question difficulty -->
+                        <span class="difficulty-badge">
+                            {{ question.get_difficulty_display }}
+                        </span>
+
+                        <!-- Question-specific controls -->
+                        <div class="question-tools">
+
+                            <!-- Flag for review -->
+                            <form method="POST"
+                                action="{% url 'quiz_question' subtopic.id question_number %}">
+
+                                {% csrf_token %}
+
+                                <input type="hidden"
+                                    name="action"
+                                    value="toggle_flag">
+
+                                <button type="submit"
+                                        class="control-btn flag-btn {% if is_flagged %}Flagged{% endif %}"
+                                        aria-pressed="{{ is_flagged|yesno:'true,false' }}">
+
+                                    <!-- Flag icon -->
+                                    <svg viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true">
+
+                                        <path d="M4 22V3 M4 3H20L16 8L20 13H4"/>
+
+                                    </svg>
+
+                                    {% if is_flagged %}
+                                        Flagged
+                                    {% else %}
+                                        Flag for Review
+                                    {% endif %}
+
+                                </button>
+
+                            </form>
+
+                            <!-- Permanent bookmark -->
+                            <form method="POST"
+                                action="{% url 'quiz_question' subtopic.id question_number %}">
+
+                                {% csrf_token %}
+
+                                <input type="hidden"
+                                    name="action"
+                                    value="toggle_bookmark">
+
+                                <button type="submit"
+                                        class="bookmark-btn {% if is_bookmarked %}bookmarked{% endif %}"
+                                        aria-pressed="{{ is_bookmarked|yesno:'true,false' }}">
+
+                                    <!-- Bookmark icon -->
+                                    <svg viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true">
+
+                                        <path d="M6 3h12v18l-6-4-6 4z"/>
+
+                                    </svg>
+
+                                    {% if is_bookmarked %}
+                                        Bookmarked
+                                    {% else %}
+                                        Bookmark
+                                    {% endif %}
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Display the current question -->
+                    <h2 class="question-text">
+                        {{ question.question_text }}
+                    </h2>
+
+
+                    <!-- =========================================
+                         ANSWER SUBMISSION FORM
+                    ========================================== -->
+
+                    <form method="POST">
+
+                        <!-- Protect against CSRF attacks -->
+                        {% csrf_token %}
+
+                        <div class="answer-options">
+
+                            <!-- Loop through the answer options -->
+                            {% for option in options %}
+
+                                <!-- Apply correct or incorrect styling -->
+                                <label class="answer-option
+                                    {% if submitted %}
+                                        {% if option.is_correct %}
+                                            correct-answer
+                                        {% elif option == selected_option %}
+                                            incorrect-answer
+                                        {% endif %}
+                                    {% endif %}">
+
+                                    <!-- Allow only one answer selection -->
+                                    <input
+                                        type="radio"
+                                        name="answer"
+                                        value="{{ option.id }}"
+                                        {% if option == selected_option %}
+                                            checked
+                                        {% endif %}
+                                        {% if submitted %}
+                                            disabled
+                                        {% endif %}
+                                        required
+                                    >
+
+                                    <!-- Display the answer text -->
+                                    <span>
+                                        {{ option.answer_text }}
+                                    </span>
+
+                                </label>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- Display validation errors -->
+                        {% if error %}
+
+                            <p class="error-message">
+                                {{ error }}
+                            </p>
+
+                        {% endif %}
+
+                        <!-- Hide submit button after answering -->
+                        {% if not submitted %}
+
+                            <button type="submit" class="primary-btn">
+                                Submit Answer
+                            </button>
+
+                        {% endif %}
+
+                    </form>
+
+
+                    <!-- =========================================
+                         ANSWER FEEDBACK AND EXPLANATION
+                    ========================================== -->
+
+                    {% if submitted %}
+
+                        <div class="feedback-box">
+
+                            <!-- Display whether the answer is correct -->
+                            {% if is_correct %}
+
+                                <h3 class="correct-text">
+                                    ✓ Correct Answer
+                                </h3>
+
+                            {% else %}
+
+                                <h3 class="incorrect-text">
+                                    ✕ Incorrect Answer
+                                </h3>
+
+                            {% endif %}
+
+                            <!-- Display the correct answer -->
+                            <p>
+                                <strong>Correct answer:</strong>
+                                {{ correct_option.answer_text }}
+                            </p>
+
+                            <!-- Display the explanation -->
+                            <h3>Explanation</h3>
+
+                            <p>
+                                {{ question.explanation }}
+                            </p>
+
+                            <!-- Display clickable references -->
+                            {% if question.reference %}
+
+                                <div class="reference-box">
+
+                                    <strong>Reference</strong>
+
+                                    <p>{{ question.reference|urlize }}</p>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- =========================================
+                         PREVIOUS AND NEXT BUTTONS
+                    ========================================== -->
+
+                    <div class="quiz-navigation">
+
+                        <!-- Previous question button -->
+                        {% if question_number > 1 %}
+
+                            <a href="{% url 'quiz_question' subtopic.id previous_question %}"
+                               class="secondary-btn">
+
+                                ← Previous Question
+
+                            </a>
+
+                        {% endif %}
+
+                        <!-- Next button appears after answering -->
+                        {% if submitted %}
+
+                            <a href="{% url 'quiz_question' subtopic.id next_question %}"
+                               class="primary-btn">
+
+                                <!-- Change button on the final question -->
+                                {% if question_number == total_questions %}
+
+                                    Finish Quiz
+
+                                {% else %}
+
+                                    Next Question →
+
+                                {% endif %}
+
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+                <!-- End of quiz card -->
+
+            </div>
+            <!-- End of left column -->
+
+
+            <!-- =========================================
+                 RIGHT COLUMN: QUIZ SIDEBAR
+            ========================================== -->
+
+            <aside class="quiz-sidebar">
+
+
+                <!-- =========================================
+                     LIVE PERFORMANCE STATISTICS
+                ========================================== -->
+
+                <div class="quiz-stats">
+
+                    <!-- Number of answered questions -->
+                    <div class="stat-card">
+                        <span>Answered</span>
+                        <strong>
+                            {{ answered_count }}/{{ total_questions }}
+                        </strong>
+                    </div>
+
+                    <!-- Number of correct answers -->
+                    <div class="stat-card">
+                        <span>Correct</span>
+                        <strong class="correct-text">
+                            {{ correct_count }}
+                        </strong>
+                    </div>
+
+                    <!-- Number of incorrect answers -->
+                    <div class="stat-card">
+                        <span>Incorrect</span>
+                        <strong class="incorrect-text">
+                            {{ incorrect_count }}
+                        </strong>
+                    </div>
+
+                    <!-- Percentage of correct submitted answers -->
+                    <div class="stat-card">
+                        <span>Accuracy</span>
+                        <strong>{{ accuracy }}%</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- =========================================
+                     QUESTION NAVIGATION PANEL
+                ========================================== -->
+
+                <div class="question-navigator">
+
+                    <!-- Navigator heading -->
+                    <div class="navigator-header">
+
+                        <h3>Question Navigator</h3>
+
+                        <p>Select any question to jump to it.</p>
+
+                    </div>
+
+                    <!-- Display numbered question buttons -->
+                    <div class="question-grid">
+
+                        {% for item in question_navigation %}
+
+                            <!-- Give Flagged questions priority over answer status -->
+                            <a href="{% url 'quiz_question' subtopic.id item.number %}"
+                            class="question-number
+                            {% if item.is_flagged %}
+                                Flagged
+                            {% else %}
+                                {{ item.status }}
+                            {% endif %}
+                            {% if item.is_current %}
+                                current-question
+                            {% endif %}">
+
+                                {{ item.number }}
+
+                            </a>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- Explain the navigation colors -->
+                    <div class="navigator-legend">
+
+                        <span>
+                            <i class="legend-dot legend-correct"></i>
+                            Correct
+                        </span>
+
+                        <span>
+                            <i class="legend-dot legend-incorrect"></i>
+                            Incorrect
+                        </span>
+
+                        <span>
+                            <i class="legend-dot legend-unanswered"></i>
+                            Unanswered
+                        </span>
+
+                        <span>
+                            <i class="legend-dot legend-current"></i>
+                            Current
+                        </span>
+
+                        <!-- Explain the Flag indicator -->
+                        <span>
+                            <i class="legend-dot legend-Flagged"></i>
+                            Flaged
+                        </span>
+
+                    </div>
+
+                </div>
+                <!-- End of question navigator -->
+                <!-- =========================================
+                    PRACTICE CONTROLS
+                ========================================== -->
+
+                <div class="practice-controls">
+
+                    <h3>Practice Controls</h3>
+
+                    
+
+                    <!-- Restart practice and clear submitted answers -->
+                    <form method="POST"
+                        action="{% url 'restart_quiz' subtopic.id %}"
+                        onsubmit="return confirm('Start a new attempt? Your previous performance and bookmarks will be preserved, but your current flags will be cleared.');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="control-btn restart-btn">
+
+                            ↻ Restart Practice
+
+                        </button>
+
+                    </form>
+
+                    <!-- Only display the button when the finish URL is available -->
+                    {% if finish_question %}
+
+                        <!-- Open the results page after confirmation -->
+                        <a href="{% url 'quiz_question' subtopic.id finish_question %}"
+                        class="control-btn finish-btn"
+                        onclick="return confirm('You have answered {{ answered_count }} of {{ total_questions }} questions. You have {{ unanswered_count }} unanswered questions. Finish practice?');">
+
+                            Finish Practice →
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+            </aside>
+            <!-- End of right column -->
+
+        </div>
+        <!-- End of two-column layout -->
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
+

@@ -1,0 +1,486 @@
+
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}
+    Exam Results | PharmaRevision
+{% endblock %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'mockexams/mock_results.css' %}?v=1">
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="mock-results-container">
+
+    <!-- Return to available examinations -->
+    <a href="{% url 'mockexams:exam_list' %}"
+       class="back-link">
+
+        ← All Mock Exams
+
+    </a>
+
+
+    <!-- =====================================
+         EXAMINATION SCORE SUMMARY
+    ====================================== -->
+
+    <article class="mock-results-summary">
+
+        <span class="mock-results-eyebrow">
+            MOCK EXAM RESULTS
+        </span>
+
+        {% if attempt.status == "expired" %}
+
+            <h1>Time Expired</h1>
+
+        {% else %}
+
+            <h1>Examination Completed</h1>
+
+        {% endif %}
+
+        <p>{{ attempt.exam_title }}</p>
+
+
+        <!-- Circular examination score -->
+        <div class="mock-score-circle"
+             style="--exam-score: {{ score }}%;">
+
+            <div class="mock-score-inner">
+
+                <strong>{{ score }}%</strong>
+
+                <span>Exam Score</span>
+
+            </div>
+
+        </div>
+
+        <h2>
+            {{ correct_count }} out of {{ total_questions }} marks
+        </h2>
+
+        <p>
+            Review your answers to identify areas for improvement.
+        </p>
+
+    </article>
+
+
+    <!-- =====================================
+         PERFORMANCE STATISTICS
+    ====================================== -->
+
+    <div class="mock-results-stats">
+
+        <div class="mock-result-stat result-correct">
+
+            <strong>{{ correct_count }}</strong>
+
+            <span>Correct Answers</span>
+
+        </div>
+
+        <div class="mock-result-stat result-incorrect">
+
+            <strong>{{ incorrect_count }}</strong>
+
+            <span>Incorrect Answers</span>
+
+        </div>
+
+        <div class="mock-result-stat result-unanswered">
+
+            <strong>{{ unanswered_count }}</strong>
+
+            <span>Unanswered</span>
+
+        </div>
+
+        <div class="mock-result-stat result-accuracy">
+
+            <strong>{{ accuracy }}%</strong>
+
+            <span>Answer Accuracy</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         RESULTS PAGE ACTIONS
+    ====================================== -->
+
+    <div class="mock-results-actions">
+
+        <a href="{% url 'mockexams:exam_list' %}"
+           class="mock-result-secondary">
+
+            All Mock Exams
+
+        </a>
+        <!-- Access previous examination attempts -->
+        <a href="{% url 'mockexams:exam_history' %}"
+        class="mock-result-secondary">
+
+            My Exam History
+
+        </a>
+        {% if can_retake %}
+
+            <a href="{% url 'mockexams:exam_overview' attempt.exam_id %}"
+               class="primary-btn">
+
+                Retake Exam →
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <!-- =====================================
+        EXAMINATION PERFORMANCE BREAKDOWN
+    ====================================== -->
+
+    <section class="mock-performance-section">
+
+        <h2>Performance Breakdown</h2>
+
+        <p class="mock-performance-description">
+
+            Identify your strengths and areas
+            requiring further revision.
+
+        </p>
+
+
+        <div class="mock-performance-grid">
+
+            <!-- =====================================
+                TOPIC PERFORMANCE
+            ====================================== -->
+
+            <article class="mock-performance-panel">
+
+                <h3>Performance by Topic</h3>
+
+                {% for item in exam_performance.topics %}
+
+                    <div class="mock-performance-item {{ item.level }}">
+
+                        <div class="mock-performance-row">
+
+                            <strong>{{ item.name }}</strong>
+
+                            <strong class="mock-performance-score">
+
+                                {{ item.score }}%
+
+                            </strong>
+
+                        </div>
+
+                        <!-- Topic score progress bar -->
+                        <progress value="{{ item.score }}"
+                                max="100"
+                                aria-label="{{ item.name }} score">
+                        </progress>
+
+                        <div class="mock-performance-row">
+
+                            <small>
+
+                                {{ item.correct }} out of
+                                {{ item.total }} correct
+
+                            </small>
+
+                            <small class="mock-performance-level">
+
+                                {{ item.level_label }}
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No topic performance available.</p>
+
+                {% endfor %}
+
+            </article>
+
+
+            <!-- =====================================
+                SUBTOPIC PERFORMANCE
+            ====================================== -->
+
+            <article class="mock-performance-panel">
+
+                <h3>Performance by Subtopic</h3>
+
+                {% for item in exam_performance.subtopics %}
+
+                    <div class="mock-performance-item {{ item.level }}">
+
+                        <!-- Parent topic -->
+                        <small class="mock-performance-topic">
+
+                            {{ item.topic }}
+
+                        </small>
+
+                        <div class="mock-performance-row">
+
+                            <strong>{{ item.name }}</strong>
+
+                            <strong class="mock-performance-score">
+
+                                {{ item.score }}%
+
+                            </strong>
+
+                        </div>
+
+                        <!-- Subtopic score progress bar -->
+                        <progress value="{{ item.score }}"
+                                max="100"
+                                aria-label="{{ item.name }} score">
+                        </progress>
+
+                        <div class="mock-performance-row">
+
+                            <small>
+
+                                {{ item.correct }} out of
+                                {{ item.total }} correct
+
+                            </small>
+
+                            <small class="mock-performance-level">
+
+                                {{ item.level_label }}
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No subtopic performance available.</p>
+
+                {% endfor %}
+
+            </article>
+
+        </div>
+
+        <!-- Explain how performance is calculated -->
+        <p class="mock-performance-note">
+
+            Scores include unanswered questions.
+            Performance categories are indicative only.
+            Areas containing fewer than five questions
+            are marked as limited data.
+
+        </p>
+
+    </section>
+    <!-- =====================================
+         ANSWER REVIEW
+    ====================================== -->
+
+    <section class="mock-review-section"
+             id="mock-review">
+
+        <h2>Answer Review</h2>
+
+        <p class="mock-review-description">
+
+            Review your responses, correct answers
+            and detailed explanations.
+
+        </p>
+
+
+        <!-- Answer review filters -->
+        <div class="mock-review-filters">
+
+            <a href="?filter=all#mock-review"
+               class="{% if review_filter == 'all' %}active{% endif %}">
+
+                All ({{ total_questions }})
+
+            </a>
+
+            <a href="?filter=correct#mock-review"
+               class="{% if review_filter == 'correct' %}active{% endif %}">
+
+                Correct ({{ correct_count }})
+
+            </a>
+
+            <a href="?filter=incorrect#mock-review"
+               class="{% if review_filter == 'incorrect' %}active{% endif %}">
+
+                Incorrect ({{ incorrect_count }})
+
+            </a>
+
+            <a href="?filter=unanswered#mock-review"
+               class="{% if review_filter == 'unanswered' %}active{% endif %}">
+
+                Unanswered ({{ unanswered_count }})
+
+            </a>
+
+        </div>
+
+
+        <!-- Individual question reviews -->
+        {% for question in review_questions %}
+
+            <article class="mock-review-card">
+
+                <!-- Question number and outcome -->
+                <div class="mock-review-header">
+
+                    <span class="mock-results-eyebrow">
+
+                        QUESTION {{ question.position }}
+                        OF {{ total_questions }}
+
+                    </span>
+
+                    {% if question.is_correct %}
+
+                        <span class="review-status correct">
+                            ✓ Correct
+                        </span>
+
+                    {% elif question.is_answered %}
+
+                        <span class="review-status incorrect">
+                            ✕ Incorrect
+                        </span>
+
+                    {% else %}
+
+                        <span class="review-status unanswered">
+                            Unanswered
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Original topic and subtopic -->
+                <p class="mock-review-topic">
+
+                    {{ question.topic_name }}
+                    / {{ question.subtopic_name }}
+
+                </p>
+
+
+                <!-- Original question text -->
+                <h3>{{ question.question_text }}</h3>
+
+
+                <!-- Answer options -->
+                <div class="mock-review-options">
+
+                    {% for option in question.options %}
+
+                        <div class="mock-review-option
+                            {% if question.correct_option_number == forloop.counter %}
+                                correct-option
+                            {% elif question.selected_option_number == forloop.counter %}
+                                incorrect-option
+                            {% endif %}">
+
+                            <span>{{ option }}</span>
+
+                            <div class="mock-option-labels">
+
+                                {% if question.selected_option_number == forloop.counter %}
+
+                                    <small>Your answer</small>
+
+                                {% endif %}
+
+                                {% if question.correct_option_number == forloop.counter %}
+
+                                    <small>✓ Correct answer</small>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Explanation -->
+                {% if question.explanation %}
+
+                    <div class="mock-review-explanation">
+
+                        <h4>Explanation</h4>
+
+                        <p>{{ question.explanation|linebreaksbr }}</p>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- Supporting reference -->
+                {% if question.reference %}
+
+                    <div class="mock-review-reference">
+
+                        <strong>Reference:</strong>
+
+                        {{ question.reference }}
+
+                    </div>
+
+                {% endif %}
+
+            </article>
+
+        {% empty %}
+
+            <div class="mock-review-empty">
+
+                No questions match this filter.
+
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</section>
+
+{% endblock %}
