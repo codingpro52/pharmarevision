@@ -361,3 +361,27 @@ if IS_PRODUCTION:
     SECURE_HSTS_INCLUDE_SUBDOMAINS = False
 
     SECURE_HSTS_PRELOAD = False
+
+# =========================================
+# CSRF SECURITY ERROR LOGGING
+# =========================================
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+
+    "handlers": {
+        "csrf_console": {
+            "class": "logging.StreamHandler",
+            "level": "WARNING",
+        },
+    },
+
+    "loggers": {
+        "django.security.csrf": {
+            "handlers": ["csrf_console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+    },
+}
