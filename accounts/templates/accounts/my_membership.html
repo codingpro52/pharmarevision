@@ -1,0 +1,351 @@
+{% extends 'questionbank/base.html' %}
+{% load static %}
+
+{% block title %}
+    My Membership | PharmaRevision
+{% endblock %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'accounts/my_membership.css' %}?v=1">
+
+{% endblock %}
+
+{% block content %}
+
+<section class="my-membership-container">
+
+    <!-- PAGE HEADER -->
+
+    <header class="mm-header">
+
+        <span class="mm-eyebrow">
+            YOUR ACCOUNT
+        </span>
+
+        <h1>My Membership</h1>
+
+        <p>
+            View your membership status and manage
+            your learning access.
+        </p>
+
+    </header>
+
+
+    <!-- =====================================
+         MEMBERSHIP STATUS CARD
+    ====================================== -->
+
+    <div class="mm-status-card">
+
+        <div class="mm-card-top">
+
+            <div class="mm-brand">
+
+                <!-- Membership crown icon -->
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M2 8l5 4 5-8 5 8 5-4-3 11H5L2 8Z"/>
+                    <path d="M5 22h14"/>
+
+                </svg>
+
+                PHARMAREVISION
+
+            </div>
+
+            {% if access.has_access %}
+
+                <span class="mm-status mm-active">
+                    Active
+                </span>
+
+            {% else %}
+
+                <span class="mm-status mm-inactive">
+                    Inactive
+                </span>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ACTIVE MEMBERSHIP -->
+
+        {% if access.status == "active_membership" %}
+
+            <h2>{{ access.plan_name }}</h2>
+
+            <p>
+                You have full access to PharmaRevision.
+            </p>
+
+
+        <!-- ACTIVE FREE TRIAL -->
+
+        {% elif access.status == "active_trial" %}
+
+            <h2>Free Trial</h2>
+
+            <p>
+                Explore all our revision features
+                during your free trial.
+            </p>
+
+
+        <!-- EXPIRED MEMBERSHIP -->
+
+        {% elif access.status == "membership_expired" %}
+
+            <h2>Membership Expired</h2>
+
+            <p>
+                Choose a membership plan to restore
+                your learning access.
+            </p>
+
+
+        <!-- EXPIRED FREE TRIAL -->
+
+        {% elif access.status == "trial_expired" %}
+
+            <h2>Free Trial Ended</h2>
+
+            <p>
+                Your revision progress remains saved.
+            </p>
+
+
+        <!-- AVAILABLE FREE TRIAL -->
+
+        {% elif access.can_start_trial %}
+
+            <h2>Free Trial Available</h2>
+
+            <p>
+                Start your {{ access.trial_days }}-day
+                free trial today.
+            </p>
+
+
+        <!-- EMAIL VERIFICATION REQUIRED -->
+
+        {% elif access.status == "verification_required" %}
+
+            <h2>Verify Your Email</h2>
+
+            <p>
+                Verify your email address before
+                activating your free trial.
+            </p>
+
+
+        <!-- OTHER MEMBERSHIP STATES -->
+
+        {% else %}
+
+            <h2>No Active Learning Access</h2>
+
+            <p>
+                You do not currently have active
+                learning access.
+            </p>
+
+        {% endif %}
+
+
+        <!-- MEMBERSHIP DATES -->
+
+        {% if access.has_access %}
+
+            <div class="mm-membership-details">
+
+                <div class="mm-detail">
+
+                    <span>Started on</span>
+
+                    <strong>
+                        {{ access.starts_at|date:"d M Y" }}
+                    </strong>
+
+                </div>
+
+                <div class="mm-detail">
+
+                    <span>Expires on</span>
+
+                    <strong>
+                        {{ access.expires_at|date:"d M Y" }}
+                    </strong>
+
+                </div>
+
+                <div class="mm-detail">
+
+                    <span>Days remaining</span>
+
+                    <strong>
+                        {{ remaining_days }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================
+         MEMBERSHIP BENEFITS
+    ====================================== -->
+
+    <div class="mm-panel">
+
+        <h2>Membership Benefits</h2>
+
+        <p>
+            Available with an active membership
+            or free trial.
+        </p>
+
+        <ul class="mm-benefits">
+
+            <li>Full question bank access</li>
+
+            <li>Timed mock examinations</li>
+
+            <li>Personalized custom examinations</li>
+
+            <li>Detailed performance analytics</li>
+
+            <li>Bookmarks and revision tools</li>
+
+            <li>Study streak tracking</li>
+
+        </ul>
+
+    </div>
+
+
+    <!-- =====================================
+         MEMBERSHIP ACTIONS
+    ====================================== -->
+
+    <div class="mm-panel">
+
+        <h2>Manage Membership</h2>
+
+        <div class="mm-action-list">
+
+            {% if access.has_access %}
+
+                <a href="{% url 'dashboard' %}"
+                   class="mm-action">
+
+                    <div>
+                        <strong>Continue Studying</strong>
+                        <span>Return to your dashboard</span>
+                    </div>
+
+                    <span class="mm-arrow">→</span>
+
+                </a>
+
+            {% endif %}
+
+
+            {% if access.can_start_trial or access.status == "active_trial" %}
+
+                <a href="{% url 'trial_access' %}"
+                   class="mm-action">
+
+                    <div>
+                        <strong>Free Trial</strong>
+                        <span>View your free trial details</span>
+                    </div>
+
+                    <span class="mm-arrow">→</span>
+
+                </a>
+
+            {% endif %}
+
+
+            {% if access.status == "verification_required" %}
+
+                <a href="{% url 'my_account' %}"
+                   class="mm-action">
+
+                    <div>
+                        <strong>Verify Email</strong>
+                        <span>Complete your email verification</span>
+                    </div>
+
+                    <span class="mm-arrow">→</span>
+
+                </a>
+
+            {% endif %}
+
+
+            <a href="{% url 'pricing' %}"
+               class="mm-action">
+
+                <div>
+                    <strong>View Membership Plans</strong>
+                    <span>Explore available membership options</span>
+                </div>
+
+                <span class="mm-arrow">→</span>
+
+            </a>
+
+
+            <!-- Future payment functionality -->
+
+            <div class="mm-action mm-disabled">
+
+                <div>
+                    <strong>Billing History</strong>
+                    <span>View your membership payments</span>
+                </div>
+
+                <span class="mm-coming-soon">
+                    Coming soon
+                </span>
+
+            </div>
+
+
+            <div class="mm-action mm-disabled">
+
+                <div>
+                    <strong>Manage Subscription</strong>
+                    <span>Manage renewals and cancellation</span>
+                </div>
+
+                <span class="mm-coming-soon">
+                    Coming soon
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

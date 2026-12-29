@@ -110,4 +110,10 @@ urlpatterns = [
         name="pricing"
     ),
     
+        # Personal membership management page
+    path(
+        "membership/",
+        views.my_membership,
+        name="my_membership"
+    ),
 ]

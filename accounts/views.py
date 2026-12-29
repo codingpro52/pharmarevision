@@ -1518,3 +1518,43 @@ def pricing(request):
             "access": access,
         }
     )
+
+
+# =========================================
+# PERSONAL MEMBERSHIP MANAGEMENT
+# =========================================
+
+@login_required
+@never_cache
+@require_http_methods(["GET"])
+def my_membership(request):
+
+    # Retrieve the current user's membership status
+    access = get_access_summary(request.user)
+
+    # Calculate remaining membership days
+    remaining_days = 0
+
+    if access["has_access"] and access["expires_at"]:
+
+        remaining_seconds = max(
+            0,
+            (
+                access["expires_at"] - timezone.now()
+            ).total_seconds()
+        )
+
+        # Round upwards to include partial days
+        remaining_days = int(
+            (remaining_seconds + 86399) // 86400
+        )
+
+    # Display the personal membership page
+    return render(
+        request,
+        "accounts/my_membership.html",
+        {
+            "access": access,
+            "remaining_days": remaining_days,
+        }
+    )
